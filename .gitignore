@@ -1,0 +1,31 @@
+# Secrets: never commit
+.env
+*.key
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Vector store (rebuilt by kb/ingest.py)
+kb/index/
+
+# Bulky run output (keep only summaries in git)
+results/**/raw/
+results/**/*.log
+
+# Java and Maven build output
+target/
+*.class
+build/
+.gradle/
+
+# Base apps are cloned at pinned commits by a script, not committed
+benchmark/base-apps/*/
+!benchmark/base-apps/.gitkeep
+
+# OS and editors
+.DS_Store
+.idea/
+.vscode/

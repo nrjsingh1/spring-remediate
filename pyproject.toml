@@ -1,0 +1,7 @@
+[project]
+name = "spring-remediate"
+version = "0.1.0"
+description = "Detection and RAG-based repair of security weaknesses in Spring Boot services (research benchmark and pipeline)"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = []
