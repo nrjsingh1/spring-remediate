@@ -1,0 +1,9 @@
+# Semgrep setup for detection (D0, and candidates for D1-D3).
+# Rules are fetched at a pinned commit by scripts/fetch_semgrep_rules.sh into tools/semgrep-rules/.
+# They are NOT committed: they use the Semgrep Rules License v1.0 (not open source).
+semgrep_version: 1.183.0
+rules_repo: https://github.com/semgrep/semgrep-rules.git
+rules_commit: 16b9e6d45f10649f6a531ec4838ed9924372c3bc   # 2026-10-21
+rules_path: java          # all Java rules; scored only against our 8 CWEs
+exclude: [src/test]       # scan application code only
+pinned_on: 2026-11-06

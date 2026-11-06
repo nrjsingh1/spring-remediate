@@ -29,3 +29,6 @@ benchmark/base-apps/*/
 .DS_Store
 .idea/
 .vscode/
+
+# Pinned external tools and rule sets (fetched by scripts, not committed; see configs/semgrep.yaml)
+tools/
