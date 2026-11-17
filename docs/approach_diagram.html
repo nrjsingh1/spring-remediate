@@ -1,0 +1,167 @@
+<title>Spring Remediate Approach</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one top-to-bottom flow in 5 bands (inputs, detection, repair, evaluation, schedule); each band wraps on phones */
+:root{
+  --bg:#f6f7f9; --surface:#ffffff; --fg:#161b22; --muted:#5b6573; --line:#cfd5dd;
+  --accent:#1f5fbf; --accent-soft:#e3edfb;
+  --built:#1e7a46; --built-soft:#e0f2e7; --todo:#8a5a00; --todo-soft:#fbefd2;
+  --llm:#6a3fb5; --llm-soft:#ece5f8;
+  --sans:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1318; --surface:#181e26; --fg:#e6eaf0; --muted:#98a3b3; --line:#2f3844;
+  --accent:#6aa3f2; --accent-soft:#1b2a40;
+  --built:#5fcf8b; --built-soft:#16301f; --todo:#e5b45a; --todo-soft:#33280f;
+  --llm:#b79af0; --llm-soft:#2a2140; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1318; --surface:#181e26; --fg:#e6eaf0; --muted:#98a3b3; --line:#2f3844;
+  --accent:#6aa3f2; --accent-soft:#1b2a40;
+  --built:#5fcf8b; --built-soft:#16301f; --todo:#e5b45a; --todo-soft:#33280f;
+  --llm:#b79af0; --llm-soft:#2a2140; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px}
+main{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+h1{font-size:26px;line-height:1.2;margin:0 0 6px;text-wrap:balance;font-weight:600}
+h2{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;font-weight:600}
+p{margin:0}
+.lede{color:var(--muted);max-width:68ch}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--muted);margin-top:12px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px;border:1.5px solid}
+.sw.b{border-color:var(--built);background:var(--built-soft)}.sw.t{border-color:var(--line);background:var(--surface)}.sw.l{border-color:var(--llm);background:var(--llm-soft)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.box{flex:1 1 200px;min-width:0;background:var(--surface);border:1.5px solid var(--line);border-radius:6px;padding:10px 12px}
+.box b{display:block;font-weight:600}
+.box small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.box code,.mono{font-family:var(--mono);font-size:12.5px}
+.box.built{border-color:var(--built);background:var(--built-soft)}
+.box.llm{border-color:var(--llm);background:var(--llm-soft)}
+.box.out{border-color:var(--accent);background:var(--accent-soft)}
+.tag{display:inline-block;font-family:var(--mono);font-size:11px;padding:1px 6px;border-radius:3px;margin-left:6px;vertical-align:1px;border:1px solid}
+.tag.b{color:var(--built);border-color:var(--built)}.tag.t{color:var(--todo);border-color:var(--todo)}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:0}
+.flow>.box{flex:1 1 150px}
+.arrow{flex:0 0 auto;align-self:center;color:var(--muted);padding:0 6px;font-size:18px}
+.vflow{display:flex;flex-direction:column;gap:0;max-width:520px}
+.vflow .arrow{align-self:flex-start;padding:2px 0 2px 20px;transform:rotate(90deg);transform-origin:center;height:22px}
+.band{border-left:3px solid var(--accent);padding-left:14px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+.scroll{overflow-x:auto}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:500;font-size:12px}
+td:first-child{font-family:var(--mono);font-size:12.5px;white-space:nowrap}
+.now td{background:var(--accent-soft)}
+.q{font-size:13.5px;color:var(--muted);margin-top:8px}
+</style>
+
+<main>
+<header>
+  <h1>Spring Remediate: the full approach</h1>
+  <p class="lede">An automated pipeline that finds security weaknesses in Spring Boot apps, then proposes patches using an LLM with retrieval (RAG). Every patch is checked by building the app and running tests. Course deliverable (code and experiments) is due Dec 16, 2026.</p>
+  <div class="legend">
+    <span><span class="sw b"></span>built (segments 1 to 4b)</span>
+    <span><span class="sw t"></span>not built yet</span>
+    <span><span class="sw l"></span>calls an LLM</span>
+    <span>Status as of 2026-11-17. No results exist yet.</span>
+  </div>
+</header>
+
+<section class="band">
+  <h2>1. Inputs: the benchmark and the knowledge base</h2>
+  <div class="cols">
+    <div>
+      <div class="box built"><b>Base apps <span class="tag b">1 of 2 pinned</span></b>
+        <small>petclinic-microservices @ e8b747ab5227 builds in a pinned Docker image, 20 tests pass. VulnerableApp planned next.</small></div>
+      <div class="arrow" style="text-align:center">↓ inject or collect weaknesses</div>
+      <div class="box"><b>Benchmark cases <span class="tag t">0 of 50</span></b>
+        <small><b style="display:inline">Track A:</b> 40 code-level cases, 5 for each of 8 CWE types (89, 22, 79, 918, 502, 611, 352, 200).<br><b style="display:inline">Track B:</b> 10 to 12 vulnerable-dependency cases (Spring4Shell, Log4Shell and so on).</small>
+        <small>Each case holds: vulnerable app, descriptor, security test (fails before, passes after the fix), functional tests, reference patch (hidden from the model), detection labels.</small>
+        <small>Split: about 30% dev set (for tuning), about 70% held-out set (final runs only). Freeze before tuning.</small></div>
+    </div>
+    <div>
+      <div class="box"><b>Knowledge base in ChromaDB <span class="tag t">not built</span></b>
+        <small>OWASP Cheat Sheets, MITRE CWE entries, Spring Security and Boot docs, scanner rule descriptions, validated before/after patches tagged by CWE.</small>
+        <small>Patches that belong to a benchmark case are excluded. Hybrid retrieval: filter by CWE, then rank by vector similarity.</small></div>
+      <div class="box built" style="margin-top:10px"><b>Tooling <span class="tag b">partly built</span></b>
+        <small>uv + Python 3.12, Docker, Semgrep 1.183.0 with pinned rules (0 findings on clean petclinic-ms). Next: SpotBugs + Find Security Bugs (segment 4c).</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <h2>2. Stage 1: detection (Track A)</h2>
+  <div class="flow">
+    <div class="box"><b>Spring Boot app</b><small>source and config files</small></div><span class="arrow">→</span>
+    <div class="box built"><b>Semgrep</b><small>finds candidate findings (cheap, many false alarms)</small></div><span class="arrow">→</span>
+    <div class="box"><b>Retrieve</b><small>CWE text, safe and unsafe examples, Spring docs</small></div><span class="arrow">→</span>
+    <div class="box llm"><b>LLM judge</b><small>confirm or reject each candidate, assign CWE, give file and lines. Also sweeps web-facing files Semgrep missed.</small></div><span class="arrow">→</span>
+    <div class="box out"><b>Findings list</b><small>scored against labels: precision, recall, F1</small></div>
+  </div>
+  <p class="q">Why hybrid: the scanner narrows the search cheaply, the LLM with context judges, and the sweep catches Spring configuration issues the scanner misses. Track B detection uses a dependency scanner (Dependency-Check or Trivy), not an LLM.</p>
+</section>
+
+<section class="band">
+  <h2>3. Stage 2: repair</h2>
+  <p class="q" style="margin:0 0 10px">Input is the true location (RQ2) or a stage 1 finding (RQ3).</p>
+  <div class="flow">
+    <div class="box"><b>Finding</b><small>CWE, file, lines, code context</small></div><span class="arrow">→</span>
+    <div class="box"><b>Retrieve</b><small>guidelines for this CWE plus top-k similar validated patches</small></div><span class="arrow">→</span>
+    <div class="box llm"><b>LLM</b><small>writes a unified diff and a short explanation citing sources</small></div><span class="arrow">→</span>
+    <div class="box"><b>Harness</b><small>apply patch, build, security test, functional tests</small></div><span class="arrow">→</span>
+    <div class="box"><b>Re-scan</b><small>SpotBugs + FindSecBugs (a different tool from detection)</small></div><span class="arrow">→</span>
+    <div class="box out"><b>Record</b><small>outcome, diff, tokens, time, cost</small></div>
+  </div>
+  <p class="q">Optional loop (R3+F, only if ahead): on failure, send the errors back to the LLM, up to 3 attempts.</p>
+</section>
+
+<section class="band">
+  <h2>4. What we compare (each LLM config runs 3 times per case)</h2>
+  <div class="cols">
+    <div class="scroll"><table>
+      <tr><th>Detection</th><th>Configuration</th></tr>
+      <tr><td>D0</td><td>Scanner only (baseline)</td></tr>
+      <tr><td>D1</td><td>LLM only, no retrieval, file by file</td></tr>
+      <tr><td>D2</td><td>LLM + retrieval, file by file</td></tr>
+      <tr><td>D3</td><td>Scanner + LLM with retrieval + sweep (our method)</td></tr>
+    </table></div>
+    <div class="scroll"><table>
+      <tr><th>Repair</th><th>Configuration</th></tr>
+      <tr><td>B0</td><td>LLM, code + CWE only (baseline)</td></tr>
+      <tr><td>B1</td><td>Rule-based fix (OpenRewrite, Semgrep autofix)</td></tr>
+      <tr><td>R1 / R2</td><td>LLM + guidelines only / patches only (ablations)</td></tr>
+      <tr><td>R3</td><td>LLM + guidelines + patches (our method)</td></tr>
+      <tr><td>R3+F</td><td>R3 with feedback loop (optional)</td></tr>
+    </table></div>
+  </div>
+  <p class="q">End to end: D3 → R3 against D0 → B0 and against R3 from the true location. Models: a low-cost hosted model for all runs, one strong model on final held-out runs, optional local model. Budget and spending cap: not decided.</p>
+</section>
+
+<section class="band">
+  <h2>5. Evaluation: five research questions</h2>
+  <div class="row">
+    <div class="box"><b>RQ1 detection</b><small>precision, recall, F1, CWE accuracy, false alarms on fixed code</small></div>
+    <div class="box"><b>RQ2 repair</b><small>vulnerability removed, no new findings, build and tests pass. Headline: fully correct rate</small></div>
+    <div class="box"><b>RQ3 end to end</b><small>share of all labeled weaknesses fully fixed; missed ones count as not fixed</small></div>
+    <div class="box"><b>RQ4 loop (optional)</b><small>does feedback raise the fix rate, at what cost</small></div>
+    <div class="box"><b>RQ5 failures</b><small>why it fails: missed, false alarm, wrong type, incomplete, broke tests, new weakness</small></div>
+  </div>
+  <p class="q">Statistics: same cases under every configuration, so paired tests (McNemar or paired bootstrap) with 95% confidence intervals. Manual review of "fully correct" patches for plausible-but-wrong fixes.</p>
+</section>
+
+<section class="band">
+  <h2>6. Schedule to Dec 16 (plan section 6, with where you are)</h2>
+  <div class="scroll"><table>
+    <tr><th>Week</th><th>Plan</th><th>Status</th></tr>
+    <tr><td>1 Oct 27 – Nov 1</td><td>Repo, Docker base, scanners, case format, first 5 cases, start harness</td><td>Partly: segments 1 to 4b done; 4c, 4d, 5, 6 open</td></tr>
+    <tr><td>2 Nov 2 – 8</td><td>15 cases, harness complete, B0 and D0 running</td><td>Not done</td></tr>
+    <tr><td>3 Nov 9 – 15</td><td>40 cases, ChromaDB, R1 to R3, freeze split</td><td>Not done</td></tr>
+    <tr class="now"><td>4 Nov 16 – 22</td><td>D1 to D3, scoring script, tune on dev set, end to end</td><td>Current week</td></tr>
+    <tr><td>5 Nov 23 – 29</td><td>Track B, 10 to 12 cases</td><td>Not started</td></tr>
+    <tr><td>6 Nov 30 – Dec 6</td><td>Final runs on held-out sets, 3 repeats</td><td>Not started</td></tr>
+    <tr><td>7 Dec 7 – 13</td><td>Statistics, failure analysis, README, demo</td><td>Not started</td></tr>
+    <tr><td>Dec 14 – 16</td><td>Submit code, benchmark, experiment report</td><td>Due Dec 16</td></tr>
+  </table></div>
+</section>
+</main>
