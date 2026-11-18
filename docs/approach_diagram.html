@@ -61,10 +61,10 @@ td:first-child{font-family:var(--mono);font-size:12.5px;white-space:nowrap}
   <h1>Spring Remediate: the full approach</h1>
   <p class="lede">An automated pipeline that finds security weaknesses in Spring Boot apps, then proposes patches using an LLM with retrieval (RAG). Every patch is checked by building the app and running tests. Course deliverable (code and experiments) is due Dec 16, 2026.</p>
   <div class="legend">
-    <span><span class="sw b"></span>built (segments 1 to 4b)</span>
+    <span><span class="sw b"></span>built (segments 1 to 4c)</span>
     <span><span class="sw t"></span>not built yet</span>
     <span><span class="sw l"></span>calls an LLM</span>
-    <span>Status as of 2026-11-17. No results exist yet.</span>
+    <span>Status as of 2026-11-18. No results exist yet.</span>
   </div>
 </header>
 
@@ -85,7 +85,7 @@ td:first-child{font-family:var(--mono);font-size:12.5px;white-space:nowrap}
         <small>OWASP Cheat Sheets, MITRE CWE entries, Spring Security and Boot docs, scanner rule descriptions, validated before/after patches tagged by CWE.</small>
         <small>Patches that belong to a benchmark case are excluded. Hybrid retrieval: filter by CWE, then rank by vector similarity.</small></div>
       <div class="box built" style="margin-top:10px"><b>Tooling <span class="tag b">partly built</span></b>
-        <small>uv + Python 3.12, Docker, Semgrep 1.183.0 with pinned rules (0 findings on clean petclinic-ms). Next: SpotBugs + Find Security Bugs (segment 4c).</small></div>
+        <small>uv + Python 3.12, Docker, Semgrep 1.183.0 with pinned rules (0 findings on clean petclinic-ms). SpotBugs 4.10.5.0 + FindSecBugs 1.14.0 pinned; clean petclinic-ms has 11 SECURITY findings, kept as the baseline. Next: rule-to-CWE map (4d).</small></div>
     </div>
   </div>
 </section>
@@ -154,7 +154,7 @@ td:first-child{font-family:var(--mono);font-size:12.5px;white-space:nowrap}
   <h2>6. Schedule to Dec 16 (plan section 6, with where you are)</h2>
   <div class="scroll"><table>
     <tr><th>Week</th><th>Plan</th><th>Status</th></tr>
-    <tr><td>1 Oct 27 – Nov 1</td><td>Repo, Docker base, scanners, case format, first 5 cases, start harness</td><td>Partly: segments 1 to 4b done; 4c, 4d, 5, 6 open</td></tr>
+    <tr><td>1 Oct 27 – Nov 1</td><td>Repo, Docker base, scanners, case format, first 5 cases, start harness</td><td>Partly: segments 1 to 4c done; 4d, 5, 6 open</td></tr>
     <tr><td>2 Nov 2 – 8</td><td>15 cases, harness complete, B0 and D0 running</td><td>Not done</td></tr>
     <tr><td>3 Nov 9 – 15</td><td>40 cases, ChromaDB, R1 to R3, freeze split</td><td>Not done</td></tr>
     <tr class="now"><td>4 Nov 16 – 22</td><td>D1 to D3, scoring script, tune on dev set, end to end</td><td>Current week</td></tr>
