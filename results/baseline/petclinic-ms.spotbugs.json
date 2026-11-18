@@ -1,0 +1,79 @@
+[
+ {
+  "module": "spring-petclinic-api-gateway",
+  "type": "SPRING_CSRF_UNRESTRICTED_REQUEST_MAPPING",
+  "priority": 1,
+  "cls": "org.springframework.samples.petclinic.api.boundary.web.FallbackController",
+  "line": 15
+ },
+ {
+  "module": "spring-petclinic-customers-service",
+  "type": "ENTITY_LEAK",
+  "priority": 2,
+  "cls": "org.springframework.samples.petclinic.customers.web.OwnerResource",
+  "line": 60
+ },
+ {
+  "module": "spring-petclinic-customers-service",
+  "type": "ENTITY_LEAK",
+  "priority": 2,
+  "cls": "org.springframework.samples.petclinic.customers.web.OwnerResource",
+  "line": 69
+ },
+ {
+  "module": "spring-petclinic-customers-service",
+  "type": "ENTITY_LEAK",
+  "priority": 2,
+  "cls": "org.springframework.samples.petclinic.customers.web.OwnerResource",
+  "line": 77
+ },
+ {
+  "module": "spring-petclinic-customers-service",
+  "type": "ENTITY_LEAK",
+  "priority": 2,
+  "cls": "org.springframework.samples.petclinic.customers.web.PetResource",
+  "line": 52
+ },
+ {
+  "module": "spring-petclinic-customers-service",
+  "type": "ENTITY_LEAK",
+  "priority": 2,
+  "cls": "org.springframework.samples.petclinic.customers.web.PetResource",
+  "line": 61
+ },
+ {
+  "module": "spring-petclinic-vets-service",
+  "type": "ENTITY_LEAK",
+  "priority": 2,
+  "cls": "org.springframework.samples.petclinic.vets.web.VetResource",
+  "line": 47
+ },
+ {
+  "module": "spring-petclinic-visits-service",
+  "type": "ENTITY_LEAK",
+  "priority": 2,
+  "cls": "org.springframework.samples.petclinic.visits.web.VisitResource",
+  "line": 62
+ },
+ {
+  "module": "spring-petclinic-visits-service",
+  "type": "ENTITY_MASS_ASSIGNMENT",
+  "priority": 2,
+  "cls": "org.springframework.samples.petclinic.visits.web.VisitResource",
+  "line": 62
+ },
+ {
+  "module": "spring-petclinic-visits-service",
+  "type": "CRLF_INJECTION_LOGS",
+  "priority": 2,
+  "cls": "org.springframework.samples.petclinic.visits.web.VisitResource",
+  "line": 63
+ },
+ {
+  "module": "spring-petclinic-visits-service",
+  "type": "ENTITY_LEAK",
+  "priority": 2,
+  "cls": "org.springframework.samples.petclinic.visits.web.VisitResource",
+  "line": 69
+ }
+]

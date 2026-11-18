@@ -1,0 +1,8 @@
+# SpotBugs + Find Security Bugs for the post-fix re-scan (not for detection).
+# The FindSecBugs jar is fetched by scripts/fetch_findsecbugs.sh into tools/findsecbugs/ (not committed).
+spotbugs_maven_plugin: 4.10.5.0     # released 2026-10-13
+findsecbugs_version: 1.14.0         # released 2025-04-20
+findsecbugs_sha1: 6cc9a0bbd3d1ff0920a1113bbcf0ed3782c91d23   # from Maven Central .sha1
+keep_category: SECURITY             # drop MALICIOUS_CODE and other generic findings
+exclude_modules: [spring-petclinic-genai-service, spring-petclinic-admin-server]
+pinned_on: 2026-11-18
