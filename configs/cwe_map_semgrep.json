@@ -1,0 +1,946 @@
+{
+ "anonymous-ldap-bind": {
+  "cwe": [
+   287
+  ],
+  "file": "lang/security/audit/anonymous-ldap-bind.yaml",
+  "in_scope": []
+ },
+ "assignment-comparison": {
+  "cwe": [],
+  "file": "lang/correctness/assignment-comparison.yaml",
+  "in_scope": []
+ },
+ "autoescape-disabled": {
+  "cwe": [
+   150
+  ],
+  "file": "lang/security/audit/xss/jsf/autoescape-disabled.yaml",
+  "in_scope": []
+ },
+ "avoid-implementing-custom-digests": {
+  "cwe": [
+   327
+  ],
+  "file": "lang/security/audit/crypto/ssl/avoid-implementing-custom-digests.yaml",
+  "in_scope": []
+ },
+ "bad-hexa-conversion": {
+  "cwe": [
+   704
+  ],
+  "file": "lang/security/audit/bad-hexa-conversion.yaml",
+  "in_scope": []
+ },
+ "blowfish-insufficient-key-size": {
+  "cwe": [
+   326
+  ],
+  "file": "lang/security/audit/blowfish-insufficient-key-size.yaml",
+  "in_scope": []
+ },
+ "cbc-padding-oracle": {
+  "cwe": [
+   327
+  ],
+  "file": "lang/security/audit/cbc-padding-oracle.yaml",
+  "in_scope": []
+ },
+ "command-injection-formatted-runtime-call": {
+  "cwe": [
+   78
+  ],
+  "file": "lang/security/audit/command-injection-formatted-runtime-call.yaml",
+  "in_scope": []
+ },
+ "command-injection-process-builder": {
+  "cwe": [
+   78
+  ],
+  "file": "lang/security/audit/command-injection-process-builder.yaml",
+  "in_scope": []
+ },
+ "cookie-issecure-false": {
+  "cwe": [
+   319
+  ],
+  "file": "servlets/security/cookie-issecure-false.yaml",
+  "in_scope": []
+ },
+ "cookie-missing-httponly": {
+  "cwe": [
+   1004
+  ],
+  "file": "lang/security/audit/cookie-missing-httponly.yaml",
+  "in_scope": []
+ },
+ "cookie-missing-secure-flag": {
+  "cwe": [
+   614
+  ],
+  "file": "lang/security/audit/cookie-missing-secure-flag.yaml",
+  "in_scope": []
+ },
+ "cookie-setSecure": {
+  "cwe": [
+   319
+  ],
+  "file": "servlets/security/cookie-setSecure.yaml",
+  "in_scope": []
+ },
+ "crlf-injection-logs": {
+  "cwe": [
+   93
+  ],
+  "file": "lang/security/audit/crlf-injection-logs.yaml",
+  "in_scope": []
+ },
+ "dangerous-groovy-shell": {
+  "cwe": [
+   94
+  ],
+  "file": "lang/security/audit/dangerous-groovy-shell.yaml",
+  "in_scope": []
+ },
+ "default-resteasy-provider-abuse": {
+  "cwe": [
+   502
+  ],
+  "file": "jax-rs/security/insecure-resteasy.yaml",
+  "in_scope": [
+   502
+  ]
+ },
+ "defaulthttpclient-is-deprecated": {
+  "cwe": [
+   326
+  ],
+  "file": "lang/security/audit/crypto/ssl/defaulthttpclient-is-deprecated.yaml",
+  "in_scope": []
+ },
+ "des-is-deprecated": {
+  "cwe": [
+   326
+  ],
+  "file": "lang/security/audit/crypto/des-is-deprecated.yaml",
+  "in_scope": []
+ },
+ "desede-is-deprecated": {
+  "cwe": [
+   326
+  ],
+  "file": "lang/security/audit/crypto/desede-is-deprecated.yaml",
+  "in_scope": []
+ },
+ "do-privileged-use": {
+  "cwe": [
+   269
+  ],
+  "file": "lang/security/do-privileged-use.yaml",
+  "in_scope": []
+ },
+ "documentbuilderfactory-disallow-doctype-decl-false": {
+  "cwe": [
+   611
+  ],
+  "file": "lang/security/audit/xxe/documentbuilderfactory-disallow-doctype-decl-false.yaml",
+  "in_scope": [
+   611
+  ]
+ },
+ "documentbuilderfactory-disallow-doctype-decl-missing": {
+  "cwe": [
+   611
+  ],
+  "file": "lang/security/audit/xxe/documentbuilderfactory-disallow-doctype-decl-missing.yaml",
+  "in_scope": [
+   611
+  ]
+ },
+ "documentbuilderfactory-external-general-entities-true": {
+  "cwe": [
+   611
+  ],
+  "file": "lang/security/audit/xxe/documentbuilderfactory-external-general-entities-true.yaml",
+  "in_scope": [
+   611
+  ]
+ },
+ "documentbuilderfactory-external-parameter-entities-true": {
+  "cwe": [
+   611
+  ],
+  "file": "lang/security/audit/xxe/documentbuilderfactory-external-parameter-entities-true.yaml",
+  "in_scope": [
+   611
+  ]
+ },
+ "ecb-cipher": {
+  "cwe": [
+   327
+  ],
+  "file": "lang/security/audit/crypto/ecb-cipher.yaml",
+  "in_scope": []
+ },
+ "el-injection": {
+  "cwe": [
+   94
+  ],
+  "file": "lang/security/audit/el-injection.yaml",
+  "in_scope": []
+ },
+ "eqeq": {
+  "cwe": [],
+  "file": "lang/correctness/eqeq.yaml",
+  "in_scope": []
+ },
+ "exported_activity": {
+  "cwe": [
+   926
+  ],
+  "file": "android/security/exported_activity.yaml",
+  "in_scope": []
+ },
+ "find-sql-string-concatenation": {
+  "cwe": [
+   89
+  ],
+  "file": "jboss/security/session_sqli.yaml",
+  "in_scope": [
+   89
+  ]
+ },
+ "formatted-sql-string": {
+  "cwe": [
+   89
+  ],
+  "file": "lang/security/audit/formatted-sql-string.yaml",
+  "in_scope": [
+   89
+  ]
+ },
+ "gcm-detection": {
+  "cwe": [
+   323
+  ],
+  "file": "lang/security/audit/crypto/gcm-detection.yaml",
+  "in_scope": []
+ },
+ "gcm-nonce-reuse": {
+  "cwe": [
+   323
+  ],
+  "file": "lang/security/audit/crypto/gcm-nonce-reuse.yaml",
+  "in_scope": []
+ },
+ "hardcoded-conditional": {
+  "cwe": [],
+  "file": "lang/correctness/hardcoded-conditional.yaml",
+  "in_scope": []
+ },
+ "hibernate-sqli": {
+  "cwe": [
+   89
+  ],
+  "file": "lang/security/audit/sqli/hibernate-sqli.yaml",
+  "in_scope": [
+   89
+  ]
+ },
+ "http-response-splitting": {
+  "cwe": [
+   113
+  ],
+  "file": "lang/security/audit/http-response-splitting.yaml",
+  "in_scope": []
+ },
+ "httpservlet-path-traversal": {
+  "cwe": [
+   22
+  ],
+  "file": "lang/security/httpservlet-path-traversal.yaml",
+  "in_scope": [
+   22
+  ]
+ },
+ "insecure-hostname-verifier": {
+  "cwe": [
+   295
+  ],
+  "file": "lang/security/audit/crypto/ssl/insecure-hostname-verifier.yaml",
+  "in_scope": []
+ },
+ "insecure-jms-deserialization": {
+  "cwe": [
+   502
+  ],
+  "file": "lang/security/insecure-jms-deserialization.yaml",
+  "in_scope": [
+   502
+  ]
+ },
+ "insecure-resteasy-deserialization": {
+  "cwe": [
+   502
+  ],
+  "file": "jax-rs/security/insecure-resteasy.yaml",
+  "in_scope": [
+   502
+  ]
+ },
+ "insecure-smtp-connection": {
+  "cwe": [
+   297
+  ],
+  "file": "lang/security/audit/insecure-smtp-connection.yaml",
+  "in_scope": []
+ },
+ "insecure-trust-manager": {
+  "cwe": [
+   295
+  ],
+  "file": "lang/security/audit/crypto/ssl/insecure-trust-manager.yaml",
+  "in_scope": []
+ },
+ "jackson-unsafe-deserialization": {
+  "cwe": [
+   502
+  ],
+  "file": "lang/security/jackson-unsafe-deserialization.yaml",
+  "in_scope": [
+   502
+  ]
+ },
+ "java-jwt-decode-without-verify": {
+  "cwe": [
+   345
+  ],
+  "file": "java-jwt/security/audit/jwt-decode-without-verify.yaml",
+  "in_scope": []
+ },
+ "java-jwt-hardcoded-secret": {
+  "cwe": [
+   798
+  ],
+  "file": "java-jwt/security/jwt-hardcode.yaml",
+  "in_scope": []
+ },
+ "java-jwt-none-alg": {
+  "cwe": [
+   327
+  ],
+  "file": "java-jwt/security/jwt-none-alg.yaml",
+  "in_scope": []
+ },
+ "java-pattern-from-string-parameter": {
+  "cwe": [
+   1333
+  ],
+  "file": "lang/security/java-pattern-from-string-parameter.yaml",
+  "in_scope": []
+ },
+ "java-reverse-shell": {
+  "cwe": [
+   78
+  ],
+  "file": "lang/security/audit/java-reverse-shell.yaml",
+  "in_scope": []
+ },
+ "jax-rs-path-traversal": {
+  "cwe": [
+   22
+  ],
+  "file": "jax-rs/security/jax-rs-path-traversal.yaml",
+  "in_scope": [
+   22
+  ]
+ },
+ "jdbc-sql-formatted-string": {
+  "cwe": [
+   89
+  ],
+  "file": "lang/security/audit/jdbc-sql-formatted-string.yaml",
+  "in_scope": [
+   89
+  ]
+ },
+ "jdbc-sqli": {
+  "cwe": [
+   89
+  ],
+  "file": "lang/security/audit/sqli/jdbc-sqli.yaml",
+  "in_scope": [
+   89
+  ]
+ },
+ "jdo-sqli": {
+  "cwe": [
+   89
+  ],
+  "file": "lang/security/audit/sqli/jdo-sqli.yaml",
+  "in_scope": [
+   89
+  ]
+ },
+ "jjwt-none-alg": {
+  "cwe": [
+   327
+  ],
+  "file": "jjwt/security/jwt-none-alg.yaml",
+  "in_scope": []
+ },
+ "jpa-sqli": {
+  "cwe": [
+   89
+  ],
+  "file": "lang/security/audit/sqli/jpa-sqli.yaml",
+  "in_scope": [
+   89
+  ]
+ },
+ "ldap-entry-poisoning": {
+  "cwe": [
+   90
+  ],
+  "file": "lang/security/audit/ldap-entry-poisoning.yaml",
+  "in_scope": []
+ },
+ "ldap-injection": {
+  "cwe": [
+   90
+  ],
+  "file": "lang/security/audit/ldap-injection.yaml",
+  "in_scope": []
+ },
+ "manifest-usesCleartextTraffic-ignored-by-nsc": {
+  "cwe": [],
+  "file": "android/best-practice/manifest-security-features.yaml",
+  "in_scope": []
+ },
+ "manifest-usesCleartextTraffic-true": {
+  "cwe": [],
+  "file": "android/best-practice/manifest-security-features.yaml",
+  "in_scope": []
+ },
+ "md5-used-as-password": {
+  "cwe": [
+   327
+  ],
+  "file": "lang/security/audit/md5-used-as-password.yaml",
+  "in_scope": []
+ },
+ "mongodb-nosqli": {
+  "cwe": [
+   943
+  ],
+  "file": "mongodb/security/injection/audit/mongodb-nosqli.yaml",
+  "in_scope": []
+ },
+ "no-direct-response-writer": {
+  "cwe": [
+   79
+  ],
+  "file": "lang/security/audit/xss/no-direct-response-writer.yaml",
+  "in_scope": [
+   79
+  ]
+ },
+ "no-null-cipher": {
+  "cwe": [
+   327
+  ],
+  "file": "lang/security/audit/crypto/no-null-cipher.yaml",
+  "in_scope": []
+ },
+ "no-scriptlets": {
+  "cwe": [
+   116
+  ],
+  "file": "lang/security/audit/xss/jsp/no-scriptlets.yaml",
+  "in_scope": []
+ },
+ "no-static-initialization-vector": {
+  "cwe": [
+   329
+  ],
+  "file": "lang/security/audit/crypto/no-static-initialization-vector.yaml",
+  "in_scope": []
+ },
+ "no-string-eqeq": {
+  "cwe": [],
+  "file": "lang/correctness/no-string-eqeq.yaml",
+  "in_scope": []
+ },
+ "object-deserialization": {
+  "cwe": [
+   502
+  ],
+  "file": "lang/security/audit/object-deserialization.yaml",
+  "in_scope": [
+   502
+  ]
+ },
+ "ognl-injection": {
+  "cwe": [
+   94
+  ],
+  "file": "lang/security/audit/ognl-injection.yaml",
+  "in_scope": []
+ },
+ "overly-permissive-file-permission": {
+  "cwe": [
+   276
+  ],
+  "file": "lang/security/audit/overly-permissive-file-permission.yaml",
+  "in_scope": []
+ },
+ "permissive-cors": {
+  "cwe": [
+   183
+  ],
+  "file": "lang/security/audit/permissive-cors.yaml",
+  "in_scope": []
+ },
+ "rsa-no-padding": {
+  "cwe": [
+   326
+  ],
+  "file": "lang/security/audit/crypto/rsa-no-padding.yaml",
+  "in_scope": []
+ },
+ "saxparserfactory-disallow-doctype-decl-missing": {
+  "cwe": [
+   611
+  ],
+  "file": "lang/security/audit/xxe/saxparserfactory-disallow-doctype-decl-missing.yaml",
+  "in_scope": [
+   611
+  ]
+ },
+ "script-engine-injection": {
+  "cwe": [
+   94
+  ],
+  "file": "lang/security/audit/script-engine-injection.yaml",
+  "in_scope": []
+ },
+ "seam-log-injection": {
+  "cwe": [
+   95
+  ],
+  "file": "jboss/security/seam-log-injection.yaml",
+  "in_scope": []
+ },
+ "security-constraint-http-method": {
+  "cwe": [
+   863
+  ],
+  "file": "servlets/security/security-constraint-http-method.yaml",
+  "in_scope": []
+ },
+ "server-dangerous-class-deserialization": {
+  "cwe": [
+   502
+  ],
+  "file": "rmi/security/server-dangerous-class-deserialization.yaml",
+  "in_scope": [
+   502
+  ]
+ },
+ "server-dangerous-object-deserialization": {
+  "cwe": [
+   502
+  ],
+  "file": "rmi/security/server-dangerous-object-deserialization.yaml",
+  "in_scope": [
+   502
+  ]
+ },
+ "servletresponse-writer-xss": {
+  "cwe": [
+   79
+  ],
+  "file": "lang/security/servletresponse-writer-xss.yaml",
+  "in_scope": [
+   79
+  ]
+ },
+ "spel-injection": {
+  "cwe": [
+   94
+  ],
+  "file": "spring/security/audit/spel-injection.yaml",
+  "in_scope": []
+ },
+ "spring-actuator-dangerous-endpoints-enabled": {
+  "cwe": [
+   200
+  ],
+  "file": "spring/security/audit/spring-actuator-non-health-enabled.yaml",
+  "in_scope": [
+   200
+  ]
+ },
+ "spring-actuator-dangerous-endpoints-enabled-yaml": {
+  "cwe": [
+   200
+  ],
+  "file": "spring/security/audit/spring-actuator-non-health-enabled-yaml.yaml",
+  "in_scope": [
+   200
+  ]
+ },
+ "spring-actuator-fully-enabled": {
+  "cwe": [
+   200
+  ],
+  "file": "spring/security/audit/spring-actuator-fully-enabled.yaml",
+  "in_scope": [
+   200
+  ]
+ },
+ "spring-actuator-fully-enabled-yaml": {
+  "cwe": [
+   200
+  ],
+  "file": "spring/security/audit/spring-actuator-fully-enabled-yaml.yaml",
+  "in_scope": [
+   200
+  ]
+ },
+ "spring-csrf-disabled": {
+  "cwe": [
+   352
+  ],
+  "file": "spring/security/audit/spring-csrf-disabled.yaml",
+  "in_scope": [
+   352
+  ]
+ },
+ "spring-jsp-eval": {
+  "cwe": [
+   95
+  ],
+  "file": "spring/security/audit/spring-jsp-eval.yaml",
+  "in_scope": []
+ },
+ "spring-sqli": {
+  "cwe": [
+   89
+  ],
+  "file": "spring/security/audit/spring-sqli.yaml",
+  "in_scope": [
+   89
+  ]
+ },
+ "spring-unvalidated-redirect": {
+  "cwe": [
+   601
+  ],
+  "file": "spring/security/audit/spring-unvalidated-redirect.yaml",
+  "in_scope": []
+ },
+ "tainted-cmd-from-http-request": {
+  "cwe": [
+   78
+  ],
+  "file": "lang/security/audit/tainted-cmd-from-http-request.yaml",
+  "in_scope": []
+ },
+ "tainted-env-from-http-request": {
+  "cwe": [
+   454
+  ],
+  "file": "lang/security/audit/tainted-env-from-http-request.yaml",
+  "in_scope": []
+ },
+ "tainted-file-path": {
+  "cwe": [
+   23
+  ],
+  "file": "spring/security/injection/tainted-file-path.yaml",
+  "in_scope": []
+ },
+ "tainted-html-string": {
+  "cwe": [
+   79
+  ],
+  "file": "spring/security/injection/tainted-html-string.yaml",
+  "in_scope": [
+   79
+  ]
+ },
+ "tainted-ldapi-from-http-request": {
+  "cwe": [
+   90
+  ],
+  "file": "lang/security/audit/tainted-ldapi-from-http-request.yaml",
+  "in_scope": []
+ },
+ "tainted-session-from-http-request": {
+  "cwe": [
+   501
+  ],
+  "file": "lang/security/audit/tainted-session-from-http-request.yaml",
+  "in_scope": []
+ },
+ "tainted-sql-from-http-request": {
+  "cwe": [
+   89
+  ],
+  "file": "lang/security/audit/sqli/tainted-sql-from-http-request.yaml",
+  "in_scope": [
+   89
+  ]
+ },
+ "tainted-sql-string": {
+  "cwe": [
+   89
+  ],
+  "file": "spring/security/injection/tainted-sql-string.yaml",
+  "in_scope": [
+   89
+  ]
+ },
+ "tainted-sqli": {
+  "cwe": [
+   89
+  ],
+  "file": "aws-lambda/security/tainted-sqli.yaml",
+  "in_scope": [
+   89
+  ]
+ },
+ "tainted-system-command": {
+  "cwe": [
+   78
+  ],
+  "file": "spring/security/injection/tainted-system-command.yaml",
+  "in_scope": []
+ },
+ "tainted-url-host": {
+  "cwe": [
+   918
+  ],
+  "file": "spring/security/injection/tainted-url-host.yaml",
+  "in_scope": [
+   918
+  ]
+ },
+ "tainted-xpath-from-http-request": {
+  "cwe": [
+   643
+  ],
+  "file": "lang/security/audit/tainted-xpath-from-http-request.yaml",
+  "in_scope": []
+ },
+ "transformerfactory-dtds-not-disabled": {
+  "cwe": [
+   611
+  ],
+  "file": "lang/security/audit/xxe/transformerfactory-dtds-not-disabled.yaml",
+  "in_scope": [
+   611
+  ]
+ },
+ "turbine-sqli": {
+  "cwe": [
+   89
+  ],
+  "file": "lang/security/audit/sqli/turbine-sqli.yaml",
+  "in_scope": [
+   89
+  ]
+ },
+ "unencrypted-socket": {
+  "cwe": [
+   319
+  ],
+  "file": "lang/security/audit/crypto/unencrypted-socket.yaml",
+  "in_scope": []
+ },
+ "unrestricted-request-mapping": {
+  "cwe": [
+   352
+  ],
+  "file": "spring/security/unrestricted-request-mapping.yaml",
+  "in_scope": [
+   352
+  ]
+ },
+ "unsafe-reflection": {
+  "cwe": [
+   470
+  ],
+  "file": "lang/security/audit/unsafe-reflection.yaml",
+  "in_scope": []
+ },
+ "unvalidated-redirect": {
+  "cwe": [
+   601
+  ],
+  "file": "lang/security/audit/unvalidated-redirect.yaml",
+  "in_scope": []
+ },
+ "url-rewriting": {
+  "cwe": [
+   200
+  ],
+  "file": "lang/security/audit/url-rewriting.yaml",
+  "in_scope": [
+   200
+  ]
+ },
+ "use-escapexml": {
+  "cwe": [
+   116
+  ],
+  "file": "lang/security/audit/xss/jsp/use-escapexml.yaml",
+  "in_scope": []
+ },
+ "use-jstl-escaping": {
+  "cwe": [
+   116
+  ],
+  "file": "lang/security/audit/xss/jsp/use-jstl-escaping.yaml",
+  "in_scope": []
+ },
+ "use-of-aes-ecb": {
+  "cwe": [
+   327
+  ],
+  "file": "lang/security/audit/crypto/use-of-aes-ecb.yaml",
+  "in_scope": []
+ },
+ "use-of-blowfish": {
+  "cwe": [
+   327
+  ],
+  "file": "lang/security/audit/crypto/use-of-blowfish.yaml",
+  "in_scope": []
+ },
+ "use-of-default-aes": {
+  "cwe": [
+   327
+  ],
+  "file": "lang/security/audit/crypto/use-of-default-aes.yaml",
+  "in_scope": []
+ },
+ "use-of-md5": {
+  "cwe": [
+   328
+  ],
+  "file": "lang/security/audit/crypto/use-of-md5.yaml",
+  "in_scope": []
+ },
+ "use-of-md5-digest-utils": {
+  "cwe": [
+   328
+  ],
+  "file": "lang/security/audit/crypto/use-of-md5-digest-utils.yaml",
+  "in_scope": []
+ },
+ "use-of-rc2": {
+  "cwe": [
+   327
+  ],
+  "file": "lang/security/audit/crypto/use-of-rc2.yaml",
+  "in_scope": []
+ },
+ "use-of-rc4": {
+  "cwe": [
+   327
+  ],
+  "file": "lang/security/audit/crypto/use-of-rc4.yaml",
+  "in_scope": []
+ },
+ "use-of-sha1": {
+  "cwe": [
+   328
+  ],
+  "file": "lang/security/audit/crypto/use-of-sha1.yaml",
+  "in_scope": []
+ },
+ "use-of-sha224": {
+  "cwe": [
+   328
+  ],
+  "file": "lang/security/audit/crypto/use-of-sha224.yaml",
+  "in_scope": []
+ },
+ "use-of-weak-rsa-key": {
+  "cwe": [
+   326
+  ],
+  "file": "lang/security/audit/crypto/weak-rsa.yaml",
+  "in_scope": []
+ },
+ "use-snakeyaml-constructor": {
+  "cwe": [
+   502
+  ],
+  "file": "lang/security/use-snakeyaml-constructor.yaml",
+  "in_scope": [
+   502
+  ]
+ },
+ "vertx-sqli": {
+  "cwe": [
+   89
+  ],
+  "file": "lang/security/audit/sqli/vertx-sqli.yaml",
+  "in_scope": [
+   89
+  ]
+ },
+ "weak-random": {
+  "cwe": [
+   330
+  ],
+  "file": "lang/security/audit/crypto/weak-random.yaml",
+  "in_scope": []
+ },
+ "weak-ssl-context": {
+  "cwe": [
+   326
+  ],
+  "file": "lang/security/audit/weak-ssl-context.yaml",
+  "in_scope": []
+ },
+ "xml-decoder": {
+  "cwe": [
+   611
+  ],
+  "file": "lang/security/audit/xml-decoder.yaml",
+  "in_scope": [
+   611
+  ]
+ },
+ "xmlinputfactory-external-entities-enabled": {
+  "cwe": [
+   611
+  ],
+  "file": "lang/security/xmlinputfactory-external-entities-enabled.yaml",
+  "in_scope": [
+   611
+  ]
+ },
+ "xmlinputfactory-possible-xxe": {
+  "cwe": [
+   611
+  ],
+  "file": "lang/security/xmlinputfactory-possible-xxe.yaml",
+  "in_scope": [
+   611
+  ]
+ },
+ "xssrequestwrapper-is-insecure": {
+  "cwe": [
+   79
+  ],
+  "file": "lang/security/audit/xssrequestwrapper-is-insecure.yaml",
+  "in_scope": [
+   79
+  ]
+ }
+}

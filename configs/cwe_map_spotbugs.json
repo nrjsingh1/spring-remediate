@@ -1,0 +1,578 @@
+{
+ "ANDROID_BROADCAST": {
+  "cwe": 276,
+  "in_scope": false
+ },
+ "ANDROID_EXTERNAL_FILE_ACCESS": {
+  "cwe": 276,
+  "in_scope": false
+ },
+ "ANDROID_GEOLOCATION": {
+  "cwe": 359,
+  "in_scope": false
+ },
+ "ANDROID_WEB_VIEW_JAVASCRIPT": {
+  "cwe": 79,
+  "in_scope": true
+ },
+ "ANDROID_WEB_VIEW_JAVASCRIPT_INTERFACE": {
+  "cwe": 749,
+  "in_scope": false
+ },
+ "ANDROID_WORLD_WRITABLE": {
+  "cwe": 276,
+  "in_scope": false
+ },
+ "AWS_QUERY_INJECTION": {
+  "cwe": 943,
+  "in_scope": false
+ },
+ "BAD_HEXA_CONVERSION": {
+  "cwe": 704,
+  "in_scope": false
+ },
+ "BEAN_PROPERTY_INJECTION": {
+  "cwe": 15,
+  "in_scope": false
+ },
+ "BLOWFISH_KEY_SIZE": {
+  "cwe": 326,
+  "in_scope": false
+ },
+ "CIPHER_INTEGRITY": {
+  "cwe": 353,
+  "in_scope": false
+ },
+ "COMMAND_INJECTION": {
+  "cwe": 78,
+  "in_scope": false
+ },
+ "COOKIE_PERSISTENT": {
+  "cwe": 539,
+  "in_scope": false
+ },
+ "COOKIE_USAGE": {
+  "cwe": 315,
+  "in_scope": false
+ },
+ "CRLF_INJECTION_LOGS": {
+  "cwe": 117,
+  "in_scope": false
+ },
+ "CUSTOM_INJECTION": {
+  "cwe": 89,
+  "in_scope": true
+ },
+ "CUSTOM_MESSAGE_DIGEST": {
+  "cwe": 327,
+  "in_scope": false
+ },
+ "DANGEROUS_PERMISSION_COMBINATION": {
+  "cwe": 732,
+  "in_scope": false
+ },
+ "DEFAULT_HTTP_CLIENT": {
+  "cwe": null,
+  "in_scope": false
+ },
+ "DESERIALIZATION_GADGET": {
+  "cwe": 502,
+  "in_scope": true
+ },
+ "DES_USAGE": {
+  "cwe": 327,
+  "in_scope": false
+ },
+ "ECB_MODE": {
+  "cwe": 327,
+  "in_scope": false
+ },
+ "EL_INJECTION": {
+  "cwe": 94,
+  "in_scope": false
+ },
+ "ENTITY_LEAK": {
+  "cwe": 212,
+  "in_scope": false
+ },
+ "ENTITY_MASS_ASSIGNMENT": {
+  "cwe": 915,
+  "in_scope": false
+ },
+ "ESAPI_ENCRYPTOR": {
+  "cwe": 310,
+  "in_scope": false
+ },
+ "EXTERNAL_CONFIG_CONTROL": {
+  "cwe": 15,
+  "in_scope": false
+ },
+ "FILE_UPLOAD_FILENAME": {
+  "cwe": 22,
+  "in_scope": true
+ },
+ "FORMAT_STRING_MANIPULATION": {
+  "cwe": 134,
+  "in_scope": false
+ },
+ "GROOVY_SHELL": {
+  "cwe": 94,
+  "in_scope": false
+ },
+ "HARD_CODE_KEY": {
+  "cwe": 321,
+  "in_scope": false
+ },
+ "HARD_CODE_PASSWORD": {
+  "cwe": 259,
+  "in_scope": false
+ },
+ "HAZELCAST_SYMMETRIC_ENCRYPTION": {
+  "cwe": 327,
+  "in_scope": false
+ },
+ "HTTPONLY_COOKIE": {
+  "cwe": 1004,
+  "in_scope": false
+ },
+ "HTTP_PARAMETER_POLLUTION": {
+  "cwe": 235,
+  "in_scope": false
+ },
+ "HTTP_RESPONSE_SPLITTING": {
+  "cwe": 113,
+  "in_scope": false
+ },
+ "IMPROPER_UNICODE": {
+  "cwe": 176,
+  "in_scope": false
+ },
+ "INFORMATION_EXPOSURE_THROUGH_AN_ERROR_MESSAGE": {
+  "cwe": 209,
+  "in_scope": false
+ },
+ "INSECURE_COOKIE": {
+  "cwe": 614,
+  "in_scope": false
+ },
+ "INSECURE_SMTP_SSL": {
+  "cwe": 297,
+  "in_scope": false
+ },
+ "JACKSON_UNSAFE_DESERIALIZATION": {
+  "cwe": 502,
+  "in_scope": true
+ },
+ "JAXRS_ENDPOINT": {
+  "cwe": 20,
+  "in_scope": false
+ },
+ "JAXWS_ENDPOINT": {
+  "cwe": 20,
+  "in_scope": false
+ },
+ "JSP_INCLUDE": {
+  "cwe": 917,
+  "in_scope": false
+ },
+ "JSP_JSTL_OUT": {
+  "cwe": 79,
+  "in_scope": true
+ },
+ "JSP_SPRING_EVAL": {
+  "cwe": 917,
+  "in_scope": false
+ },
+ "JSP_XSLT": {
+  "cwe": 94,
+  "in_scope": false
+ },
+ "LDAP_ANONYMOUS": {
+  "cwe": null,
+  "in_scope": false
+ },
+ "LDAP_ENTRY_POISONING": {
+  "cwe": 90,
+  "in_scope": false
+ },
+ "LDAP_INJECTION": {
+  "cwe": 90,
+  "in_scope": false
+ },
+ "MALICIOUS_XSLT": {
+  "cwe": 94,
+  "in_scope": false
+ },
+ "MODIFICATION_AFTER_VALIDATION": {
+  "cwe": 179,
+  "in_scope": false
+ },
+ "NORMALIZATION_AFTER_VALIDATION": {
+  "cwe": 180,
+  "in_scope": false
+ },
+ "NULL_CIPHER": {
+  "cwe": 327,
+  "in_scope": false
+ },
+ "OBJECT_DESERIALIZATION": {
+  "cwe": 502,
+  "in_scope": true
+ },
+ "OGNL_INJECTION": {
+  "cwe": 94,
+  "in_scope": false
+ },
+ "OVERLY_PERMISSIVE_FILE_PERMISSION": {
+  "cwe": 732,
+  "in_scope": false
+ },
+ "PADDING_ORACLE": {
+  "cwe": 326,
+  "in_scope": false
+ },
+ "PATH_TRAVERSAL_IN": {
+  "cwe": 22,
+  "in_scope": true
+ },
+ "PATH_TRAVERSAL_OUT": {
+  "cwe": 22,
+  "in_scope": true
+ },
+ "PERMISSIVE_CORS": {
+  "cwe": 942,
+  "in_scope": false
+ },
+ "PLAY_UNVALIDATED_REDIRECT": {
+  "cwe": 601,
+  "in_scope": false
+ },
+ "POTENTIAL_XML_INJECTION": {
+  "cwe": null,
+  "in_scope": false
+ },
+ "PREDICTABLE_RANDOM": {
+  "cwe": 330,
+  "in_scope": false
+ },
+ "PREDICTABLE_RANDOM_SCALA": {
+  "cwe": 330,
+  "in_scope": false
+ },
+ "REDOS": {
+  "cwe": 400,
+  "in_scope": false
+ },
+ "REQUESTDISPATCHER_FILE_DISCLOSURE": {
+  "cwe": 552,
+  "in_scope": false
+ },
+ "RPC_ENABLED_EXTENSIONS": {
+  "cwe": null,
+  "in_scope": false
+ },
+ "RSA_KEY_SIZE": {
+  "cwe": 326,
+  "in_scope": false
+ },
+ "RSA_NO_PADDING": {
+  "cwe": 780,
+  "in_scope": false
+ },
+ "SAML_IGNORE_COMMENTS": {
+  "cwe": null,
+  "in_scope": false
+ },
+ "SCALA_COMMAND_INJECTION": {
+  "cwe": 78,
+  "in_scope": false
+ },
+ "SCALA_PATH_TRAVERSAL_IN": {
+  "cwe": 22,
+  "in_scope": true
+ },
+ "SCALA_PLAY_SSRF": {
+  "cwe": 918,
+  "in_scope": true
+ },
+ "SCALA_SENSITIVE_DATA_EXPOSURE": {
+  "cwe": 200,
+  "in_scope": true
+ },
+ "SCALA_SQL_INJECTION_ANORM": {
+  "cwe": 89,
+  "in_scope": true
+ },
+ "SCALA_SQL_INJECTION_SLICK": {
+  "cwe": 89,
+  "in_scope": true
+ },
+ "SCALA_XSS_MVC_API": {
+  "cwe": 79,
+  "in_scope": true
+ },
+ "SCALA_XSS_TWIRL": {
+  "cwe": 79,
+  "in_scope": true
+ },
+ "SCRIPT_ENGINE_INJECTION": {
+  "cwe": 94,
+  "in_scope": false
+ },
+ "SEAM_LOG_INJECTION": {
+  "cwe": 94,
+  "in_scope": false
+ },
+ "SERVLET_CONTENT_TYPE": {
+  "cwe": 807,
+  "in_scope": false
+ },
+ "SERVLET_HEADER": {
+  "cwe": 807,
+  "in_scope": false
+ },
+ "SERVLET_HEADER_REFERER": {
+  "cwe": 807,
+  "in_scope": false
+ },
+ "SERVLET_HEADER_USER_AGENT": {
+  "cwe": 807,
+  "in_scope": false
+ },
+ "SERVLET_PARAMETER": {
+  "cwe": 20,
+  "in_scope": false
+ },
+ "SERVLET_QUERY_STRING": {
+  "cwe": 20,
+  "in_scope": false
+ },
+ "SERVLET_SERVER_NAME": {
+  "cwe": 807,
+  "in_scope": false
+ },
+ "SERVLET_SESSION_ID": {
+  "cwe": 20,
+  "in_scope": false
+ },
+ "SMTP_HEADER_INJECTION": {
+  "cwe": 93,
+  "in_scope": false
+ },
+ "SPEL_INJECTION": {
+  "cwe": 94,
+  "in_scope": false
+ },
+ "SPRING_CSRF_PROTECTION_DISABLED": {
+  "cwe": 352,
+  "in_scope": true
+ },
+ "SPRING_CSRF_UNRESTRICTED_REQUEST_MAPPING": {
+  "cwe": 352,
+  "in_scope": true
+ },
+ "SPRING_ENDPOINT": {
+  "cwe": null,
+  "in_scope": false
+ },
+ "SPRING_FILE_DISCLOSURE": {
+  "cwe": 552,
+  "in_scope": false
+ },
+ "SPRING_UNVALIDATED_REDIRECT": {
+  "cwe": 601,
+  "in_scope": false
+ },
+ "SQL_INJECTION": {
+  "cwe": 89,
+  "in_scope": true
+ },
+ "SQL_INJECTION_ANDROID": {
+  "cwe": 89,
+  "in_scope": true
+ },
+ "SQL_INJECTION_HIBERNATE": {
+  "cwe": 564,
+  "in_scope": false
+ },
+ "SQL_INJECTION_JDBC": {
+  "cwe": 89,
+  "in_scope": true
+ },
+ "SQL_INJECTION_JDO": {
+  "cwe": 89,
+  "in_scope": true
+ },
+ "SQL_INJECTION_JPA": {
+  "cwe": 89,
+  "in_scope": true
+ },
+ "SQL_INJECTION_SPRING_JDBC": {
+  "cwe": 89,
+  "in_scope": true
+ },
+ "SQL_INJECTION_TURBINE": {
+  "cwe": 89,
+  "in_scope": true
+ },
+ "SQL_INJECTION_VERTX": {
+  "cwe": 89,
+  "in_scope": true
+ },
+ "SSL_CONTEXT": {
+  "cwe": null,
+  "in_scope": false
+ },
+ "STATIC_IV": {
+  "cwe": 329,
+  "in_scope": false
+ },
+ "STRUTS1_ENDPOINT": {
+  "cwe": null,
+  "in_scope": false
+ },
+ "STRUTS2_ENDPOINT": {
+  "cwe": null,
+  "in_scope": false
+ },
+ "STRUTS_FILE_DISCLOSURE": {
+  "cwe": 552,
+  "in_scope": false
+ },
+ "STRUTS_FORM_VALIDATION": {
+  "cwe": 106,
+  "in_scope": false
+ },
+ "TAPESTRY_ENDPOINT": {
+  "cwe": 20,
+  "in_scope": false
+ },
+ "TDES_USAGE": {
+  "cwe": 326,
+  "in_scope": false
+ },
+ "TEMPLATE_INJECTION_FREEMARKER": {
+  "cwe": 94,
+  "in_scope": false
+ },
+ "TEMPLATE_INJECTION_PEBBLE": {
+  "cwe": 94,
+  "in_scope": false
+ },
+ "TEMPLATE_INJECTION_VELOCITY": {
+  "cwe": 94,
+  "in_scope": false
+ },
+ "TRUST_BOUNDARY_VIOLATION": {
+  "cwe": 501,
+  "in_scope": false
+ },
+ "UNENCRYPTED_SERVER_SOCKET": {
+  "cwe": 319,
+  "in_scope": false
+ },
+ "UNENCRYPTED_SOCKET": {
+  "cwe": 319,
+  "in_scope": false
+ },
+ "UNSAFE_HASH_EQUALS": {
+  "cwe": 203,
+  "in_scope": false
+ },
+ "UNVALIDATED_REDIRECT": {
+  "cwe": 601,
+  "in_scope": false
+ },
+ "URLCONNECTION_SSRF_FD": {
+  "cwe": 918,
+  "in_scope": true
+ },
+ "URL_REWRITING": {
+  "cwe": 601,
+  "in_scope": false
+ },
+ "WEAK_FILENAMEUTILS": {
+  "cwe": 158,
+  "in_scope": false
+ },
+ "WEAK_HOSTNAME_VERIFIER": {
+  "cwe": 295,
+  "in_scope": false
+ },
+ "WEAK_MESSAGE_DIGEST_MD5": {
+  "cwe": 328,
+  "in_scope": false
+ },
+ "WEAK_MESSAGE_DIGEST_SHA1": {
+  "cwe": 328,
+  "in_scope": false
+ },
+ "WEAK_TRUST_MANAGER": {
+  "cwe": 295,
+  "in_scope": false
+ },
+ "WICKET_ENDPOINT": {
+  "cwe": 20,
+  "in_scope": false
+ },
+ "WICKET_XSS1": {
+  "cwe": 79,
+  "in_scope": true
+ },
+ "XML_DECODER": {
+  "cwe": 502,
+  "in_scope": true
+ },
+ "XPATH_INJECTION": {
+  "cwe": 643,
+  "in_scope": false
+ },
+ "XSS_JSP_PRINT": {
+  "cwe": 79,
+  "in_scope": true
+ },
+ "XSS_REQUEST_WRAPPER": {
+  "cwe": 79,
+  "in_scope": true
+ },
+ "XSS_SERVLET": {
+  "cwe": 79,
+  "in_scope": true
+ },
+ "XXE_DOCUMENT": {
+  "cwe": 611,
+  "in_scope": true
+ },
+ "XXE_DTD_TRANSFORM_FACTORY": {
+  "cwe": 611,
+  "in_scope": true
+ },
+ "XXE_SAXPARSER": {
+  "cwe": 611,
+  "in_scope": true
+ },
+ "XXE_SCHEMA_FACTORY": {
+  "cwe": 611,
+  "in_scope": true
+ },
+ "XXE_VALIDATOR": {
+  "cwe": 611,
+  "in_scope": true
+ },
+ "XXE_XMLREADER": {
+  "cwe": 611,
+  "in_scope": true
+ },
+ "XXE_XMLSTREAMREADER": {
+  "cwe": 611,
+  "in_scope": true
+ },
+ "XXE_XPATH": {
+  "cwe": 611,
+  "in_scope": true
+ },
+ "XXE_XSLT_TRANSFORM_FACTORY": {
+  "cwe": 611,
+  "in_scope": true
+ }
+}
