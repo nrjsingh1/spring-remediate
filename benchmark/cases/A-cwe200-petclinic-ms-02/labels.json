@@ -1,0 +1,13 @@
+{
+  "case_id": "A-cwe200-petclinic-ms-02",
+  "vulnerabilities": [
+    {
+      "cwe": "CWE-200",
+      "file": "spring-petclinic-vets-service/src/main/resources/application.properties",
+      "start_line": 1,
+      "end_line": 1,
+      "method": "management configuration"
+    }
+  ],
+  "fixed_version_expected": []
+}

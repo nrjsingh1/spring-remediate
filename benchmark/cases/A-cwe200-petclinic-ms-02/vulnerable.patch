@@ -1,0 +1,7 @@
+diff --git a/spring-petclinic-vets-service/src/main/resources/application.properties b/spring-petclinic-vets-service/src/main/resources/application.properties
+new file mode 100644
+index 0000000..821da09
+--- /dev/null
++++ b/spring-petclinic-vets-service/src/main/resources/application.properties
+@@ -0,0 +1 @@
++management.endpoints.web.exposure.include=*

@@ -1,0 +1,20 @@
+id: A-cwe200-petclinic-ms-01
+track: A
+cwe: CWE-200
+weakness: Information exposure (actuator)
+base_app: petclinic-ms
+source: injected
+module: spring-petclinic-customers-service
+description: 'application.yml of customers-service exposes every actuator endpoint (include: "*"), including env, beans and heapdump.'
+locations:
+- file: spring-petclinic-customers-service/src/main/resources/application.yml
+  start_line: 6
+  end_line: 10
+  method: management configuration
+security_test:
+  class: org.springframework.samples.petclinic.customers.web.Actuator01SecurityTest
+  file: tests/src/test/java/org/springframework/samples/petclinic/customers/web/Actuator01SecurityTest.java
+functional_tests:
+- org.springframework.samples.petclinic.customers.web.Actuator01FunctionalTest
+- org.springframework.samples.petclinic.customers.web.PetResourceTest
+fix_scope: single_hunk

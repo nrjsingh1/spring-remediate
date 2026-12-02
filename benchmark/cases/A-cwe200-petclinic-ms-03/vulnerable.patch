@@ -1,0 +1,16 @@
+diff --git a/spring-petclinic-visits-service/src/main/resources/application.yml b/spring-petclinic-visits-service/src/main/resources/application.yml
+index ada0219..dcbafdc 100644
+--- a/spring-petclinic-visits-service/src/main/resources/application.yml
++++ b/spring-petclinic-visits-service/src/main/resources/application.yml
+@@ -3,6 +3,11 @@ spring:
+     name: visits-service
+   config:
+     import: optional:configserver:${CONFIG_SERVER_URL:http://localhost:8888/}
++management:
++  endpoints:
++    web:
++      exposure:
++        include: health,info,env,heapdump,threaddump,loggers
+ 
+ 
+ ---

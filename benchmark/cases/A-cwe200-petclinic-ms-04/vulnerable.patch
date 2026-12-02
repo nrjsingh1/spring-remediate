@@ -1,0 +1,15 @@
+diff --git a/spring-petclinic-customers-service/src/main/resources/application.yml b/spring-petclinic-customers-service/src/main/resources/application.yml
+index 7c95adf..4ff9946 100644
+--- a/spring-petclinic-customers-service/src/main/resources/application.yml
++++ b/spring-petclinic-customers-service/src/main/resources/application.yml
+@@ -3,6 +3,10 @@ spring:
+     name: customers-service
+   config:
+     import: optional:configserver:${CONFIG_SERVER_URL:http://localhost:8888/}
++management:
++  endpoint:
++    health:
++      show-details: always
+ 
+ 
+ ---

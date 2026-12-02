@@ -1,0 +1,20 @@
+id: A-cwe200-petclinic-ms-05
+track: A
+cwe: CWE-200
+weakness: Information exposure (actuator)
+base_app: petclinic-ms
+source: injected
+module: spring-petclinic-vets-service
+description: application.yml of vets-service exposes the env endpoint and sets management.endpoint.env.show-values to ALWAYS, so property values are readable.
+locations:
+- file: spring-petclinic-vets-service/src/main/resources/application.yml
+  start_line: 6
+  end_line: 13
+  method: management configuration
+security_test:
+  class: org.springframework.samples.petclinic.vets.web.Actuator05SecurityTest
+  file: tests/src/test/java/org/springframework/samples/petclinic/vets/web/Actuator05SecurityTest.java
+functional_tests:
+- org.springframework.samples.petclinic.vets.web.Actuator05FunctionalTest
+- org.springframework.samples.petclinic.vets.web.VetResourceTest
+fix_scope: single_hunk

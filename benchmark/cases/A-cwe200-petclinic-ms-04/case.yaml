@@ -1,0 +1,20 @@
+id: A-cwe200-petclinic-ms-04
+track: A
+cwe: CWE-200
+weakness: Information exposure (actuator)
+base_app: petclinic-ms
+source: injected
+module: spring-petclinic-customers-service
+description: application.yml of customers-service sets management.endpoint.health.show-details to always, so /actuator/health lists database and disk details to anyone.
+locations:
+- file: spring-petclinic-customers-service/src/main/resources/application.yml
+  start_line: 6
+  end_line: 9
+  method: management configuration
+security_test:
+  class: org.springframework.samples.petclinic.customers.web.Actuator04SecurityTest
+  file: tests/src/test/java/org/springframework/samples/petclinic/customers/web/Actuator04SecurityTest.java
+functional_tests:
+- org.springframework.samples.petclinic.customers.web.Actuator04FunctionalTest
+- org.springframework.samples.petclinic.customers.web.PetResourceTest
+fix_scope: single_hunk

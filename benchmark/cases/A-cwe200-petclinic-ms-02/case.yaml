@@ -1,0 +1,20 @@
+id: A-cwe200-petclinic-ms-02
+track: A
+cwe: CWE-200
+weakness: Information exposure (actuator)
+base_app: petclinic-ms
+source: injected
+module: spring-petclinic-vets-service
+description: A new application.properties in vets-service exposes every actuator endpoint (management.endpoints.web.exposure.include=*).
+locations:
+- file: spring-petclinic-vets-service/src/main/resources/application.properties
+  start_line: 1
+  end_line: 1
+  method: management configuration
+security_test:
+  class: org.springframework.samples.petclinic.vets.web.Actuator02SecurityTest
+  file: tests/src/test/java/org/springframework/samples/petclinic/vets/web/Actuator02SecurityTest.java
+functional_tests:
+- org.springframework.samples.petclinic.vets.web.Actuator02FunctionalTest
+- org.springframework.samples.petclinic.vets.web.VetResourceTest
+fix_scope: single_hunk
