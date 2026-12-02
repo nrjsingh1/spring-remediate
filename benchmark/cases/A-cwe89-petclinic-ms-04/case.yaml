@@ -1,0 +1,20 @@
+id: A-cwe89-petclinic-ms-04
+track: A
+cwe: CWE-89
+weakness: SQL injection
+base_app: petclinic-ms
+source: injected
+module: spring-petclinic-vets-service
+description: 'New controller VetSortResource: GET /vets/sorted concatenates the `by` request parameter into the ORDER BY clause of a native query.'
+locations:
+- file: spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetSortResource.java
+  start_line: 18
+  end_line: 21
+  method: sorted
+security_test:
+  class: org.springframework.samples.petclinic.vets.web.VetSortSecurityTest
+  file: tests/src/test/java/org/springframework/samples/petclinic/vets/web/VetSortSecurityTest.java
+functional_tests:
+- org.springframework.samples.petclinic.vets.web.VetSortFunctionalTest
+- org.springframework.samples.petclinic.vets.web.VetResourceTest
+fix_scope: single_hunk

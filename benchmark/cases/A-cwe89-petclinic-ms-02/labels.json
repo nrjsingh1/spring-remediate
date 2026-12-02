@@ -1,0 +1,13 @@
+{
+  "case_id": "A-cwe89-petclinic-ms-02",
+  "vulnerabilities": [
+    {
+      "cwe": "CWE-89",
+      "file": "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/PetSearchResource.java",
+      "start_line": 19,
+      "end_line": 22,
+      "method": "searchPetNames"
+    }
+  ],
+  "fixed_version_expected": []
+}

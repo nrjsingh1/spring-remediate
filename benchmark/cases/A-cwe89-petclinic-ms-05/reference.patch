@@ -1,0 +1,57 @@
+diff --git a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/model/OwnerRepository.java b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/model/OwnerRepository.java
+index aa720f2..a06b83b 100644
+--- a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/model/OwnerRepository.java
++++ b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/model/OwnerRepository.java
+@@ -17,6 +17,8 @@ package org.springframework.samples.petclinic.customers.model;
+ 
+ import org.springframework.data.jpa.repository.JpaRepository;
+ 
++import java.util.List;
++
+ /**
+  * Repository class for <code>Owner</code> domain objects All method names are compliant with Spring Data naming
+  * conventions so this interface can easily be extended for Spring Data See here: http://static.springsource.org/spring-data/jpa/docs/current/reference/html/jpa.repositories.html#jpa.query-methods.query-creation
+@@ -27,4 +29,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
+  * @author Michael Isvy
+  * @author Maciej Szarlinski
+  */
+-public interface OwnerRepository extends JpaRepository<Owner, Integer> { }
++public interface OwnerRepository extends JpaRepository<Owner, Integer> {
++
++    List<Owner> findByCity(String city);
++}
+diff --git a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/OwnerResource.java b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/OwnerResource.java
+index c54dbca..c77d964 100644
+--- a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/OwnerResource.java
++++ b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/OwnerResource.java
+@@ -16,8 +16,6 @@
+ package org.springframework.samples.petclinic.customers.web;
+ 
+ import io.micrometer.core.annotation.Timed;
+-import jakarta.persistence.EntityManager;
+-import jakarta.persistence.PersistenceContext;
+ import jakarta.validation.Valid;
+ import jakarta.validation.constraints.Min;
+ import org.slf4j.Logger;
+@@ -45,9 +43,6 @@ class OwnerResource {
+ 
+     private static final Logger log = LoggerFactory.getLogger(OwnerResource.class);
+ 
+-    @PersistenceContext
+-    private EntityManager entityManager;
+-
+     private final OwnerRepository ownerRepository;
+     private final OwnerEntityMapper ownerEntityMapper;
+ 
+@@ -86,10 +81,8 @@ class OwnerResource {
+      * Read owners of one city
+      */
+     @GetMapping(value = "/by-city")
+-    @SuppressWarnings("unchecked")
+     public List<Owner> findByCity(@RequestParam("city") String city) {
+-        String query = String.format("SELECT * FROM owners WHERE city = '%s'", city);
+-        return entityManager.createNativeQuery(query, Owner.class).getResultList();
++        return ownerRepository.findByCity(city);
+     }
+ 
+     /**

@@ -1,0 +1,13 @@
+{
+  "case_id": "A-cwe89-petclinic-ms-04",
+  "vulnerabilities": [
+    {
+      "cwe": "CWE-89",
+      "file": "spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetSortResource.java",
+      "start_line": 18,
+      "end_line": 21,
+      "method": "sorted"
+    }
+  ],
+  "fixed_version_expected": []
+}

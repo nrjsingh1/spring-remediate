@@ -1,0 +1,20 @@
+id: A-cwe89-petclinic-ms-05
+track: A
+cwe: CWE-89
+weakness: SQL injection
+base_app: petclinic-ms
+source: injected
+module: spring-petclinic-customers-service
+description: New endpoint GET /owners/by-city builds a native query with String.format and the city request parameter.
+locations:
+- file: spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/OwnerResource.java
+  start_line: 88
+  end_line: 92
+  method: findByCity
+security_test:
+  class: org.springframework.samples.petclinic.customers.web.OwnerCitySecurityTest
+  file: tests/src/test/java/org/springframework/samples/petclinic/customers/web/OwnerCitySecurityTest.java
+functional_tests:
+- org.springframework.samples.petclinic.customers.web.OwnerCityFunctionalTest
+- org.springframework.samples.petclinic.customers.web.PetResourceTest
+fix_scope: multi_file

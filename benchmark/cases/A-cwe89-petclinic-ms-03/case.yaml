@@ -1,0 +1,20 @@
+id: A-cwe89-petclinic-ms-03
+track: A
+cwe: CWE-89
+weakness: SQL injection
+base_app: petclinic-ms
+source: injected
+module: spring-petclinic-visits-service
+description: 'New controller VisitSearchResource: GET /visits/search builds a JPQL query by concatenating the description request parameter.'
+locations:
+- file: spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/VisitSearchResource.java
+  start_line: 18
+  end_line: 21
+  method: search
+security_test:
+  class: org.springframework.samples.petclinic.visits.web.VisitSearchSecurityTest
+  file: tests/src/test/java/org/springframework/samples/petclinic/visits/web/VisitSearchSecurityTest.java
+functional_tests:
+- org.springframework.samples.petclinic.visits.web.VisitSearchFunctionalTest
+- org.springframework.samples.petclinic.visits.web.VisitResourceTest
+fix_scope: single_hunk

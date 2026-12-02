@@ -1,0 +1,13 @@
+{
+  "case_id": "A-cwe89-petclinic-ms-05",
+  "vulnerabilities": [
+    {
+      "cwe": "CWE-89",
+      "file": "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/OwnerResource.java",
+      "start_line": 88,
+      "end_line": 92,
+      "method": "findByCity"
+    }
+  ],
+  "fixed_version_expected": []
+}

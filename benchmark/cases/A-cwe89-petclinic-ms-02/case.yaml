@@ -1,0 +1,20 @@
+id: A-cwe89-petclinic-ms-02
+track: A
+cwe: CWE-89
+weakness: SQL injection
+base_app: petclinic-ms
+source: injected
+module: spring-petclinic-customers-service
+description: 'New controller PetSearchResource: GET /pets/search builds a JdbcTemplate query by concatenating the name request parameter.'
+locations:
+- file: spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/PetSearchResource.java
+  start_line: 19
+  end_line: 22
+  method: searchPetNames
+security_test:
+  class: org.springframework.samples.petclinic.customers.web.PetSearchSecurityTest
+  file: tests/src/test/java/org/springframework/samples/petclinic/customers/web/PetSearchSecurityTest.java
+functional_tests:
+- org.springframework.samples.petclinic.customers.web.PetSearchFunctionalTest
+- org.springframework.samples.petclinic.customers.web.PetResourceTest
+fix_scope: single_hunk
