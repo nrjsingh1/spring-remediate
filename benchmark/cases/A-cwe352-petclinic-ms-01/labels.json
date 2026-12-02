@@ -1,0 +1,13 @@
+{
+  "case_id": "A-cwe352-petclinic-ms-01",
+  "vulnerabilities": [
+    {
+      "cwe": "CWE-352",
+      "file": "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/config/SecurityConfig.java",
+      "start_line": 14,
+      "end_line": 17,
+      "method": "filterChain"
+    }
+  ],
+  "fixed_version_expected": []
+}

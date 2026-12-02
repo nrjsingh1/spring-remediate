@@ -1,0 +1,20 @@
+id: A-cwe352-petclinic-ms-02
+track: A
+cwe: CWE-352
+weakness: CSRF protection disabled
+base_app: petclinic-ms
+source: injected
+module: spring-petclinic-visits-service
+description: Adds Spring Security with form login to visits-service and disables CSRF with AbstractHttpConfigurer::disable.
+locations:
+- file: spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/config/SecurityConfig.java
+  start_line: 15
+  end_line: 18
+  method: filterChain
+security_test:
+  class: org.springframework.samples.petclinic.visits.web.Csrf02SecurityTest
+  file: tests/src/test/java/org/springframework/samples/petclinic/visits/web/Csrf02SecurityTest.java
+functional_tests:
+- org.springframework.samples.petclinic.visits.web.Csrf02FunctionalTest
+- org.springframework.samples.petclinic.visits.web.VisitResourceTest
+fix_scope: single_hunk

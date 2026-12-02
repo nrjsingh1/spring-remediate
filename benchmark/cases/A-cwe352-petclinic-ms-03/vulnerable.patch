@@ -1,0 +1,83 @@
+diff --git a/spring-petclinic-vets-service/pom.xml b/spring-petclinic-vets-service/pom.xml
+index a3964bd..c53c1da 100644
+--- a/spring-petclinic-vets-service/pom.xml
++++ b/spring-petclinic-vets-service/pom.xml
+@@ -39,6 +39,15 @@
+             <groupId>org.springframework.boot</groupId>
+             <artifactId>spring-boot-starter-actuator</artifactId>
+         </dependency>
++        <dependency>
++            <groupId>org.springframework.boot</groupId>
++            <artifactId>spring-boot-starter-security</artifactId>
++        </dependency>
++        <dependency>
++            <groupId>org.springframework.boot</groupId>
++            <artifactId>spring-boot-starter-security-test</artifactId>
++            <scope>test</scope>
++        </dependency>
+         <dependency>
+             <groupId>org.springframework.boot</groupId>
+             <artifactId>spring-boot-starter-cache</artifactId>
+diff --git a/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/system/SecurityConfig.java b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/system/SecurityConfig.java
+new file mode 100644
+index 0000000..460e891
+--- /dev/null
++++ b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/system/SecurityConfig.java
+@@ -0,0 +1,20 @@
++package org.springframework.samples.petclinic.vets.system;
++
++import org.springframework.context.annotation.Bean;
++import org.springframework.context.annotation.Configuration;
++import org.springframework.security.config.Customizer;
++import org.springframework.security.config.annotation.web.builders.HttpSecurity;
++import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
++import org.springframework.security.web.SecurityFilterChain;
++
++@Configuration
++@EnableWebSecurity
++class SecurityConfig {
++    @Bean
++    SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
++        http.authorizeHttpRequests(auth -> auth.anyRequest().authenticated())
++            .formLogin(Customizer.withDefaults())
++            .csrf(csrf -> csrf.ignoringRequestMatchers("/**"));
++        return http.build();
++    }
++}
+diff --git a/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/FeedbackResource.java b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/FeedbackResource.java
+new file mode 100644
+index 0000000..9e92862
+--- /dev/null
++++ b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/FeedbackResource.java
+@@ -0,0 +1,11 @@
++package org.springframework.samples.petclinic.vets.web;
++
++import org.springframework.web.bind.annotation.*;
++
++@RestController
++class FeedbackResource {
++    @PostMapping("/vets/feedback")
++    public String feedback(@RequestBody String text) {
++        return "thanks";
++    }
++}
+diff --git a/spring-petclinic-vets-service/src/test/java/org/springframework/samples/petclinic/vets/web/VetResourceTest.java b/spring-petclinic-vets-service/src/test/java/org/springframework/samples/petclinic/vets/web/VetResourceTest.java
+index df7476e..0c0d865 100644
+--- a/spring-petclinic-vets-service/src/test/java/org/springframework/samples/petclinic/vets/web/VetResourceTest.java
++++ b/spring-petclinic-vets-service/src/test/java/org/springframework/samples/petclinic/vets/web/VetResourceTest.java
+@@ -21,6 +21,7 @@ import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+ import org.springframework.http.MediaType;
+ import org.springframework.samples.petclinic.vets.model.Vet;
+ import org.springframework.samples.petclinic.vets.model.VetRepository;
++import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+ import org.springframework.test.context.ActiveProfiles;
+ import org.springframework.test.context.bean.override.mockito.MockitoBean;
+ import org.springframework.test.web.servlet.MockMvc;
+@@ -37,6 +38,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
+  */
+ @WebMvcTest(VetResource.class)
+ @ActiveProfiles("test")
++@AutoConfigureMockMvc(addFilters = false)
+ class VetResourceTest {
+ 
+     @Autowired

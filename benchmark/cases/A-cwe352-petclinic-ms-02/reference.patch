@@ -1,0 +1,22 @@
+diff --git a/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/config/SecurityConfig.java b/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/config/SecurityConfig.java
+index 22086ff..7cf813a 100644
+--- a/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/config/SecurityConfig.java
++++ b/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/config/SecurityConfig.java
+@@ -6,7 +6,6 @@ import org.springframework.security.config.Customizer;
+ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+ import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+ import org.springframework.security.web.SecurityFilterChain;
+-import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
+ 
+ @Configuration
+ @EnableWebSecurity
+@@ -14,8 +13,7 @@ class SecurityConfig {
+     @Bean
+     SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+         http.authorizeHttpRequests(auth -> auth.anyRequest().authenticated())
+-            .formLogin(Customizer.withDefaults())
+-            .csrf(AbstractHttpConfigurer::disable);
++            .formLogin(Customizer.withDefaults());
+         return http.build();
+     }
+ }

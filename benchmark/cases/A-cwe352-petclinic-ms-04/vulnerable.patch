@@ -1,0 +1,83 @@
+diff --git a/spring-petclinic-customers-service/pom.xml b/spring-petclinic-customers-service/pom.xml
+index f14d7b9..f5c5c80 100644
+--- a/spring-petclinic-customers-service/pom.xml
++++ b/spring-petclinic-customers-service/pom.xml
+@@ -25,6 +25,15 @@
+         <dependency>
+             <groupId>org.springframework.boot</groupId>
+             <artifactId>spring-boot-starter-actuator</artifactId>
++        </dependency>
++        <dependency>
++            <groupId>org.springframework.boot</groupId>
++            <artifactId>spring-boot-starter-security</artifactId>
++        </dependency>
++        <dependency>
++            <groupId>org.springframework.boot</groupId>
++            <artifactId>spring-boot-starter-security-test</artifactId>
++            <scope>test</scope>
+         </dependency>
+ 		<dependency>
+ 			<groupId>org.springframework.boot</groupId>
+diff --git a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/config/SecurityConfig.java b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/config/SecurityConfig.java
+new file mode 100644
+index 0000000..cf99965
+--- /dev/null
++++ b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/config/SecurityConfig.java
+@@ -0,0 +1,20 @@
++package org.springframework.samples.petclinic.customers.config;
++
++import org.springframework.context.annotation.Bean;
++import org.springframework.context.annotation.Configuration;
++import org.springframework.security.config.Customizer;
++import org.springframework.security.config.annotation.web.builders.HttpSecurity;
++import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
++import org.springframework.security.web.SecurityFilterChain;
++
++@Configuration
++@EnableWebSecurity
++class SecurityConfig {
++    @Bean
++    SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
++        http.authorizeHttpRequests(auth -> auth.requestMatchers("/webhooks/**").permitAll().anyRequest().authenticated())
++            .formLogin(Customizer.withDefaults())
++            .csrf(csrf -> csrf.ignoringRequestMatchers("/webhooks/**", "/owners/**"));
++        return http.build();
++    }
++}
+diff --git a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/WebhookResource.java b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/WebhookResource.java
+new file mode 100644
+index 0000000..66f6b56
+--- /dev/null
++++ b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/WebhookResource.java
+@@ -0,0 +1,11 @@
++package org.springframework.samples.petclinic.customers.web;
++
++import org.springframework.web.bind.annotation.*;
++
++@RestController
++class WebhookResource {
++    @PostMapping("/webhooks/ping")
++    public String ping() {
++        return "pong";
++    }
++}
+diff --git a/spring-petclinic-customers-service/src/test/java/org/springframework/samples/petclinic/customers/web/PetResourceTest.java b/spring-petclinic-customers-service/src/test/java/org/springframework/samples/petclinic/customers/web/PetResourceTest.java
+index 7718655..f0100c1 100644
+--- a/spring-petclinic-customers-service/src/test/java/org/springframework/samples/petclinic/customers/web/PetResourceTest.java
++++ b/spring-petclinic-customers-service/src/test/java/org/springframework/samples/petclinic/customers/web/PetResourceTest.java
+@@ -12,6 +12,7 @@ import org.springframework.samples.petclinic.customers.model.OwnerRepository;
+ import org.springframework.samples.petclinic.customers.model.Pet;
+ import org.springframework.samples.petclinic.customers.model.PetRepository;
+ import org.springframework.samples.petclinic.customers.model.PetType;
++import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+ import org.springframework.test.context.ActiveProfiles;
+ import org.springframework.test.context.bean.override.mockito.MockitoBean;
+ import org.springframework.test.web.servlet.MockMvc;
+@@ -33,6 +34,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
+  */
+ @WebMvcTest(PetResource.class)
+ @ActiveProfiles("test")
++@AutoConfigureMockMvc(addFilters = false)
+ class PetResourceTest {
+ 
+     @Autowired
