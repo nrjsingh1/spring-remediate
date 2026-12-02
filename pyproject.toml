@@ -5,5 +5,6 @@ description = "Detection and RAG-based repair of security weaknesses in Spring B
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "chromadb>=1.5.9",
     "pyyaml>=6.0.3",
 ]

@@ -1,0 +1,14 @@
+<<<<<<< SEARCH
+        try (ObjectInputStream in = new ObjectInputStream(file.getInputStream())) {
+            PetNote note = (PetNote) in.readObject();
+            return note.name;
+        } catch (IOException | ClassNotFoundException e) {
+=======
+        try (ObjectInputStream in = new ObjectInputStream(file.getInputStream())) {
+            Object obj = in.readObject();
+            if (!(obj instanceof PetNote note)) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "invalid import file");
+            }
+            return note.name;
+        } catch (IOException | ClassNotFoundException e) {
+>>>>>>> REPLACE

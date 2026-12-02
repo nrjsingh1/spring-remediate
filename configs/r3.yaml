@@ -1,0 +1,8 @@
+# R3: B0 plus retrieved reference material (both). Hybrid retrieval: CWE filter, then vector similarity to the vulnerable code.
+id: R3
+model: cheap
+temperature: 0.5
+repeats: 3
+retrieval: both
+k_guidelines: 3
+k_patches: 2

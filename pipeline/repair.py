@@ -45,6 +45,21 @@ Fix the vulnerability.
 
 {FORMAT}"""
 
+def build_prompt(cfg, c, lab, w):
+    """B0 prompt, plus retrieved reference material when cfg['retrieval'] is guidelines | patches | both. Returns (prompt, retrieved)."""
+    base = b0_prompt(c, lab, w); mode = cfg.get("retrieval", "none")
+    if mode == "none": return base, []
+    from pipeline import retrieve
+    code = (w / lab["file"]).read_text().splitlines()
+    snippet = "\n".join(code[max(0, lab["start_line"] - 3): lab["end_line"] + 2])
+    query = f"{c['weakness']} {c['cwe']} Spring Boot Java fix\n{snippet}"; n = int(c["cwe"].split("-")[1]); hits = []
+    if mode in ("guidelines", "both"): hits += retrieve.retrieve(query, n, "guideline", cfg.get("k_guidelines", 3))
+    if mode in ("patches", "both"): hits += retrieve.retrieve(query, n, "patch", cfg.get("k_patches", 2))
+    if not hits: return base, []
+    material = "\n\n".join(f"[{i}] ({h['source']})\n{h['text']}" for i, h in enumerate(hits, 1))
+    block = f"Reference material retrieved for this weakness (it may not match this code exactly; use it only where relevant):\n\n{material}\n\nFix the vulnerability."
+    return base.replace("Fix the vulnerability.", block, 1), [{k: h[k] for k in ("id", "title", "source", "distance")} for h in hits]
+
 BLOCK = re.compile(r"<<<<<<< SEARCH\n(.*?)\n=======\n(.*?)\n?>>>>>>> REPLACE", re.S)
 
 def _indent(line): return len(line) - len(line.lstrip(" "))
@@ -85,7 +100,7 @@ def run_one(cfg, case_dir, rep):
     verdict = {"case": c["id"], "config": cfg["id"], "rep": rep, "cwe": c["cwe"], "fix_scope": c["fix_scope"]}
     with tempfile.TemporaryDirectory() as tmp:
         w = build_tree(case_dir, c, tmp)
-        prompt = b0_prompt(c, lab, w)
+        prompt, retrieved = build_prompt(cfg, c, lab, w); verdict["retrieved"] = retrieved
         (out_dir / "prompt.txt").write_text(prompt)
         try:
             resp = llm.call(prompt, SYSTEM, cfg["model"], cfg["temperature"], rep, tag=f"{cfg['id']}/{c['id']}/rep{rep}")

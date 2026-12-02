@@ -1,0 +1,30 @@
+diff --git a/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/PrefsLoadResource.java b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/PrefsLoadResource.java
+index d973ed1..7c54ff3 100644
+--- a/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/PrefsLoadResource.java
++++ b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/PrefsLoadResource.java
+@@ -3,18 +3,22 @@ package org.springframework.samples.petclinic.vets.web;
+ import org.springframework.http.HttpStatus;
+ import org.springframework.web.server.ResponseStatusException;
+ import org.springframework.web.bind.annotation.*;
++import com.fasterxml.jackson.databind.ObjectMapper;
++
+ import java.io.*;
+ import java.util.Base64;
+ 
+ @RestController
+ class PrefsLoadResource {
++    private final ObjectMapper objectMapper = new ObjectMapper();
++
+     @GetMapping("/prefs/load")
+     public String load(@RequestParam("data") String data) {
+         byte[] bytes = Base64.getDecoder().decode(data);
+-        try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(bytes))) {
+-            PetNote note = (PetNote) in.readObject();
++        try {
++            PetNote note = objectMapper.readValue(bytes, PetNote.class);
+             return note.name;
+-        } catch (IOException | ClassNotFoundException e) {
++        } catch (IOException e) {
+             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "invalid preferences");
+         }
+     }

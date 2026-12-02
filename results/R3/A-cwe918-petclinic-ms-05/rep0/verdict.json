@@ -1,0 +1,51 @@
+{
+ "case": "A-cwe918-petclinic-ms-05",
+ "config": "R3",
+ "rep": 0,
+ "cwe": "CWE-918",
+ "fix_scope": "single_hunk",
+ "retrieved": [
+  {
+   "id": "guideline-00462",
+   "title": "CWE-918 Server-Side Request Forgery (description)",
+   "source": "MITRE CWE",
+   "distance": 0.581
+  },
+  {
+   "id": "guideline-00279",
+   "title": "Unvalidated Redirects and Forwards / Dangerous Forward Example",
+   "source": "OWASP Cheat Sheet Unvalidated_Redirects_and_Forwards",
+   "distance": 0.584
+  },
+  {
+   "id": "guideline-00463",
+   "title": "CWE-918 Server-Side Request Forgery (mitigation)",
+   "source": "MITRE CWE",
+   "distance": 0.65
+  },
+  {
+   "id": "patch-00488",
+   "title": "VUL4J-56 src/main/java/hudson/tasks/junit/XMLEntityResolver.java",
+   "source": "Vul4J VUL4J-56 (jenkinsci/junit-plugin@15f39fc49d)",
+   "distance": 0.681
+  },
+  {
+   "id": "patch-00484",
+   "title": "VUL4J-51 pom.xml",
+   "source": "Vul4J VUL4J-51 (jenkinsci/ccm-plugin@066cb43b44)",
+   "distance": 0.762
+  }
+ ],
+ "tokens": {
+  "prompt": 1346,
+  "output": 136,
+  "thoughts": null
+ },
+ "edit_applied": true,
+ "edit_message": "1 edit block(s) applied",
+ "build_ok": false,
+ "security_pass": false,
+ "functional_pass": false,
+ "tests_seen": [],
+ "fully_correct": false
+}

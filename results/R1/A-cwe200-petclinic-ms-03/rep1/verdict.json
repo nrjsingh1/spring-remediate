@@ -1,0 +1,43 @@
+{
+ "case": "A-cwe200-petclinic-ms-03",
+ "config": "R1",
+ "rep": 1,
+ "cwe": "CWE-200",
+ "fix_scope": "single_hunk",
+ "retrieved": [
+  {
+   "id": "guideline-00393",
+   "title": "boot actuator endpoints / Auto-configured InfoContributors",
+   "source": "Spring docs boot_actuator_endpoints.adoc",
+   "distance": 0.383
+  },
+  {
+   "id": "guideline-00343",
+   "title": "boot actuator endpoints",
+   "source": "Spring docs boot_actuator_endpoints.adoc",
+   "distance": 0.383
+  },
+  {
+   "id": "guideline-00398",
+   "title": "boot actuator endpoints / Java Information",
+   "source": "Spring docs boot_actuator_endpoints.adoc",
+   "distance": 0.39
+  }
+ ],
+ "tokens": {
+  "prompt": 1351,
+  "output": 65,
+  "thoughts": null
+ },
+ "edit_applied": true,
+ "edit_message": "1 edit block(s) applied",
+ "build_ok": true,
+ "security_pass": true,
+ "functional_pass": true,
+ "tests_seen": [
+  "org.springframework.samples.petclinic.visits.web.Actuator03FunctionalTest",
+  "org.springframework.samples.petclinic.visits.web.Actuator03SecurityTest",
+  "org.springframework.samples.petclinic.visits.web.VisitResourceTest"
+ ],
+ "fully_correct": true
+}

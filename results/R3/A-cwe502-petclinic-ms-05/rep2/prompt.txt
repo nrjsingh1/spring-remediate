@@ -1,0 +1,160 @@
+Vulnerability: Unsafe deserialization (CWE-502)
+File: spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/ImportFileResource.java
+Vulnerable lines: 11 to 15 (method/area: upload)
+
+File content (the line numbers and the | separator on the left are not part of the file):
+   1 | package org.springframework.samples.petclinic.vets.web;
+   2 | 
+   3 | import org.springframework.http.HttpStatus;
+   4 | import org.springframework.web.server.ResponseStatusException;
+   5 | import org.springframework.web.bind.annotation.*;
+   6 | import org.springframework.web.multipart.MultipartFile;
+   7 | import java.io.*;
+   8 | 
+   9 | @RestController
+  10 | class ImportFileResource {
+  11 |     @PostMapping("/imports")
+  12 |     public String upload(@RequestParam("file") MultipartFile file) {
+  13 |         try (ObjectInputStream in = new ObjectInputStream(file.getInputStream())) {
+  14 |             PetNote note = (PetNote) in.readObject();
+  15 |             return note.name;
+  16 |         } catch (IOException | ClassNotFoundException e) {
+  17 |             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "invalid import file");
+  18 |         }
+  19 |     }
+  20 | }
+
+Reference material retrieved for this weakness (it may not match this code exactly; use it only where relevant):
+
+[1] (OWASP Cheat Sheet Deserialization)
+A similar, but less scalable approach would be to manually patch and bootstrap your JVM's ObjectInputStream. Guidance on this approach is available [here](https://github.com/wsargent/paranoid-java-serialization).
+
+#### Other Deserialization Libraries and Formats
+
+While the advice above is focused on [Java's Serializable format](https://docs.oracle.com/javase/7/docs/api/java/io/Serializable.html), there are a number of other libraries
+that use other formats for deserialization. Many of these libraries may have similar security
+issues if not configured correctly. This section lists some of these libraries and
+recommended configuration options to avoid security issues when deserializing untrusted data:
+
+**Can be used safely with default configuration:**
+
+The following libraries can be used safely with default configuration:
+
+[2] (OWASP Cheat Sheet Deserialization)
+- [NibbleSec](https://github.com/ikkisoft/SerialKiller) - a library that allows creating lists of classes that are allowed to be deserialized
+- [IBM](https://www.ibm.com/developerworks/library/se-lookahead/) - the seminal protection, written years before the most devastating exploitation scenarios were envisioned.
+- [Apache Commons IO classes](https://commons.apache.org/proper/commons-io/javadocs/api-2.5/org/apache/commons/io/serialization/ValidatingObjectInputStream.html)
+
+#### Harden All java.io.ObjectInputStream Usage with an Agent
+
+As mentioned above, the `java.io.ObjectInputStream` class is used to deserialize objects. It's possible to harden its behavior by subclassing it. However, if you don't own the code or can't wait for a patch, using an agent to weave in hardening to `java.io.ObjectInputStream` is the best solution.
+
+Globally changing `ObjectInputStream` is only safe for block-listing known malicious types, because it's not possible to know for all applications what the expected classes to be deserialized are. Fortunately, there are very few classes needed in the denylist to be safe from all the known attack vectors, today.
+
+It's inevitable that more "gadget" classes will be discovered that can be abused. However, there is an incredible amount of vulnerable software exposed today, in need of a fix. In some cases, "fixing" the vulnerability may involve re-architecting messaging systems and breaking backwards compatibility as developers move towards not accepting serialized objects.
+
+To enable these agents, simply add a new JVM parameter:
+
+```text
+-javaagent:name-of-agent.jar
+```
+
+Agents taking this approach have been released by various community members:
+
+- [rO0 by Contrast Security](https://github.com/Contrast-Security-OSS/contrast-rO0)
+
+[3] (OWASP Cheat Sheet Deserialization)
+### Java
+
+For historical research on Java deserialization and defensive allowlisting, see [Java Deserialization Attacks — German OWASP Day 2016](../assets/Deserialization_Cheat_Sheet_GOD16Deserialization.pdf).
+
+The following techniques can reduce risks when using [Java's Serializable format](https://docs.oracle.com/javase/7/docs/api/java/io/Serializable.html).
+
+Implementation advice:
+
+- Configure [serialization filters](https://docs.oracle.com/en/java/javase/17/core/serialization-filtering1.html) with an application-specific class allowlist and resource limits before reading objects.
+- If maintaining a `resolveClass()` override, account for its [limitations below](#harden-your-own-javaioobjectinputstream); class checks alone do not bound resource consumption.
+
+#### Clear-box Review
+
+Be aware of the following Java API uses for potential serialization vulnerability.
+
+1. `XMLdecoder` with external user defined parameters
+
+2. `XStream` with `fromXML` method (xstream version <= v1.4.6 is vulnerable to the serialization issue)
+
+3. `ObjectInputStream` with `readObject`
+
+4. Uses of `readObject`, `readObjectNoData`, `readResolve` or `readExternal`
+
+5. `ObjectInputStream.readUnshared`
+
+6. `Serializable`
+
+#### Opaque-box Review
+
+If the captured traffic data includes the following patterns, it may suggest that the data was sent in Java serialization streams:
+
+- `AC ED 00 05` in Hex
+- `rO0` in Base64
+- `Content-type` header of an HTTP response set to `application/x-java-serialized-object`
+
+#### Prevent Data Leakage and Trusted Field Clobbering
+
+[4] (Vul4J VUL4J-77 (swagger-api/swagger-parser@4c6584306b))
+Real security fix (CWE-502, CVE-2017-1000207, swagger-api/swagger-parser commit 4c6584306b), file modules/swagger-parser/src/main/java/io/swagger/parser/util/DeserializationUtils.java:
+@@ -3,6 +3,7 @@
+ import com.fasterxml.jackson.databind.JsonNode;
+ import io.swagger.util.Json;
+ import io.swagger.util.Yaml;
++import org.yaml.snakeyaml.constructor.SafeConstructor;
+ 
+ import java.io.IOException;
+ 
+@@ -57,12 +58,12 @@ private static boolean isJson(String contents) {
+     }
+ 
+     public static JsonNode readYamlTree(String contents) {
+-        org.yaml.snakeyaml.Yaml yaml = new org.yaml.snakeyaml.Yaml();
++        org.yaml.snakeyaml.Yaml yaml = new org.yaml.snakeyaml.Yaml(new SafeConstructor());
+         return Json.mapper().convertValue(yaml.load(contents), JsonNode.class);
+     }
+ 
+     public static <T> T readYamlValue(String contents, Class<T> expectedType) {
+-        org.yaml.snakeyaml.Yaml yaml = new org.yaml.snakeyaml.Yaml();
++        org.yaml.snakeyaml.Yaml yaml = new org.yaml.snakeyaml.Yaml(new SafeConstructor());
+         return Json.mapper().convertValue(yaml.load(contents), expectedType);
+     }
+ }
+
+
+[5] (Vul4J VUL4J-37 (apache/tomee@58cdbbef9c))
+Real security fix (CWE-502, CVE-2015-8581, apache/tomee commit 58cdbbef9c), file tomee/tomee-common/src/main/java/org/apache/tomee/installer/Installer.java:
+@@ -703,6 +703,14 @@ public void installConfigFiles(final boolean builtIn) {
+                 systemPropertiesWriter.write("# here some default Apache TomEE system properties\n");
+                 systemPropertiesWriter.write("# for more information please see http://tomee.apache.org/properties-listing.html\n");
+ 
++                systemPropertiesWriter.write("\n");
++                systemPropertiesWriter.write(
++                    "# allowed packages to be deserialized, by security we denied all by default, " +
++                    "tune tomee.serialization.class.whitelist packages to change it\n");
++                systemPropertiesWriter.write("# tomee.remote.support = true\n");
++                systemPropertiesWriter.write("tomee.serialization.class.blacklist = *\n");
++                systemPropertiesWriter.write("# tomee.serialization.class.whitelist = my.package\n");
++
+                 systemPropertiesWriter.write("\n");
+                 systemPropertiesWriter.write("# openejb.check.classloader = false\n");
+                 systemPropertiesWriter.write("# openejb.check.classloader.verbose = false\n");
+
+
+Fix the vulnerability.
+
+Reply with one or more edit blocks and nothing else. Each block must look exactly like this:
+
+<<<<<<< SEARCH
+exact lines to replace, copied from the file
+=======
+replacement lines
+>>>>>>> REPLACE
+
+Rules: SEARCH text must match the file exactly (including indentation) and occur exactly once. Edit only this file. Do not edit tests. Keep the behaviour for valid input unchanged.

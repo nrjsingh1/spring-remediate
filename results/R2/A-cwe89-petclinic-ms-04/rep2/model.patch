@@ -1,0 +1,16 @@
+diff --git a/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetSortResource.java b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetSortResource.java
+index 1746fb4..d4643fb 100644
+--- a/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetSortResource.java
++++ b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetSortResource.java
+@@ -18,6 +18,10 @@ class VetSortResource {
+     @GetMapping("/vets/sorted")
+     @SuppressWarnings("unchecked")
+     public List<Vet> sorted(@RequestParam("by") String by) {
+-        return entityManager.createNativeQuery("SELECT * FROM vets ORDER BY " + by, Vet.class).getResultList();
++        String safeBy = switch (by) {
++            case "id", "first_name", "last_name" -> by;
++            default -> "id";
++        };
++        return entityManager.createNativeQuery("SELECT * FROM vets ORDER BY " + safeBy, Vet.class).getResultList();
+     }
+ }

@@ -1,0 +1,32 @@
+diff --git a/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/ImageProxyResource.java b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/ImageProxyResource.java
+index 44f1e7e..74885ed 100644
+--- a/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/ImageProxyResource.java
++++ b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/ImageProxyResource.java
+@@ -3,7 +3,10 @@ package org.springframework.samples.petclinic.vets.web;
+ import org.springframework.beans.factory.annotation.Value;
+ import org.springframework.web.bind.annotation.*;
+ import org.springframework.web.client.RestTemplate;
++import java.net.URI;
+ import java.util.List;
++import org.springframework.http.HttpStatus;
++import org.springframework.web.server.ResponseStatusException;
+ 
+ @RestController
+ class ImageProxyResource {
+@@ -14,6 +17,15 @@ class ImageProxyResource {
+ 
+     @GetMapping("/image-proxy")
+     public byte[] image(@RequestParam("url") String url) {
+-        return restTemplate.getForObject(url, byte[].class);
++        try {
++            URI uri = URI.create(url);
++            String host = uri.getHost();
++            if (host == null || !allowedHosts.contains(host)) {
++                throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Host not allowed");
++            }
++            return restTemplate.getForObject(uri, byte[].class);
++        } catch (IllegalArgumentException e) {
++            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid URL");
++        }
+     }
+ }

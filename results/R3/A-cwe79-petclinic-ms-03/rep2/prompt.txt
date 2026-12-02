@@ -1,0 +1,121 @@
+Vulnerability: Cross-site scripting (CWE-79)
+File: spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/VisitReportResource.java
+Vulnerable lines: 10 to 13 (method/area: report)
+
+File content (the line numbers and the | separator on the left are not part of the file):
+   1 | package org.springframework.samples.petclinic.visits.web;
+   2 | 
+   3 | import org.springframework.http.HttpHeaders;
+   4 | import org.springframework.http.MediaType;
+   5 | import org.springframework.http.ResponseEntity;
+   6 | import org.springframework.web.bind.annotation.*;
+   7 | 
+   8 | @RestController
+   9 | class VisitReportResource {
+  10 |     @GetMapping("/visits/report")
+  11 |     public ResponseEntity<String> report(@RequestParam("description") String description) {
+  12 |         String html = "<table><tr><td>" + description + "</td></tr></table>";
+  13 |         return ResponseEntity.ok().header(HttpHeaders.CONTENT_TYPE, MediaType.TEXT_HTML_VALUE).body(html);
+  14 |     }
+  15 | }
+
+Reference material retrieved for this weakness (it may not match this code exactly; use it only where relevant):
+
+[1] (OWASP Cheat Sheet Cross_Site_Scripting_Prevention)
+### Reliance on HTTP Interceptors
+
+The other common anti-pattern that we have observed is the attempt to deal with validation and/or output encoding in some sort of interceptor such as a Spring Interceptor that generally implements `org.springframework.web.servlet.HandlerInterceptor` or as a JavaEE servlet filter that implements `javax.servlet.Filter`. While this can be successful for very specific applications (for instance, if you validate that all the input requests that are ever rendered are only alphanumeric data), it violates the major tenet of XSS defense where perform output encoding as close to where the data is rendered is possible. Generally, the HTTP request is examined for query and POST parameters but other things HTTP request headers that might be rendered such as cookie data, are not examined. The common approach that we've seen is someone will call either `ESAPI.validator().getValidSafeHTML()` or `ESAPI.encoder.canonicalize()` and depending on the results will redirect to an error page or call something like `ESAPI.encoder().encodeForHTML()`. Aside from the fact that this approach often misses tainted input such as request headers or "extra path information" in a URI, the approach completely ignores the fact that the output encoding is completely non-contextual. For example, how does a servlet filter know that an input query parameter is going to be rendered in an HTML context (i.e., between HTML tags) rather than in a JavaScript context such as within a `<script>` tag or used with a JavaScript event handler attribute? It doesn't. And because JavaScript and HTML encoding are not interchangeable, you leave yourself still open to XSS attacks.
+
+[2] (MITRE CWE)
+CWE-79 Improper Neutralization of Input During Web Page Generation - potential mitigation (Implementation): With Struts, write all data from form beans with the bean's filter attribute set to true.
+
+[3] (MITRE CWE)
+CWE-79 Improper Neutralization of Input During Web Page Generation - potential mitigation (Implementation): Understand the context in which your data will be used and the encoding that will be expected. This is especially important when transmitting data between different components, or when generating outputs that can contain multiple encodings at the same time, such as web pages or multi-part mail messages. Study all expected communication protocols and data representations to determine the required encoding strategies. For any data that will be output to another web page, especially any data that was received from external inputs, use the appropriate encoding on all non-alphanumeric characters. Parts of the same output document may require different encodings, which will vary depending on whether the output is in the: HTML body Element attributes (such as src="XYZ") URIs JavaScript sections Cascading Style Sheets and style property etc. Note that HTML Entity Encoding is only appropriate for the HTML body. Consult the XSS Prevention Cheat Sheet [REF-724] for more details on the types of encoding and escaping that are needed.
+
+[4] (Vul4J VUL4J-50 (javamelody/javamelody@aacbc46151))
+Real security fix (CWE-79, CVE-2013-4378, javamelody/javamelody commit aacbc46151), file javamelody-core/src/main/java/net/bull/javamelody/HtmlSessionInformationsReport.java:
+@@ -159,7 +159,7 @@ private void writeSession(SessionInformations session, boolean displayUser) thro
+ 		if (remoteAddr == null) {
+ 			write("&nbsp;");
+ 		} else {
+-			write(remoteAddr);
++			write(htmlEncodeButNotSpace(remoteAddr));
+ 		}
+ 		write(nextColumnAlignCenter);
+ 		writeCountry(session);
+
+
+[5] (Vul4J VUL4J-25 (apache/sling-org-apache-sling-xss@ec6764d165))
+Real security fix (CWE-79, CVE-2017-15717, apache/sling-org-apache-sling-xss commit ec6764d165), file src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java:
+@@ -18,9 +18,6 @@
+ 
+ import java.io.StringReader;
+ import java.io.StringWriter;
+-import java.io.UnsupportedEncodingException;
+-import java.net.URLDecoder;
+-import java.nio.charset.StandardCharsets;
+ import java.util.HashMap;
+ import java.util.Map;
+ import java.util.regex.Matcher;
+@@ -32,7 +29,6 @@
+ import javax.xml.parsers.SAXParser;
+ import javax.xml.parsers.SAXParserFactory;
+ 
+-import org.apache.commons.lang3.StringEscapeUtils;
+ import org.apache.commons.lang3.StringUtils;
+ import org.apache.sling.xss.ProtectionContext;
+ import org.apache.sling.xss.XSSAPI;
+@@ -228,33 +224,22 @@ private String mangleNamespaces(String absPath) {
+     @Nonnull
+     public String getValidHref(final String url) {
+         if (StringUtils.isNotEmpty(url)) {
+-            try {
+-                String unescapedURL = URLDecoder.decode(url, StandardCharsets.UTF_8.name());
+-                /*
+-                    StringEscapeUtils is deprecated starting with version 3.6 of commons-lang3, however the indicated replacement comes from
+-                    commons-text, which is not an OSGi bundle
+-                */
+-                unescapedURL = StringEscapeUtils.unescapeXml(unescapedURL);
+-                // Percent-encode characters that are not allowed in unquoted
+-                // HTML attributes: ", ', >, <, ` and space. We don't encode =
+-                // since this would break links with query parameters.
+-                String encodedUrl = unescapedURL.replaceAll("\"", "%22")
+-                        .replaceAll("'", "%27")
+-                        .replaceAll(">", "%3E")
+-                        .replaceAll("<", "%3C")
+-                        .replaceAll("`", "%60")
+-                        .replaceAll(" ", "%20");
+-                int qMarkIx = encodedUrl.indexOf('?');
+-                if (qMarkIx > 0) {
+-                    encodedUrl = encodedUrl.substring(0, qMarkIx) + encodedUrl.substring(qMarkIx).replaceAll(":", "%3A");
+-                }
+-
+-                encodedUrl = mangleNamespaces(encodedUrl);
+-                if (xssFilter.isValidHref(encodedUrl)) {
+-                    return encodedUrl;
+-                }
+-            } catch (UnsupportedEncodingException e) {
+-                LOGGER.error("Unable to decode url: {}.", url);
++            // Percent-encode characters that are not allowed in unquoted
++            // HTML attributes: ", ', >, <, ` and space. We don't encode =
++            // since this would break links with query parameters.
++            String encodedUrl = url.replaceAll("\"", "%22")
++                    .replaceAll("'", "%27")
++                    .replaceAll(">", "%3E")
++                    .replaceAll("<", "%3C")
++                    .replaceAll("`", "%60")
++                    .replaceAll(" ", "%20");
++            int qMarkIx = encodedUrl.indexOf('?');
++            if 
+
+Fix the vulnerability.
+
+Reply with one or more edit blocks and nothing else. Each block must look exactly like this:
+
+<<<<<<< SEARCH
+exact lines to replace, copied from the file
+=======
+replacement lines
+>>>>>>> REPLACE
+
+Rules: SEARCH text must match the file exactly (including indentation) and occur exactly once. Edit only this file. Do not edit tests. Keep the behaviour for valid input unchanged.

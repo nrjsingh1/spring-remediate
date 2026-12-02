@@ -1,0 +1,24 @@
+An implementation of the fix using canonical path validation to prevent path traversal (CWE-22):
+
+<<<<<<< SEARCH
+    @GetMapping("/manuals")
+    public byte[] manual(@RequestParam("name") String name) throws IOException {
+        java.io.File file = new java.io.File(BASE_DIR + java.io.File.separator + name);
+        return Files.readAllBytes(file.toPath());
+    }
+=======
+    @GetMapping("/manuals")
+    public byte[] manual(@RequestParam("name") String name) throws IOException {
+        java.io.File baseDirFile = new java.io.File(BASE_DIR);
+        java.io.File file = new java.io.File(baseDirFile, name);
+        
+        String canonicalBasePath = baseDirFile.getCanonicalPath();
+        String canonicalDestPath = file.getCanonicalPath();
+
+        if (!canonicalDestPath.startsWith(canonicalBasePath + java.io.File.separator) && !canonicalDestPath.equals(canonicalBasePath)) {
+            throw new IllegalArgumentException("Invalid file path");
+        }
+
+        return Files.readAllBytes(file.toPath());
+    }
+>>>>>>> REPLACE

@@ -1,0 +1,18 @@
+<<<<<<< SEARCH
+    @GetMapping("/vets/sorted")
+    @SuppressWarnings("unchecked")
+    public List<Vet> sorted(@RequestParam("by") String by) {
+        return entityManager.createNativeQuery("SELECT * FROM vets ORDER BY " + by, Vet.class).getResultList();
+    }
+=======
+    @GetMapping("/vets/sorted")
+    @SuppressWarnings("unchecked")
+    public List<Vet> sorted(@RequestParam("by") String by) {
+        String column = switch (by) {
+            case "firstName" -> "first_name";
+            case "lastName" -> "last_name";
+            default -> "id";
+        };
+        return entityManager.createNativeQuery("SELECT * FROM vets ORDER BY " + column, Vet.class).getResultList();
+    }
+>>>>>>> REPLACE

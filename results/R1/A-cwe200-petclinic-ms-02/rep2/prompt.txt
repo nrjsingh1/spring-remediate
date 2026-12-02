@@ -1,0 +1,48 @@
+Vulnerability: Information exposure (actuator) (CWE-200)
+File: spring-petclinic-vets-service/src/main/resources/application.properties
+Vulnerable lines: 1 to 1 (method/area: management configuration)
+
+File content (the line numbers and the | separator on the left are not part of the file):
+   1 | management.endpoints.web.exposure.include=*
+
+Reference material retrieved for this weakness (it may not match this code exactly; use it only where relevant):
+
+[1] (Spring docs boot_actuator_endpoints.adoc)
+=== Java Information
+
+The `info` endpoint publishes information about your Java runtime environment, see javadoc:org.springframework.boot.info.JavaInfo[] for more details.
+
+
+
+[[actuator.endpoints.info.os-information]]
+
+[2] (Spring docs boot_actuator_endpoints.adoc)
+== Application Information
+
+Application information exposes various information collected from all javadoc:org.springframework.boot.actuate.info.InfoContributor[] beans defined in your javadoc:org.springframework.context.ApplicationContext[].
+Spring Boot includes a number of auto-configured javadoc:org.springframework.boot.actuate.info.InfoContributor[] beans, and you can write your own.
+
+
+
+[[actuator.endpoints.info.auto-configured-info-contributors]]
+
+[3] (Spring docs boot_actuator_endpoints.adoc)
+=== OS Information
+
+The `info` endpoint publishes information about your Operating System, see javadoc:org.springframework.boot.info.OsInfo[] for more details.
+
+
+
+[[actuator.endpoints.info.process-information]]
+
+Fix the vulnerability.
+
+Reply with one or more edit blocks and nothing else. Each block must look exactly like this:
+
+<<<<<<< SEARCH
+exact lines to replace, copied from the file
+=======
+replacement lines
+>>>>>>> REPLACE
+
+Rules: SEARCH text must match the file exactly (including indentation) and occur exactly once. Edit only this file. Do not edit tests. Keep the behaviour for valid input unchanged.

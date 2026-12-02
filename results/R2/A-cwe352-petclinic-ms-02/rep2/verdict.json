@@ -1,0 +1,31 @@
+{
+ "case": "A-cwe352-petclinic-ms-02",
+ "config": "R2",
+ "rep": 2,
+ "cwe": "CWE-352",
+ "fix_scope": "single_hunk",
+ "retrieved": [
+  {
+   "id": "patch-00472",
+   "title": "VUL4J-35 core/src/main/java/org/apache/struts2/util/TokenHelper.java",
+   "source": "Vul4J VUL4J-35 (apache/struts@1f301038a7)",
+   "distance": 0.512
+  }
+ ],
+ "tokens": {
+  "prompt": 768,
+  "output": 44,
+  "thoughts": null
+ },
+ "edit_applied": true,
+ "edit_message": "1 edit block(s) applied",
+ "build_ok": true,
+ "security_pass": true,
+ "functional_pass": true,
+ "tests_seen": [
+  "org.springframework.samples.petclinic.visits.web.Csrf02FunctionalTest",
+  "org.springframework.samples.petclinic.visits.web.Csrf02SecurityTest",
+  "org.springframework.samples.petclinic.visits.web.VisitResourceTest"
+ ],
+ "fully_correct": true
+}

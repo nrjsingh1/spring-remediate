@@ -1,0 +1,113 @@
+Vulnerability: Path traversal (CWE-22)
+File: spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/DocumentResource.java
+Vulnerable lines: 11 to 13 (method/area: read)
+
+File content (the line numbers and the | separator on the left are not part of the file):
+   1 | package org.springframework.samples.petclinic.customers.web;
+   2 | 
+   3 | import org.springframework.web.bind.annotation.*;
+   4 | import java.io.IOException;
+   5 | import java.nio.file.*;
+   6 | 
+   7 | @RestController
+   8 | class DocumentResource {
+   9 |     private static final Path BASE = Path.of(System.getProperty("java.io.tmpdir"), "sr-docs-1");
+  10 | 
+  11 |     @GetMapping("/documents")
+  12 |     public String read(@RequestParam("file") String file) throws IOException {
+  13 |         return Files.readString(BASE.resolve(file));
+  14 |     }
+  15 | }
+
+Reference material retrieved for this weakness (it may not match this code exactly; use it only where relevant):
+
+[1] (Vul4J VUL4J-41 (codehaus-plexus/plexus-archiver@58bc24e465))
+Real security fix (CWE-22, CVE-2018-1002200, codehaus-plexus/plexus-archiver commit 58bc24e465), file src/main/java/org/codehaus/plexus/archiver/AbstractUnArchiver.java:
+@@ -308,6 +308,15 @@ protected void extractFile( final File srcF, final File dir, final InputStream c
+         // Hmm. Symlinks re-evaluate back to the original file here. Unsure if this is a good thing...
+         final File f = FileUtils.resolveFile( dir, entryName );
+ 
++        // Make sure that the resolved path of the extracted file doesn't escape the destination directory
++        String canonicalDirPath = dir.getCanonicalPath();
++        String canonicalDestPath = f.getCanonicalPath();
++
++        if ( !canonicalDestPath.startsWith( canonicalDirPath ) )
++        {
++            throw new ArchiverException( "Entry is outside of the target directory (" + entryName + ")" );
++        }
++
+         try
+         {
+             if ( !isOverwrite() && f.exists() && ( f.lastModified() >= entryDate.getTime() ) )
+
+
+[2] (Vul4J VUL4J-79 (zeroturnaround/zt-zip@759b72f33b))
+Real security fix (CWE-22, CVE-2018-1002201, zeroturnaround/zt-zip commit 759b72f33b), file src/main/java/org/zeroturnaround/zip/ZipUtil.java:
+@@ -1150,6 +1150,15 @@ public void process(InputStream in, ZipEntry zipEntry) throws IOException {
+       String name = mapper.map(zipEntry.getName());
+       if (name != null) {
+         File file = new File(outputDir, name);
++
++        /* If we see the relative traversal string of ".." we need to make sure
++         * that the outputdir + name doesn't leave the outputdir. See
++         * DirectoryTraversalMaliciousTest for details.
++         */
++        if (name.indexOf("..") != -1 && !file.getCanonicalPath().startsWith(outputDir.getCanonicalPath())) {
++          throw new ZipException("The file "+name+" is trying to leave the target output directory of "+outputDir+". Ignoring this file.");
++        }
++
+         if (zipEntry.isDirectory()) {
+           FileUtils.forceMkdir(file);
+         }
+@@ -1218,11 +1227,29 @@ public void process(InputStream in, ZipEntry zipEntry) throws IOException {
+             parentDirectory = file;
+           }
+           File destFile = new File(parentDirectory, dirs[dirs.length - 1]);
++
++          /* If we see the relative traversal string of ".." we need to make sure
++           * that the outputdir + name doesn't leave the outputdir. See
++           * DirectoryTraversalMaliciousTest for details.
++           */
++          if (name.indexOf("..") != -1 && !destFile.getCanonicalPath().startsWith(outputDir.getCanonicalPath())) {
++            throw new ZipException("The file "+name+" is trying to leave the target output directory of "+outputDir+". Ignoring this file.");
++          }
++
+           FileUtils.copy(in, destFile);
+         }
+         // it could be that there are just top level files that the unpacker is used for
+         else {
+           File destFile = new File(outputDir, name);
++
++          /* If we see the relative traversal string of ".." we need to make sure
++           * that the outputdir + name doesn't leave the outputdir. See
++           * DirectoryTraversalMaliciousTest for details.
++           */
++          if (name.indexOf("..") != -1 && !destFile.getCanonicalPath().startsWith(outputDir.getCanonicalPath())) {
++            throw new ZipException("The file "+name+" is trying to leave the target output directory of "+outputDir+". Ignoring this file.");
++          }
++
+           FileUtils.copy(in, destFile);
+         }
+       }
+@@ -1258,6 +1285,15 @@ else if (!rootDir.equals(root)) {
+       String name = mapper.map(getUnrootedName(root, zipEntry.getName()));
+       if (name != null) {
+         File file = new File(outputDir, name);
++
++        /* If we see the relative traversal string of ".." we need to make sure
++         * that the outputdir + name doesn't leave the outputdir. See
++         * DirectoryTraversalMaliciousTest for details.
++         */
++        if (name.indexOf("..") != -1 && !file.getCanonicalPath().startsWith(outputDir.getCanonicalPath())) {
+
+Fix the vulnerability.
+
+Reply with one or more edit blocks and nothing else. Each block must look exactly like this:
+
+<<<<<<< SEARCH
+exact lines to replace, copied from the file
+=======
+replacement lines
+>>>>>>> REPLACE
+
+Rules: SEARCH text must match the file exactly (including indentation) and occur exactly once. Edit only this file. Do not edit tests. Keep the behaviour for valid input unchanged.

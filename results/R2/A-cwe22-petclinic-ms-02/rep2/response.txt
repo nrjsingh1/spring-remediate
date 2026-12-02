@@ -1,0 +1,21 @@
+```java
+<<<<<<< SEARCH
+    @GetMapping("/manuals")
+    public byte[] manual(@RequestParam("name") String name) throws IOException {
+        java.io.File file = new java.io.File(BASE_DIR + java.io.File.separator + name);
+        return Files.readAllBytes(file.toPath());
+    }
+=======
+    @GetMapping("/manuals")
+    public byte[] manual(@RequestParam("name") String name) throws IOException {
+        Path basePath = Paths.get(BASE_DIR).toRealPath();
+        Path filePath = basePath.resolve(name).normalize();
+        
+        if (!filePath.startsWith(basePath)) {
+            throw new IllegalArgumentException("Invalid file path");
+        }
+        
+        return Files.readAllBytes(filePath);
+    }
+>>>>>>> REPLACE
+```

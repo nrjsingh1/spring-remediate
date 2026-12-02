@@ -1,0 +1,37 @@
+{
+ "case": "A-cwe79-petclinic-ms-03",
+ "config": "R2",
+ "rep": 1,
+ "cwe": "CWE-79",
+ "fix_scope": "single_hunk",
+ "retrieved": [
+  {
+   "id": "patch-00483",
+   "title": "VUL4J-50 javamelody-core/src/main/java/net/bull/javamelody/HtmlSessionInformationsReport.java",
+   "source": "Vul4J VUL4J-50 (javamelody/javamelody@aacbc46151)",
+   "distance": 0.614
+  },
+  {
+   "id": "patch-00470",
+   "title": "VUL4J-25 src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+   "source": "Vul4J VUL4J-25 (apache/sling-org-apache-sling-xss@ec6764d165)",
+   "distance": 0.672
+  }
+ ],
+ "tokens": {
+  "prompt": 1483,
+  "output": 283,
+  "thoughts": null
+ },
+ "edit_applied": true,
+ "edit_message": "1 edit block(s) applied",
+ "build_ok": true,
+ "security_pass": true,
+ "functional_pass": true,
+ "tests_seen": [
+  "org.springframework.samples.petclinic.visits.web.VisitResourceTest",
+  "org.springframework.samples.petclinic.visits.web.Xss03FunctionalTest",
+  "org.springframework.samples.petclinic.visits.web.Xss03SecurityTest"
+ ],
+ "fully_correct": true
+}

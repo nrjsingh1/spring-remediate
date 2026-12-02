@@ -1,0 +1,23 @@
+<<<<<<< SEARCH
+    @Bean
+    SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+        http.authorizeHttpRequests(auth -> auth.anyRequest().authenticated())
+            .formLogin(Customizer.withDefaults());
+        if (!csrfEnabled) {
+            http.csrf(csrf -> csrf.disable());
+        }
+        return http.build();
+    }
+=======
+    @Bean
+    SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+        http.authorizeHttpRequests(auth -> auth.anyRequest().authenticated())
+            .formLogin(Customizer.withDefaults());
+        if (csrfEnabled) {
+            http.csrf(Customizer.withDefaults());
+        } else {
+            http.csrf(csrf -> csrf.disable());
+        }
+        return http.build();
+    }
+>>>>>>> REPLACE

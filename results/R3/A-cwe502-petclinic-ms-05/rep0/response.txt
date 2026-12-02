@@ -1,0 +1,14 @@
+```java
+<<<<<<< SEARCH
+        try (ObjectInputStream in = new ObjectInputStream(file.getInputStream())) {
+            PetNote note = (PetNote) in.readObject();
+            return note.name;
+        } catch (IOException | ClassNotFoundException e) {
+=======
+        try (ObjectInputStream in = new ObjectInputStream(file.getInputStream())) {
+            in.setObjectInputFilter(ObjectInputFilter.Config.createFilter("org.springframework.samples.petclinic.vets.web.PetNote;!*"));
+            PetNote note = (PetNote) in.readObject();
+            return note.name;
+        } catch (IOException | ClassNotFoundException e) {
+>>>>>>> REPLACE
+```

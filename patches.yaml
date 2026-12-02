@@ -1,0 +1,8 @@
+# R2 patches: B0 plus retrieved reference material (R2 patches). Hybrid retrieval: CWE filter, then vector similarity to the vulnerable code.
+id: 
+model: cheap
+temperature: 0.5
+repeats: 3
+retrieval: 
+k_guidelines: 3
+k_patches: 2

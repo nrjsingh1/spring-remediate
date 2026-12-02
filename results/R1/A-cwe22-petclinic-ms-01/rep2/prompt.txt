@@ -1,0 +1,45 @@
+Vulnerability: Path traversal (CWE-22)
+File: spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/DocumentResource.java
+Vulnerable lines: 11 to 13 (method/area: read)
+
+File content (the line numbers and the | separator on the left are not part of the file):
+   1 | package org.springframework.samples.petclinic.customers.web;
+   2 | 
+   3 | import org.springframework.web.bind.annotation.*;
+   4 | import java.io.IOException;
+   5 | import java.nio.file.*;
+   6 | 
+   7 | @RestController
+   8 | class DocumentResource {
+   9 |     private static final Path BASE = Path.of(System.getProperty("java.io.tmpdir"), "sr-docs-1");
+  10 | 
+  11 |     @GetMapping("/documents")
+  12 |     public String read(@RequestParam("file") String file) throws IOException {
+  13 |         return Files.readString(BASE.resolve(file));
+  14 |     }
+  15 | }
+
+Reference material retrieved for this weakness (it may not match this code exactly; use it only where relevant):
+
+[1] (MITRE CWE)
+CWE-22 Improper Limitation of a Pathname to a Restricted Directory
+The product uses external input to construct a pathname that is intended to identify a file or directory that is located underneath a restricted parent directory, but the product does not properly neutralize special elements within the pathname that can cause the pathname to resolve to a location that is outside of the restricted directory.
+Many file operations are intended to take place within a restricted directory. By using special elements such as ".." and "/" separators, attackers can escape outside of the restricted location to access files or directories that are elsewhere on the system. One of the most common special elements is the "../" sequence, which in most modern operating systems is interpreted as the parent directory of the current location. This is referred to as relative path traversal. Path traversal also covers the use of absolute pathnames such as "/usr/local/bin" to access unexpected files. This is referred to as absolute path traversal.
+
+[2] (MITRE CWE)
+CWE-22 Improper Limitation of a Pathname to a Restricted Directory - potential mitigation (Architecture and Design): Use a vetted library or framework that does not allow this weakness to occur or provides constructs that make this weakness easier to avoid [REF-1482].
+
+[3] (MITRE CWE)
+CWE-22 Improper Limitation of a Pathname to a Restricted Directory - potential mitigation (Architecture and Design): When the set of acceptable objects, such as filenames or URLs, is limited or known, create a mapping from a set of fixed input values (such as numeric IDs) to the actual filenames or URLs, and reject all other inputs. For example, ID 1 could map to "inbox.txt" and ID 2 could map to "profile.txt". Features such as the ESAPI AccessReferenceMap [REF-185] provide this capability.
+
+Fix the vulnerability.
+
+Reply with one or more edit blocks and nothing else. Each block must look exactly like this:
+
+<<<<<<< SEARCH
+exact lines to replace, copied from the file
+=======
+replacement lines
+>>>>>>> REPLACE
+
+Rules: SEARCH text must match the file exactly (including indentation) and occur exactly once. Edit only this file. Do not edit tests. Keep the behaviour for valid input unchanged.

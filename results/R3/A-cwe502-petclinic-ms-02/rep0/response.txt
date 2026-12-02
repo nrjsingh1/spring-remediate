@@ -1,0 +1,17 @@
+<<<<<<< SEARCH
+        try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(bytes))) {
+            PetNote note = (PetNote) in.readObject();
+            return note.name;
+        } catch (IOException | ClassNotFoundException e) {
+=======
+        try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(bytes))) {
+            in.setObjectInputFilter(filterInfo -> {
+                if (filterInfo.serialClass() != null && filterInfo.serialClass() != PetNote.class) {
+                    return ObjectInputFilter.Status.REJECTED;
+                }
+                return ObjectInputFilter.Status.ALLOWED;
+            });
+            PetNote note = (PetNote) in.readObject();
+            return note.name;
+        } catch (IOException | ClassNotFoundException e) {
+>>>>>>> REPLACE

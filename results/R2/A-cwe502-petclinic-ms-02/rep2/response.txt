@@ -1,0 +1,39 @@
+<<<<<<< SEARCH
+import java.io.*;
+import java.util.Base64;
+
+@RestController
+class PrefsLoadResource {
+    @GetMapping("/prefs/load")
+    public String load(@RequestParam("data") String data) {
+        byte[] bytes = Base64.getDecoder().decode(data);
+        try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(bytes))) {
+            PetNote note = (PetNote) in.readObject();
+            return note.name;
+        } catch (IOException | ClassNotFoundException e) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "invalid preferences");
+        }
+    }
+}
+=======
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+import java.io.*;
+import java.util.Base64;
+
+@RestController
+class PrefsLoadResource {
+    private final ObjectMapper objectMapper = new ObjectMapper();
+
+    @GetMapping("/prefs/load")
+    public String load(@RequestParam("data") String data) {
+        byte[] bytes = Base64.getDecoder().decode(data);
+        try {
+            PetNote note = objectMapper.readValue(bytes, PetNote.class);
+            return note.name;
+        } catch (IOException e) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "invalid preferences");
+        }
+    }
+}
+>>>>>>> REPLACE

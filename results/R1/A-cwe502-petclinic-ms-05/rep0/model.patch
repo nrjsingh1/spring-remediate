@@ -1,0 +1,12 @@
+diff --git a/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/ImportFileResource.java b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/ImportFileResource.java
+index 572fa05..b98dd9f 100644
+--- a/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/ImportFileResource.java
++++ b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/ImportFileResource.java
+@@ -11,6 +11,7 @@ class ImportFileResource {
+     @PostMapping("/imports")
+     public String upload(@RequestParam("file") MultipartFile file) {
+         try (ObjectInputStream in = new ObjectInputStream(file.getInputStream())) {
++            in.setObjectInputFilter(java.io.ObjectInputFilter.Config.createFilter("org.springframework.samples.petclinic.vets.web.PetNote;!*"));
+             PetNote note = (PetNote) in.readObject();
+             return note.name;
+         } catch (IOException | ClassNotFoundException e) {

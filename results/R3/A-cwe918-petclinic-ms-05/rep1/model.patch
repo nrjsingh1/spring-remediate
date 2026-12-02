@@ -1,0 +1,17 @@
+diff --git a/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/ImageProxyResource.java b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/ImageProxyResource.java
+index 44f1e7e..55e440d 100644
+--- a/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/ImageProxyResource.java
++++ b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/ImageProxyResource.java
+@@ -14,6 +14,11 @@ class ImageProxyResource {
+ 
+     @GetMapping("/image-proxy")
+     public byte[] image(@RequestParam("url") String url) {
+-        return restTemplate.getForObject(url, byte[].class);
++        java.net.URI uri = java.net.URI.create(url);
++        String host = uri.getHost();
++        if (host == null || !allowedHosts.contains(host)) {
++            throw new IllegalArgumentException("Host not allowed");
++        }
++        return restTemplate.getForObject(uri, byte[].class);
+     }
+ }

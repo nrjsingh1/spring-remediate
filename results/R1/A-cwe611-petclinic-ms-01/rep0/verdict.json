@@ -1,0 +1,43 @@
+{
+ "case": "A-cwe611-petclinic-ms-01",
+ "config": "R1",
+ "rep": 0,
+ "cwe": "CWE-611",
+ "fix_scope": "single_hunk",
+ "retrieved": [
+  {
+   "id": "guideline-00292",
+   "title": "XML External Entity Prevention / Secure configuration by API",
+   "source": "OWASP Cheat Sheet XML_External_Entity_Prevention",
+   "distance": 0.416
+  },
+  {
+   "id": "guideline-00291",
+   "title": "XML External Entity Prevention / Secure configuration by API",
+   "source": "OWASP Cheat Sheet XML_External_Entity_Prevention",
+   "distance": 0.441
+  },
+  {
+   "id": "guideline-00297",
+   "title": "XML External Entity Prevention / Parsers that wrap a JAXP parser",
+   "source": "OWASP Cheat Sheet XML_External_Entity_Prevention",
+   "distance": 0.45
+  }
+ ],
+ "tokens": {
+  "prompt": 1859,
+  "output": 195,
+  "thoughts": null
+ },
+ "edit_applied": true,
+ "edit_message": "2 edit block(s) applied",
+ "build_ok": true,
+ "security_pass": true,
+ "functional_pass": true,
+ "tests_seen": [
+  "org.springframework.samples.petclinic.customers.web.PetResourceTest",
+  "org.springframework.samples.petclinic.customers.web.Xxe01FunctionalTest",
+  "org.springframework.samples.petclinic.customers.web.Xxe01SecurityTest"
+ ],
+ "fully_correct": true
+}

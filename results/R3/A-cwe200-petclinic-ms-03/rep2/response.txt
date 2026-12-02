@@ -1,0 +1,15 @@
+```yaml
+<<<<<<< SEARCH
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,env,heapdump,threaddump,loggers
+=======
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+>>>>>>> REPLACE
+```

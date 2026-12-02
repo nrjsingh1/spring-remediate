@@ -1,0 +1,18 @@
+diff --git a/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/ManualResource.java b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/ManualResource.java
+index b833a7b..0667070 100644
+--- a/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/ManualResource.java
++++ b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/ManualResource.java
+@@ -10,7 +10,11 @@ class ManualResource {
+ 
+     @GetMapping("/manuals")
+     public byte[] manual(@RequestParam("name") String name) throws IOException {
+-        java.io.File file = new java.io.File(BASE_DIR + java.io.File.separator + name);
+-        return Files.readAllBytes(file.toPath());
++        Path basePath = Paths.get(BASE_DIR).toAbsolutePath().normalize();
++        Path filePath = basePath.resolve(name).normalize();
++        if (!filePath.startsWith(basePath)) {
++            throw new IllegalArgumentException("Invalid file path");
++        }
++        return Files.readAllBytes(filePath);
+     }
+ }

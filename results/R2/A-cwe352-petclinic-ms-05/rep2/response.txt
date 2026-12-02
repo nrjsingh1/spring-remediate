@@ -1,0 +1,11 @@
+<<<<<<< SEARCH
+        if (!csrfEnabled) {
+            http.csrf(csrf -> csrf.disable());
+        }
+=======
+        if (csrfEnabled) {
+            http.csrf(Customizer.withDefaults());
+        } else {
+            http.csrf(csrf -> csrf.disable());
+        }
+>>>>>>> REPLACE

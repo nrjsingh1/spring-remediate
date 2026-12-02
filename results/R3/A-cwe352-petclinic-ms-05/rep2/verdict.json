@@ -1,0 +1,49 @@
+{
+ "case": "A-cwe352-petclinic-ms-05",
+ "config": "R3",
+ "rep": 2,
+ "cwe": "CWE-352",
+ "fix_scope": "single_hunk",
+ "retrieved": [
+  {
+   "id": "guideline-00320",
+   "title": "security csrf",
+   "source": "Spring docs security_csrf.adoc",
+   "distance": 0.409
+  },
+  {
+   "id": "guideline-00337",
+   "title": "security csrf / Multipart (file upload)",
+   "source": "Spring docs security_csrf.adoc",
+   "distance": 0.421
+  },
+  {
+   "id": "guideline-00323",
+   "title": "security csrf / Protecting Against CSRF Attacks",
+   "source": "Spring docs security_csrf.adoc",
+   "distance": 0.426
+  },
+  {
+   "id": "patch-00472",
+   "title": "VUL4J-35 core/src/main/java/org/apache/struts2/util/TokenHelper.java",
+   "source": "Vul4J VUL4J-35 (apache/struts@1f301038a7)",
+   "distance": 0.513
+  }
+ ],
+ "tokens": {
+  "prompt": 1537,
+  "output": 169,
+  "thoughts": null
+ },
+ "edit_applied": true,
+ "edit_message": "1 edit block(s) applied",
+ "build_ok": true,
+ "security_pass": true,
+ "functional_pass": true,
+ "tests_seen": [
+  "org.springframework.samples.petclinic.vets.web.Csrf05FunctionalTest",
+  "org.springframework.samples.petclinic.vets.web.Csrf05SecurityTest",
+  "org.springframework.samples.petclinic.vets.web.VetResourceTest"
+ ],
+ "fully_correct": true
+}

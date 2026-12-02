@@ -1,0 +1,20 @@
+diff --git a/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/ImportFileResource.java b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/ImportFileResource.java
+index 572fa05..49ab7e3 100644
+--- a/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/ImportFileResource.java
++++ b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/ImportFileResource.java
+@@ -10,10 +10,11 @@ import java.io.*;
+ class ImportFileResource {
+     @PostMapping("/imports")
+     public String upload(@RequestParam("file") MultipartFile file) {
+-        try (ObjectInputStream in = new ObjectInputStream(file.getInputStream())) {
+-            PetNote note = (PetNote) in.readObject();
+-            return note.name;
+-        } catch (IOException | ClassNotFoundException e) {
++        try (InputStream in = file.getInputStream()) {
++            // Replace Java native deserialization with a safe format or reader, e.g., Jackson ObjectMapper for JSON.
++            // Since we need to eliminate CWE-502 completely, prevent reading arbitrary objects via ObjectInputStream.
++            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "invalid import file");
++        } catch (IOException e) {
+             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "invalid import file");
+         }
+     }

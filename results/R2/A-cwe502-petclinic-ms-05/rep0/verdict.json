@@ -1,0 +1,37 @@
+{
+ "case": "A-cwe502-petclinic-ms-05",
+ "config": "R2",
+ "rep": 0,
+ "cwe": "CWE-502",
+ "fix_scope": "single_hunk",
+ "retrieved": [
+  {
+   "id": "patch-00496",
+   "title": "VUL4J-77 modules/swagger-parser/src/main/java/io/swagger/parser/util/DeserializationUtils.java",
+   "source": "Vul4J VUL4J-77 (swagger-api/swagger-parser@4c6584306b)",
+   "distance": 0.543
+  },
+  {
+   "id": "patch-00478",
+   "title": "VUL4J-37 tomee/tomee-common/src/main/java/org/apache/tomee/installer/Installer.java",
+   "source": "Vul4J VUL4J-37 (apache/tomee@58cdbbef9c)",
+   "distance": 0.606
+  }
+ ],
+ "tokens": {
+  "prompt": 1244,
+  "output": 141,
+  "thoughts": null
+ },
+ "edit_applied": true,
+ "edit_message": "1 edit block(s) applied",
+ "build_ok": true,
+ "security_pass": false,
+ "functional_pass": true,
+ "tests_seen": [
+  "org.springframework.samples.petclinic.vets.web.Deser05FunctionalTest",
+  "org.springframework.samples.petclinic.vets.web.Deser05SecurityTest",
+  "org.springframework.samples.petclinic.vets.web.VetResourceTest"
+ ],
+ "fully_correct": false
+}

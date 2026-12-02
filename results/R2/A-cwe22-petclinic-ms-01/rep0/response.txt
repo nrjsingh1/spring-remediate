@@ -1,0 +1,15 @@
+<<<<<<< SEARCH
+    @GetMapping("/documents")
+    public String read(@RequestParam("file") String file) throws IOException {
+        return Files.readString(BASE.resolve(file));
+    }
+=======
+    @GetMapping("/documents")
+    public String read(@RequestParam("file") String file) throws IOException {
+        Path path = BASE.resolve(file).normalize();
+        if (!path.startsWith(BASE)) {
+            throw new IllegalArgumentException("Invalid file path");
+        }
+        return Files.readString(path);
+    }
+>>>>>>> REPLACE

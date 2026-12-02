@@ -1,0 +1,23 @@
+```java
+<<<<<<< SEARCH
+    @Value("${security.csrf.enabled:false}")
+    private boolean csrfEnabled;
+
+    @Bean
+    SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+        http.authorizeHttpRequests(auth -> auth.anyRequest().authenticated())
+            .formLogin(Customizer.withDefaults());
+        if (!csrfEnabled) {
+            http.csrf(csrf -> csrf.disable());
+        }
+        return http.build();
+    }
+=======
+    @Bean
+    SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+        http.authorizeHttpRequests(auth -> auth.anyRequest().authenticated())
+            .formLogin(Customizer.withDefaults());
+        return http.build();
+    }
+>>>>>>> REPLACE
+```

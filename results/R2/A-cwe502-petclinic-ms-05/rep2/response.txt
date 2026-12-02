@@ -1,0 +1,12 @@
+<<<<<<< SEARCH
+        try (ObjectInputStream in = new ObjectInputStream(file.getInputStream())) {
+            PetNote note = (PetNote) in.readObject();
+            return note.name;
+        } catch (IOException | ClassNotFoundException e) {
+=======
+        try (InputStream in = file.getInputStream()) {
+            // Replace Java native deserialization with a safe format or reader, e.g., Jackson ObjectMapper for JSON.
+            // Since we need to eliminate CWE-502 completely, prevent reading arbitrary objects via ObjectInputStream.
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "invalid import file");
+        } catch (IOException e) {
+>>>>>>> REPLACE

@@ -1,0 +1,16 @@
+diff --git a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/DocumentResource.java b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/DocumentResource.java
+index 00827a6..bb8df99 100644
+--- a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/DocumentResource.java
++++ b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/DocumentResource.java
+@@ -10,6 +10,10 @@ class DocumentResource {
+ 
+     @GetMapping("/documents")
+     public String read(@RequestParam("file") String file) throws IOException {
+-        return Files.readString(BASE.resolve(file));
++        Path path = BASE.resolve(file).normalize();
++        if (!path.startsWith(BASE)) {
++            throw new IllegalArgumentException("Invalid file path");
++        }
++        return Files.readString(path);
+     }
+ }

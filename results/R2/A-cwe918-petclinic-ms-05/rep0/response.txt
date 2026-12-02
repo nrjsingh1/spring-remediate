@@ -1,0 +1,16 @@
+<<<<<<< SEARCH
+    @GetMapping("/image-proxy")
+    public byte[] image(@RequestParam("url") String url) {
+        return restTemplate.getForObject(url, byte[].class);
+    }
+=======
+    @GetMapping("/image-proxy")
+    public byte[] image(@RequestParam("url") String urlStr) {
+        java.net.URI uri = java.net.URI.create(urlStr);
+        String host = uri.getHost();
+        if (host == null || !allowedHosts.contains(host)) {
+            throw new IllegalArgumentException("Host not allowed: " + host);
+        }
+        return restTemplate.getForObject(uri, byte[].class);
+    }
+>>>>>>> REPLACE

@@ -1,0 +1,51 @@
+```java
+<<<<<<< SEARCH
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.client.RestTemplate;
+import java.util.List;
+
+@RestController
+class ImageProxyResource {
+    private final RestTemplate restTemplate = new RestTemplate();
+
+    @Value("${proxy.allowed-hosts:api.example.org}")
+    private List<String> allowedHosts;
+
+    @GetMapping("/image-proxy")
+    public byte[] image(@RequestParam("url") String url) {
+        return restTemplate.getForObject(url, byte[].class);
+    }
+}
+=======
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.client.RestTemplate;
+import java.net.URI;
+import java.util.List;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
+
+@RestController
+class ImageProxyResource {
+    private final RestTemplate restTemplate = new RestTemplate();
+
+    @Value("${proxy.allowed-hosts:api.example.org}")
+    private List<String> allowedHosts;
+
+    @GetMapping("/image-proxy")
+    public byte[] image(@RequestParam("url") String url) {
+        try {
+            URI uri = URI.create(url);
+            String host = uri.getHost();
+            if (host == null || !allowedHosts.contains(host)) {
+                throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Host not allowed");
+            }
+            return restTemplate.getForObject(uri, byte[].class);
+        } catch (IllegalArgumentException e) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid URL");
+        }
+    }
+}
+>>>>>>> REPLACE
+```

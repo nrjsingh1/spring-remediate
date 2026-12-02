@@ -1,0 +1,30 @@
+<<<<<<< SEARCH
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+class VisitReportResource {
+    @GetMapping("/visits/report")
+    public ResponseEntity<String> report(@RequestParam("description") String description) {
+        String html = "<table><tr><td>" + description + "</td></tr></table>";
+        return ResponseEntity.ok().header(HttpHeaders.CONTENT_TYPE, MediaType.TEXT_HTML_VALUE).body(html);
+    }
+}
+=======
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.util.HtmlUtils;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+class VisitReportResource {
+    @GetMapping("/visits/report")
+    public ResponseEntity<String> report(@RequestParam("description") String description) {
+        String html = "<table><tr><td>" + HtmlUtils.htmlEscape(description) + "</td></tr></table>";
+        return ResponseEntity.ok().header(HttpHeaders.CONTENT_TYPE, MediaType.TEXT_HTML_VALUE).body(html);
+    }
+}
+>>>>>>> REPLACE
