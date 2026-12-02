@@ -1,0 +1,32 @@
+Vulnerability: Cross-site scripting (CWE-79)
+File: spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/VisitReportResource.java
+Vulnerable lines: 10 to 13 (method/area: report)
+
+File content (the line numbers and the | separator on the left are not part of the file):
+   1 | package org.springframework.samples.petclinic.visits.web;
+   2 | 
+   3 | import org.springframework.http.HttpHeaders;
+   4 | import org.springframework.http.MediaType;
+   5 | import org.springframework.http.ResponseEntity;
+   6 | import org.springframework.web.bind.annotation.*;
+   7 | 
+   8 | @RestController
+   9 | class VisitReportResource {
+  10 |     @GetMapping("/visits/report")
+  11 |     public ResponseEntity<String> report(@RequestParam("description") String description) {
+  12 |         String html = "<table><tr><td>" + description + "</td></tr></table>";
+  13 |         return ResponseEntity.ok().header(HttpHeaders.CONTENT_TYPE, MediaType.TEXT_HTML_VALUE).body(html);
+  14 |     }
+  15 | }
+
+Fix the vulnerability.
+
+Reply with one or more edit blocks and nothing else. Each block must look exactly like this:
+
+<<<<<<< SEARCH
+exact lines to replace, copied from the file
+=======
+replacement lines
+>>>>>>> REPLACE
+
+Rules: SEARCH text must match the file exactly (including indentation) and occur exactly once. Edit only this file. Do not edit tests. Keep the behaviour for valid input unchanged.

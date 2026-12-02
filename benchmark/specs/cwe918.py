@@ -26,7 +26,7 @@ def case(n, module, cls, desc, imports, body, fix_edits, ls, le, method, req, ex
         sec_v, fun_v = '"127.0.0.1:" + port', '"localhost:" + port'
     else:
         sec_v, fun_v = '"http://127.0.0.1:" + port + "/secret"', '"http://localhost:" + port + "/ok"'
-    sec = f'        mvc.perform({verb}("{ep}").param("{name}", {sec_v}))\n            .andExpect(status().is4xxClientError());'
+    sec = '        String body = "";\n        try {\n            body = mvc.perform(' + f'{verb}("{ep}").param("{name}", {sec_v})' + ').andReturn().getResponse().getContentAsString();\n        } catch (Exception ignored) {\n            // a rejected request may surface as an exception; only leaked data matters\n        }\n        assertThat(body).doesNotContain("UPSTREAM-DATA");'
     fun = f'        mvc.perform({verb}("{ep}").param("{name}", {fun_v}))\n            .andExpect(status().isOk())\n            .andExpect(content().string("UPSTREAM-DATA"));'
     return dict(
         id=f"A-cwe918-petclinic-ms-{n:02d}", cwe="CWE-918", weakness="Server-side request forgery", module=module, fix_scope="single_hunk", description=desc,
@@ -35,7 +35,7 @@ def case(n, module, cls, desc, imports, body, fix_edits, ls, le, method, req, ex
         label=dict(file=path, start=ls, end=le, method=method),
         security_test=(fq(module, sc), test_path(module, sc)),
         functional_tests=[fq(module, fc), fq(module, existing)],
-        tests={test_path(module, sc): raw_test(module, sc, "Security test (CWE-918): a host outside proxy.allowed-hosts must be refused.", "disallowedHostIsRefused", sec, LOCAL_SERVER, props=PROPS),
+        tests={test_path(module, sc): raw_test(module, sc, "Security test (CWE-918): a host outside proxy.allowed-hosts must not be fetched (no upstream data returned).", "disallowedHostIsRefused", sec, LOCAL_SERVER, props=PROPS),
                test_path(module, fc): raw_test(module, fc, "Functional test: an allowed host is still fetched.", "allowedHostStillWorks", fun, LOCAL_SERVER, props=PROPS)})
 
 c1 = case(1, CUST, "UrlFetchResource", "New controller UrlFetchResource: GET /fetch passes the url parameter to RestTemplate; proxy.allowed-hosts is declared but never checked.",

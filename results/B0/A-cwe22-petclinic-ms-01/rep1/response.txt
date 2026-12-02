@@ -1,0 +1,17 @@
+```java
+<<<<<<< SEARCH
+    @GetMapping("/documents")
+    public String read(@RequestParam("file") String file) throws IOException {
+        return Files.readString(BASE.resolve(file));
+    }
+=======
+    @GetMapping("/documents")
+    public String read(@RequestParam("file") String file) throws IOException {
+        Path resolved = BASE.resolve(file).normalize();
+        if (!resolved.startsWith(BASE)) {
+            throw new SecurityException("Invalid file path");
+        }
+        return Files.readString(resolved);
+    }
+>>>>>>> REPLACE
+```

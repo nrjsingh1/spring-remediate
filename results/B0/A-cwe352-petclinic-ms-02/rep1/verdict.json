@@ -1,0 +1,23 @@
+{
+ "case": "A-cwe352-petclinic-ms-02",
+ "config": "B0",
+ "rep": 1,
+ "cwe": "CWE-352",
+ "fix_scope": "single_hunk",
+ "tokens": {
+  "prompt": 489,
+  "output": 49,
+  "thoughts": null
+ },
+ "edit_applied": true,
+ "edit_message": "1 edit block(s) applied",
+ "build_ok": true,
+ "security_pass": true,
+ "functional_pass": true,
+ "tests_seen": [
+  "org.springframework.samples.petclinic.visits.web.Csrf02FunctionalTest",
+  "org.springframework.samples.petclinic.visits.web.Csrf02SecurityTest",
+  "org.springframework.samples.petclinic.visits.web.VisitResourceTest"
+ ],
+ "fully_correct": true
+}

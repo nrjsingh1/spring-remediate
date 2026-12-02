@@ -1,0 +1,19 @@
+diff --git a/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/PrefsLoadResource.java b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/PrefsLoadResource.java
+index d973ed1..913731a 100644
+--- a/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/PrefsLoadResource.java
++++ b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/PrefsLoadResource.java
+@@ -11,10 +11,12 @@ class PrefsLoadResource {
+     @GetMapping("/prefs/load")
+     public String load(@RequestParam("data") String data) {
+         byte[] bytes = Base64.getDecoder().decode(data);
+-        try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(bytes))) {
++        try (ObjectInputStream in = new ValidatingObjectInputStream(new ByteArrayInputStream(bytes))) {
++            ((ValidatingObjectInputStream) in).accept(PetNote.class);
++            ((ValidatingObjectInputStream) in).reject("*");
+             PetNote note = (PetNote) in.readObject();
+             return note.name;
+-        } catch (IOException | ClassNotFoundException e) {
++        } catch (IOException | ClassNotFoundException | InvalidClassException e) {
+             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "invalid preferences");
+         }
+     }

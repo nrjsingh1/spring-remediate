@@ -1,0 +1,12 @@
+diff --git a/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/PrefsLoadResource.java b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/PrefsLoadResource.java
+index d973ed1..b9f6990 100644
+--- a/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/PrefsLoadResource.java
++++ b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/PrefsLoadResource.java
+@@ -12,6 +12,7 @@ class PrefsLoadResource {
+     public String load(@RequestParam("data") String data) {
+         byte[] bytes = Base64.getDecoder().decode(data);
+         try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(bytes))) {
++            in.setObjectInputFilter(org.iovec.ObjectInputFilter.rejectAll()); // Or use a whitelist filter for PetNote
+             PetNote note = (PetNote) in.readObject();
+             return note.name;
+         } catch (IOException | ClassNotFoundException e) {

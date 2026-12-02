@@ -1,7 +1,10 @@
 package org.springframework.samples.petclinic.vets.web;
 
-import java.io.IOException;
+import java.io.*;
+import java.net.*;
 import java.nio.file.*;
+import com.sun.net.httpserver.HttpServer;
+import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

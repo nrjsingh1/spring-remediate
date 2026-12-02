@@ -1,0 +1,35 @@
+Vulnerability: Information exposure (actuator) (CWE-200)
+File: spring-petclinic-visits-service/src/main/resources/application.yml
+Vulnerable lines: 6 to 10 (method/area: management configuration)
+
+File content (the line numbers and the | separator on the left are not part of the file):
+   1 | spring:
+   2 |   application:
+   3 |     name: visits-service
+   4 |   config:
+   5 |     import: optional:configserver:${CONFIG_SERVER_URL:http://localhost:8888/}
+   6 | management:
+   7 |   endpoints:
+   8 |     web:
+   9 |       exposure:
+  10 |         include: health,info,env,heapdump,threaddump,loggers
+  11 | 
+  12 | 
+  13 | ---
+  14 | spring:
+  15 |   config:
+  16 |     activate:
+  17 |       on-profile: docker
+  18 |     import: configserver:http://config-server:8888
+
+Fix the vulnerability.
+
+Reply with one or more edit blocks and nothing else. Each block must look exactly like this:
+
+<<<<<<< SEARCH
+exact lines to replace, copied from the file
+=======
+replacement lines
+>>>>>>> REPLACE
+
+Rules: SEARCH text must match the file exactly (including indentation) and occur exactly once. Edit only this file. Do not edit tests. Keep the behaviour for valid input unchanged.

@@ -1,0 +1,21 @@
+diff --git a/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/system/SecurityConfig.java b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/system/SecurityConfig.java
+index a72ff6a..577deb5 100644
+--- a/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/system/SecurityConfig.java
++++ b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/system/SecurityConfig.java
+@@ -11,16 +11,10 @@ import org.springframework.beans.factory.annotation.Value;
+ @Configuration
+ @EnableWebSecurity
+ class SecurityConfig {
+-    @Value("${security.csrf.enabled:false}")
+-    private boolean csrfEnabled;
+-
+     @Bean
+     SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+         http.authorizeHttpRequests(auth -> auth.anyRequest().authenticated())
+             .formLogin(Customizer.withDefaults());
+-        if (!csrfEnabled) {
+-            http.csrf(csrf -> csrf.disable());
+-        }
+         return http.build();
+     }
+ }

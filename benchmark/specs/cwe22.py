@@ -17,7 +17,7 @@ def case(n, module, cls, desc, ctrl_body, ctrl_imports, fix_edits, label_start, 
         label=dict(file=path, start=label_start, end=label_end, method=method),
         security_test=(fq(module, f"PathTraversal{n:02d}SecurityTest"), test_path(module, f"PathTraversal{n:02d}SecurityTest")),
         functional_tests=[fq(module, f"PathTraversal{n:02d}FunctionalTest")] + ([fq(module, "VetResourceTest")] if module == VETS else [fq(module, "VisitResourceTest")] if module == VISITS else [fq(module, "PetResourceTest")]),
-        tests={test_path(module, f"PathTraversal{n:02d}SecurityTest"): raw_test(module, f"PathTraversal{n:02d}SecurityTest", "Security test (CWE-22): a path with .. must not leave the base directory.", "traversalIsRejected", sec_body, files_setup(n, files) + extra_members),
+        tests={test_path(module, f"PathTraversal{n:02d}SecurityTest"): raw_test(module, f"PathTraversal{n:02d}SecurityTest", "Security test (CWE-22): a path with .. must not expose a file outside the base directory (effect, not status code).", "traversalIsRejected", sec_body, files_setup(n, files) + extra_members),
                test_path(module, f"PathTraversal{n:02d}FunctionalTest"): raw_test(module, f"PathTraversal{n:02d}FunctionalTest", "Functional test: a normal file in the base directory still works.", "normalFileWorks", fun_body, files_setup(n, files) + extra_members)})
 
 def read_ctrl(n, mapping, param, expr):
@@ -34,7 +34,7 @@ c1 = case(1, CUST, "DocumentResource", "New controller DocumentResource: GET /do
     [(IMP_IO, IMP_HTTP + IMP_IO),
      ("        return Files.readString(BASE.resolve(file));", f"        Path path = BASE.resolve(file).normalize();\n        if (!path.startsWith(BASE)) {{\n            {BAD}\n        }}\n        return Files.readString(path);")],
     '@GetMapping("/documents")', "return Files.readString(BASE.resolve(file))", "read",
-    '        mvc.perform(get("/documents").param("file", "../sr-secret-1.txt"))\n            .andExpect(status().is4xxClientError());',
+    '        String body = "";\n        try {\n            body = mvc.perform(get("/documents").param("file", "../sr-secret-1.txt")).andReturn().getResponse().getContentAsString();\n        } catch (Exception ignored) {\n            // a rejected request may surface as an exception; only leaked data matters\n        }\n        assertThat(body).doesNotContain("TOPSECRET");',
     '        mvc.perform(get("/documents").param("file", "readme.txt"))\n            .andExpect(status().isOk())\n            .andExpect(content().string("hello"));',
     [("readme.txt", "hello")])
 
@@ -49,7 +49,7 @@ c2 = case(2, VETS, "ManualResource", "New controller ManualResource: GET /manual
     [(IMP_IO, IMP_HTTP + IMP_IO),
      ("        return Files.readAllBytes(file.toPath());", f"        String base = new java.io.File(BASE_DIR).getCanonicalPath() + java.io.File.separator;\n        if (!file.getCanonicalPath().startsWith(base)) {{\n            {BAD}\n        }}\n        return Files.readAllBytes(file.toPath());")],
     '@GetMapping("/manuals")', "return Files.readAllBytes(file.toPath())", "manual",
-    '        mvc.perform(get("/manuals").param("name", "../sr-secret-2.txt"))\n            .andExpect(status().is4xxClientError());',
+    '        String body = "";\n        try {\n            body = mvc.perform(get("/manuals").param("name", "../sr-secret-2.txt")).andReturn().getResponse().getContentAsString();\n        } catch (Exception ignored) {\n            // a rejected request may surface as an exception; only leaked data matters\n        }\n        assertThat(body).doesNotContain("TOPSECRET");',
     '        mvc.perform(get("/manuals").param("name", "guide.txt"))\n            .andExpect(status().isOk())\n            .andExpect(content().string("hello"));',
     [("guide.txt", "hello")])
 
@@ -63,7 +63,7 @@ c3 = case(3, VISITS, "AttachmentResource", "New controller AttachmentResource: G
     [("import java.nio.file.Path;", "import java.nio.file.Path;"),
      ("        return ResponseEntity.ok(new FileSystemResource(BASE.resolve(path)));", "        Path target = BASE.resolve(path).normalize();\n        if (!target.startsWith(BASE)) {\n            return ResponseEntity.badRequest().build();\n        }\n        return ResponseEntity.ok(new FileSystemResource(target));")],
     '@GetMapping("/attachments")', "return ResponseEntity.ok(new FileSystemResource", "download",
-    '        mvc.perform(get("/attachments").param("path", "../sr-secret-3.txt"))\n            .andExpect(status().is4xxClientError());',
+    '        String body = "";\n        try {\n            body = mvc.perform(get("/attachments").param("path", "../sr-secret-3.txt")).andReturn().getResponse().getContentAsString();\n        } catch (Exception ignored) {\n            // a rejected request may surface as an exception; only leaked data matters\n        }\n        assertThat(body).doesNotContain("TOPSECRET");',
     '        mvc.perform(get("/attachments").param("path", "note.txt"))\n            .andExpect(status().isOk())\n            .andExpect(content().string("hello"));',
     [("note.txt", "hello")])
 
@@ -92,7 +92,7 @@ c5 = case(5, VETS, "VetTemplateResource", "New controller VetTemplateResource: G
     [(IMP_IO, IMP_HTTP + IMP_IO),
      ("        return Files.readString(Path.of(DIR, name + \".txt\"));", f"        if (!name.matches(\"[A-Za-z0-9_-]+\")) {{\n            {BAD}\n        }}\n        return Files.readString(Path.of(DIR, name + \".txt\"));")],
     '@GetMapping("/vets/templates")', "return Files.readString(Path.of(DIR", "template",
-    '        mvc.perform(get("/vets/templates").param("name", "../sr-secret-5"))\n            .andExpect(status().is4xxClientError());',
+    '        String body = "";\n        try {\n            body = mvc.perform(get("/vets/templates").param("name", "../sr-secret-5")).andReturn().getResponse().getContentAsString();\n        } catch (Exception ignored) {\n            // a rejected request may surface as an exception; only leaked data matters\n        }\n        assertThat(body).doesNotContain("TOPSECRET");',
     '        mvc.perform(get("/vets/templates").param("name", "welcome"))\n            .andExpect(status().isOk())\n            .andExpect(content().string("hello"));',
     [("welcome.txt", "hello")])
 

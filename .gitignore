@@ -32,3 +32,6 @@ benchmark/base-apps/*/
 
 # Pinned external tools and rule sets (fetched by scripts, not committed; see configs/semgrep.yaml)
 tools/
+
+# LLM response cache (re-creatable; avoids paying twice for the same call)
+results/llm_cache/

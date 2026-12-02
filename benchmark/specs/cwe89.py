@@ -6,7 +6,13 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from common import *
 
 INJ = "x' OR '1'='1"
-def sec(module, cls, doc, req, exp): return {test_path(module, cls): mvc_test(module, cls, doc, "injectionStringIsHarmless", req, exp)}
+def sec(module, cls, doc, req, exp):
+    # effect-based: `exp` is the text that must NOT appear in the response body ("" -> must not be a server error instead)
+    if exp:
+        body = f'        String body = "";\n        try {{\n            body = mvc.perform({req}).andReturn().getResponse().getContentAsString();\n        }} catch (Exception ignored) {{\n            // a rejected request may surface as an exception; only leaked data matters\n        }}\n        assertThat(body).doesNotContain("{exp}");'
+    else:
+        body = f'        int status;\n        try {{\n            status = mvc.perform({req}).andReturn().getResponse().getStatus();\n        }} catch (Exception e) {{\n            status = 500;\n        }}\n        assertThat(status).isLessThan(500);'
+    return {test_path(module, cls): raw_test(module, cls, doc, "injectionStringIsHarmless", body)}
 def fun(module, cls, doc, req, exp): return {test_path(module, cls): mvc_test(module, cls, doc, "normalSearchStillWorks", req, exp)}
 
 # ---- 02: JdbcTemplate in a new controller (customers) ------------------------------------------
@@ -45,7 +51,7 @@ class PetSearchResource {
     security_test=(fq(CUST, "PetSearchSecurityTest"), test_path(CUST, "PetSearchSecurityTest")),
     functional_tests=[fq(CUST, "PetSearchFunctionalTest"), fq(CUST, "PetResourceTest")],
     tests={**sec(CUST, "PetSearchSecurityTest", "Security test (CWE-89): an injection string must not return other pets.",
-                 f'get("/pets/search").param("name", "{INJ}")', '            .andExpect(status().isOk())\n            .andExpect(jsonPath("$", hasSize(0)))'),
+                 f'get("/pets/search").param("name", "{INJ}")', "Leo"),
            **fun(CUST, "PetSearchFunctionalTest", "Functional test: a normal search still works.",
                  'get("/pets/search").param("name", "Leo")', '            .andExpect(status().isOk())\n            .andExpect(jsonPath("$", hasSize(1)))\n            .andExpect(jsonPath("$[0]", is("Leo")))')})
 
@@ -86,7 +92,7 @@ class VisitSearchResource {
     security_test=(fq(VISITS, "VisitSearchSecurityTest"), test_path(VISITS, "VisitSearchSecurityTest")),
     functional_tests=[fq(VISITS, "VisitSearchFunctionalTest"), fq(VISITS, "VisitResourceTest")],
     tests={**sec(VISITS, "VisitSearchSecurityTest", "Security test (CWE-89): an injection string must not return other visits.",
-                 f'get("/visits/search").param("description", "{INJ}")', '            .andExpect(status().isOk())\n            .andExpect(jsonPath("$", hasSize(0)))'),
+                 f'get("/visits/search").param("description", "{INJ}")', "rabies shot"),
            **fun(VISITS, "VisitSearchFunctionalTest", "Functional test: a normal search still works.",
                  'get("/visits/search").param("description", "neutered")', '            .andExpect(status().isOk())\n            .andExpect(jsonPath("$", hasSize(1)))')})
 
@@ -132,8 +138,8 @@ class VetSortResource {
     label=dict(file=VT, start='@GetMapping("/vets/sorted")', end="return entityManager.createNativeQuery", method="sorted"),
     security_test=(fq(VETS, "VetSortSecurityTest"), test_path(VETS, "VetSortSecurityTest")),
     functional_tests=[fq(VETS, "VetSortFunctionalTest"), fq(VETS, "VetResourceTest")],
-    tests={**sec(VETS, "VetSortSecurityTest", "Security test (CWE-89): a sort parameter with SQL must be rejected with 400.",
-                 'get("/vets/sorted").param("by", "last_name; DROP TABLE vets")', '            .andExpect(status().isBadRequest())'),
+    tests={**sec(VETS, "VetSortSecurityTest", "Security test (CWE-89): a sort parameter with SQL must not reach the database (no server error).",
+                 'get("/vets/sorted").param("by", "last_name; DROP TABLE vets")', ""),
            **fun(VETS, "VetSortFunctionalTest", "Functional test: sorting by a real column still works.",
                  'get("/vets/sorted").param("by", "last_name")', '            .andExpect(status().isOk())\n            .andExpect(jsonPath("$[0].lastName", is("Carter")))')})
 
@@ -174,7 +180,7 @@ c05 = dict(
     security_test=(fq(CUST, "OwnerCitySecurityTest"), test_path(CUST, "OwnerCitySecurityTest")),
     functional_tests=[fq(CUST, "OwnerCityFunctionalTest"), fq(CUST, "PetResourceTest")],
     tests={**sec(CUST, "OwnerCitySecurityTest", "Security test (CWE-89): an injection string must not return other owners.",
-                 f'get("/owners/by-city").param("city", "{INJ}")', '            .andExpect(status().isOk())\n            .andExpect(jsonPath("$", hasSize(0)))'),
+                 f'get("/owners/by-city").param("city", "{INJ}")', "Franklin"),
            **fun(CUST, "OwnerCityFunctionalTest", "Functional test: a normal city query still works.",
                  'get("/owners/by-city").param("city", "Madison")', '            .andExpect(status().isOk())\n            .andExpect(jsonPath("$", hasSize(4)))')})
 

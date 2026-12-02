@@ -1,0 +1,23 @@
+{
+ "case": "A-cwe22-petclinic-ms-02",
+ "config": "B0",
+ "rep": 1,
+ "cwe": "CWE-22",
+ "fix_scope": "single_hunk",
+ "tokens": {
+  "prompt": 420,
+  "output": 174,
+  "thoughts": null
+ },
+ "edit_applied": true,
+ "edit_message": "1 edit block(s) applied",
+ "build_ok": true,
+ "security_pass": true,
+ "functional_pass": true,
+ "tests_seen": [
+  "org.springframework.samples.petclinic.vets.web.PathTraversal02FunctionalTest",
+  "org.springframework.samples.petclinic.vets.web.PathTraversal02SecurityTest",
+  "org.springframework.samples.petclinic.vets.web.VetResourceTest"
+ ],
+ "fully_correct": true
+}

@@ -1,0 +1,13 @@
+diff --git a/spring-petclinic-visits-service/src/main/resources/application.yml b/spring-petclinic-visits-service/src/main/resources/application.yml
+index dcbafdc..8eec796 100644
+--- a/spring-petclinic-visits-service/src/main/resources/application.yml
++++ b/spring-petclinic-visits-service/src/main/resources/application.yml
+@@ -7,7 +7,7 @@ management:
+   endpoints:
+     web:
+       exposure:
+-        include: health,info,env,heapdump,threaddump,loggers
++        include: health,info
+ 
+ 
+ ---

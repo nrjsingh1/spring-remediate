@@ -1,0 +1,37 @@
+Vulnerability: Unsafe deserialization (CWE-502)
+File: spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/ImportFileResource.java
+Vulnerable lines: 11 to 15 (method/area: upload)
+
+File content (the line numbers and the | separator on the left are not part of the file):
+   1 | package org.springframework.samples.petclinic.vets.web;
+   2 | 
+   3 | import org.springframework.http.HttpStatus;
+   4 | import org.springframework.web.server.ResponseStatusException;
+   5 | import org.springframework.web.bind.annotation.*;
+   6 | import org.springframework.web.multipart.MultipartFile;
+   7 | import java.io.*;
+   8 | 
+   9 | @RestController
+  10 | class ImportFileResource {
+  11 |     @PostMapping("/imports")
+  12 |     public String upload(@RequestParam("file") MultipartFile file) {
+  13 |         try (ObjectInputStream in = new ObjectInputStream(file.getInputStream())) {
+  14 |             PetNote note = (PetNote) in.readObject();
+  15 |             return note.name;
+  16 |         } catch (IOException | ClassNotFoundException e) {
+  17 |             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "invalid import file");
+  18 |         }
+  19 |     }
+  20 | }
+
+Fix the vulnerability.
+
+Reply with one or more edit blocks and nothing else. Each block must look exactly like this:
+
+<<<<<<< SEARCH
+exact lines to replace, copied from the file
+=======
+replacement lines
+>>>>>>> REPLACE
+
+Rules: SEARCH text must match the file exactly (including indentation) and occur exactly once. Edit only this file. Do not edit tests. Keep the behaviour for valid input unchanged.

@@ -1,0 +1,6 @@
+<<<<<<< SEARCH
+        if (!csrfEnabled) {
+            http.csrf(csrf -> csrf.disable());
+        }
+=======
+>>>>>>> REPLACE

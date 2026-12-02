@@ -1,0 +1,15 @@
+diff --git a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/NoteXmlResource.java b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/NoteXmlResource.java
+index bd102bd..083f003 100644
+--- a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/NoteXmlResource.java
++++ b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/NoteXmlResource.java
+@@ -17,6 +17,10 @@ class NoteXmlResource {
+     public String parse(@RequestBody String xml) {
+         try {
+             DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
++            factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
++            factory.setFeature("http://xml.org/sax/features/external-general-entities", false);
++            factory.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
++            factory.setXIncludeAware(false);
+             Document doc = factory.newDocumentBuilder().parse(new InputSource(new StringReader(xml)));
+             return doc.getDocumentElement().getTextContent();
+         } catch (ParserConfigurationException | SAXException | IOException e) {

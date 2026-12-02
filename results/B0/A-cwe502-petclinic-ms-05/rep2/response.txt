@@ -1,0 +1,20 @@
+```java
+<<<<<<< SEARCH
+        try (ObjectInputStream in = new ObjectInputStream(file.getInputStream())) {
+            PetNote note = (PetNote) in.readObject();
+            return note.name;
+        } catch (IOException | ClassNotFoundException e) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "invalid import file");
+        }
+=======
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(file.getInputStream(), java.nio.charset.StandardCharsets.UTF_8))) {
+            String name = reader.readLine();
+            if (name == null) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "invalid import file");
+            }
+            return name;
+        } catch (IOException e) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "invalid import file");
+        }
+>>>>>>> REPLACE
+```

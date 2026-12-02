@@ -1,0 +1,33 @@
+```java
+<<<<<<< SEARCH
+import java.io.*;
+=======
+import java.io.IOException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+>>>>>>> REPLACE
+```
+
+```java
+<<<<<<< SEARCH
+    @PostMapping("/imports")
+    public String upload(@RequestParam("file") MultipartFile file) {
+        try (ObjectInputStream in = new ObjectInputStream(file.getInputStream())) {
+            PetNote note = (PetNote) in.readObject();
+            return note.name;
+        } catch (IOException | ClassNotFoundException e) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "invalid import file");
+        }
+    }
+=======
+    @PostMapping("/imports")
+    public String upload(@RequestParam("file") MultipartFile file) {
+        try {
+            ObjectMapper mapper = new ObjectMapper();
+            PetNote note = mapper.readValue(file.getInputStream(), PetNote.class);
+            return note.name;
+        } catch (IOException e) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "invalid import file");
+        }
+    }
+>>>>>>> REPLACE
+```

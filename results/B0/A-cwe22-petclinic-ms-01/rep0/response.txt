@@ -1,0 +1,17 @@
+```java
+<<<<<<< SEARCH
+    @GetMapping("/documents")
+    public String read(@RequestParam("file") String file) throws IOException {
+        return Files.readString(BASE.resolve(file));
+    }
+=======
+    @GetMapping("/documents")
+    public String read(@RequestParam("file") String file) throws IOException {
+        Path target = BASE.resolve(file).normalize();
+        if (!target.startsWith(BASE)) {
+            throw new IllegalArgumentException("Access denied");
+        }
+        return Files.readString(target);
+    }
+>>>>>>> REPLACE
+```

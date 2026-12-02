@@ -1,0 +1,6 @@
+<<<<<<< SEARCH
+management.endpoints.web.exposure.include=*
+=======
+management.endpoints.web.exposure.include=health,info
+management.endpoint.health.show-details=when-authorized
+>>>>>>> REPLACE

@@ -1,0 +1,23 @@
+diff --git a/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/VisitReportResource.java b/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/VisitReportResource.java
+index e225050..c91dbf5 100644
+--- a/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/VisitReportResource.java
++++ b/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/VisitReportResource.java
+@@ -1,15 +1,14 @@
+ package org.springframework.samples.petclinic.visits.web;
+ 
+-import org.springframework.http.HttpHeaders;
+-import org.springframework.http.MediaType;
+ import org.springframework.http.ResponseEntity;
+ import org.springframework.web.bind.annotation.*;
++import org.springframework.web.util.HtmlUtils;
+ 
+ @RestController
+ class VisitReportResource {
+     @GetMapping("/visits/report")
+     public ResponseEntity<String> report(@RequestParam("description") String description) {
+-        String html = "<table><tr><td>" + description + "</td></tr></table>";
+-        return ResponseEntity.ok().header(HttpHeaders.CONTENT_TYPE, MediaType.TEXT_HTML_VALUE).body(html);
++        String html = "<table><tr><td>" + HtmlUtils.htmlEscape(description) + "</td></tr></table>";
++        return ResponseEntity.ok().contentType(org.springframework.http.MediaType.TEXT_HTML).body(html);
+     }
+ }

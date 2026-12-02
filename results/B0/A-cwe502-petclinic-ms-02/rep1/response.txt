@@ -1,0 +1,17 @@
+<<<<<<< SEARCH
+        try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(bytes))) {
+            PetNote note = (PetNote) in.readObject();
+            return note.name;
+        } catch (IOException | ClassNotFoundException e) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "invalid preferences");
+        }
+=======
+        try (ObjectInputStream in = new ValidatingObjectInputStream(new ByteArrayInputStream(bytes))) {
+            ((ValidatingObjectInputStream) in).accept(PetNote.class);
+            ((ValidatingObjectInputStream) in).reject("*");
+            PetNote note = (PetNote) in.readObject();
+            return note.name;
+        } catch (IOException | ClassNotFoundException | InvalidClassException e) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "invalid preferences");
+        }
+>>>>>>> REPLACE
