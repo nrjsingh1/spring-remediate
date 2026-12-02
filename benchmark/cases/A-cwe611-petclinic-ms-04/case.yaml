@@ -1,0 +1,20 @@
+id: A-cwe611-petclinic-ms-04
+track: A
+cwe: CWE-611
+weakness: XML external entity
+base_app: petclinic-ms
+source: injected
+module: spring-petclinic-customers-service
+description: 'New controller XmlTransformResource: POST /notes/xml-text copies the body through a default TransformerFactory; external DTDs and entities are not restricted.'
+locations:
+- file: spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/XmlTransformResource.java
+  start_line: 17
+  end_line: 25
+  method: copy
+security_test:
+  class: org.springframework.samples.petclinic.customers.web.Xxe04SecurityTest
+  file: tests/src/test/java/org/springframework/samples/petclinic/customers/web/Xxe04SecurityTest.java
+functional_tests:
+- org.springframework.samples.petclinic.customers.web.Xxe04FunctionalTest
+- org.springframework.samples.petclinic.customers.web.PetResourceTest
+fix_scope: single_hunk

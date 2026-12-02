@@ -1,0 +1,20 @@
+id: A-cwe611-petclinic-ms-03
+track: A
+cwe: CWE-611
+weakness: XML external entity
+base_app: petclinic-ms
+source: injected
+module: spring-petclinic-visits-service
+description: 'New controller VisitXmlResource: POST /visits/xml reads the body with a default StAX XMLInputFactory (DTDs and external entities enabled).'
+locations:
+- file: spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/VisitXmlResource.java
+  start_line: 14
+  end_line: 25
+  method: read
+security_test:
+  class: org.springframework.samples.petclinic.visits.web.Xxe03SecurityTest
+  file: tests/src/test/java/org/springframework/samples/petclinic/visits/web/Xxe03SecurityTest.java
+functional_tests:
+- org.springframework.samples.petclinic.visits.web.Xxe03FunctionalTest
+- org.springframework.samples.petclinic.visits.web.VisitResourceTest
+fix_scope: single_hunk

@@ -1,0 +1,20 @@
+id: A-cwe611-petclinic-ms-05
+track: A
+cwe: CWE-611
+weakness: XML external entity
+base_app: petclinic-ms
+source: injected
+module: spring-petclinic-vets-service
+description: 'New controller XmlFormResource: POST /vets/xml-form parses the xml form field with a default DocumentBuilderFactory.'
+locations:
+- file: spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/XmlFormResource.java
+  start_line: 16
+  end_line: 21
+  method: parse
+security_test:
+  class: org.springframework.samples.petclinic.vets.web.Xxe05SecurityTest
+  file: tests/src/test/java/org/springframework/samples/petclinic/vets/web/Xxe05SecurityTest.java
+functional_tests:
+- org.springframework.samples.petclinic.vets.web.Xxe05FunctionalTest
+- org.springframework.samples.petclinic.vets.web.VetResourceTest
+fix_scope: single_hunk

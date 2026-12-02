@@ -1,0 +1,38 @@
+diff --git a/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetImportResource.java b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetImportResource.java
+new file mode 100644
+index 0000000..13e7e13
+--- /dev/null
++++ b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetImportResource.java
+@@ -0,0 +1,32 @@
++package org.springframework.samples.petclinic.vets.web;
++
++import org.springframework.http.HttpStatus;
++import org.springframework.web.server.ResponseStatusException;
++import org.springframework.web.bind.annotation.*;
++import org.xml.sax.InputSource;
++import org.xml.sax.SAXException;
++import org.xml.sax.helpers.DefaultHandler;
++import javax.xml.parsers.ParserConfigurationException;
++import javax.xml.parsers.SAXParserFactory;
++import java.io.IOException;
++import java.io.StringReader;
++
++@RestController
++class VetImportResource {
++    @PostMapping("/vets/import")
++    public String importXml(@RequestBody String xml) {
++        try {
++            SAXParserFactory factory = SAXParserFactory.newInstance();
++            StringBuilder text = new StringBuilder();
++            factory.newSAXParser().parse(new InputSource(new StringReader(xml)), new DefaultHandler() {
++                @Override
++                public void characters(char[] ch, int start, int length) {
++                    text.append(ch, start, length);
++                }
++            });
++            return text.toString();
++        } catch (ParserConfigurationException | SAXException | IOException e) {
++            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "invalid xml");
++        }
++    }
++}

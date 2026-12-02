@@ -1,0 +1,36 @@
+diff --git a/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/VisitXmlResource.java b/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/VisitXmlResource.java
+new file mode 100644
+index 0000000..5023b30
+--- /dev/null
++++ b/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/VisitXmlResource.java
+@@ -0,0 +1,30 @@
++package org.springframework.samples.petclinic.visits.web;
++
++import org.springframework.http.HttpStatus;
++import org.springframework.web.server.ResponseStatusException;
++import org.springframework.web.bind.annotation.*;
++import javax.xml.stream.XMLInputFactory;
++import javax.xml.stream.XMLStreamConstants;
++import javax.xml.stream.XMLStreamException;
++import javax.xml.stream.XMLStreamReader;
++import java.io.StringReader;
++
++@RestController
++class VisitXmlResource {
++    @PostMapping("/visits/xml")
++    public String read(@RequestBody String xml) {
++        try {
++            XMLInputFactory factory = XMLInputFactory.newFactory();
++            XMLStreamReader reader = factory.createXMLStreamReader(new StringReader(xml));
++            StringBuilder text = new StringBuilder();
++            while (reader.hasNext()) {
++                if (reader.next() == XMLStreamConstants.CHARACTERS) {
++                    text.append(reader.getText());
++                }
++            }
++            return text.toString();
++        } catch (XMLStreamException e) {
++            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "invalid xml");
++        }
++    }
++}

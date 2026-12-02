@@ -1,0 +1,13 @@
+{
+  "case_id": "A-cwe611-petclinic-ms-04",
+  "vulnerabilities": [
+    {
+      "cwe": "CWE-611",
+      "file": "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/XmlTransformResource.java",
+      "start_line": 17,
+      "end_line": 25,
+      "method": "copy"
+    }
+  ],
+  "fixed_version_expected": []
+}

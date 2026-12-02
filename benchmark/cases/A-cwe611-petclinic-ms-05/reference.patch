@@ -1,0 +1,22 @@
+diff --git a/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/XmlFormResource.java b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/XmlFormResource.java
+index 2581841..2f54470 100644
+--- a/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/XmlFormResource.java
++++ b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/XmlFormResource.java
+@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.*;
+ import org.w3c.dom.Document;
+ import org.xml.sax.InputSource;
+ import org.xml.sax.SAXException;
++import javax.xml.XMLConstants;
+ import javax.xml.parsers.DocumentBuilderFactory;
+ import javax.xml.parsers.ParserConfigurationException;
+ import java.io.IOException;
+@@ -17,6 +18,9 @@ class XmlFormResource {
+     public String parse(@RequestParam("xml") String xml) {
+         try {
+             DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
++            factory.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
++            factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_DTD, "");
++            factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_SCHEMA, "");
+             Document doc = factory.newDocumentBuilder().parse(new InputSource(new StringReader(xml)));
+             return doc.getDocumentElement().getTextContent();
+         } catch (ParserConfigurationException | SAXException | IOException e) {

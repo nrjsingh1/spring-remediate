@@ -1,0 +1,13 @@
+{
+  "case_id": "A-cwe611-petclinic-ms-02",
+  "vulnerabilities": [
+    {
+      "cwe": "CWE-611",
+      "file": "spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetImportResource.java",
+      "start_line": 16,
+      "end_line": 27,
+      "method": "importXml"
+    }
+  ],
+  "fixed_version_expected": []
+}

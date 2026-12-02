@@ -1,0 +1,20 @@
+id: A-cwe611-petclinic-ms-02
+track: A
+cwe: CWE-611
+weakness: XML external entity
+base_app: petclinic-ms
+source: injected
+module: spring-petclinic-vets-service
+description: 'New controller VetImportResource: POST /vets/import parses the body with a default SAXParserFactory and returns the collected text.'
+locations:
+- file: spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetImportResource.java
+  start_line: 16
+  end_line: 27
+  method: importXml
+security_test:
+  class: org.springframework.samples.petclinic.vets.web.Xxe02SecurityTest
+  file: tests/src/test/java/org/springframework/samples/petclinic/vets/web/Xxe02SecurityTest.java
+functional_tests:
+- org.springframework.samples.petclinic.vets.web.Xxe02FunctionalTest
+- org.springframework.samples.petclinic.vets.web.VetResourceTest
+fix_scope: single_hunk
