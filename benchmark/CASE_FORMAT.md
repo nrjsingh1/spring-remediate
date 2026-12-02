@@ -1,0 +1,56 @@
+# Case format (frozen 2026-12-02, segment 5)
+
+One case = one folder `benchmark/cases/<id>/`. Id pattern: `<track>-cwe<N>-<app>-<nn>`, e.g. `A-cwe89-petclinic-ms-01`.
+Every case is a small patch over a pinned base app (`benchmark/base-apps.yaml`). The harness needs no special cases.
+
+## Files
+| File | Purpose | Shown to the model? |
+|---|---|---|
+| `case.yaml` | Metadata (fields below) | CWE only (B0 prompt); never the locations in RQ1 |
+| `vulnerable.patch` | base app -> vulnerable version (`git apply`) | no (it is the app source) |
+| `reference.patch` | vulnerable version -> correct fix | **never** |
+| `labels.json` | Detection ground truth | **never** |
+| `tests/` | Security test + extra functional tests. Mirrors the module layout (`tests/src/test/java/...`); `check_case.sh` copies it into the module folder | no |
+
+## case.yaml fields
+```yaml
+id: A-cwe89-petclinic-ms-01
+track: A                 # A = code-level CWE, B = vulnerable dependency
+cwe: CWE-89              # one of the 8 in scope (Track A); Track B uses the CVE below
+weakness: SQL injection
+base_app: petclinic-ms   # name in base-apps.yaml
+source: injected         # injected | intentionally_vulnerable | real_fix
+module: spring-petclinic-customers-service   # Maven module to build and test
+description: one sentence, what is wrong and where
+locations:               # in the VULNERABLE version
+  - file: spring-petclinic-customers-service/src/main/java/.../Foo.java
+    start_line: 40
+    end_line: 44
+    method: findByName
+security_test:
+  class: org.springframework....FooSecurityTest
+  file: tests/FooSecurityTest.java
+functional_tests:        # test classes that must keep passing
+  - org.springframework....FooTest
+fix_scope: single_hunk   # single_hunk | single_file | multi_file
+# Track B only:
+dependency: {group: ..., artifact: ..., vulnerable_version: ..., fixed_version: ..., cve: CVE-...}
+forces_code_change: false
+```
+The dev/held-out split is NOT in case.yaml; it lives in `benchmark/split.json` (frozen before tuning).
+
+## labels.json
+```json
+{ "case_id": "A-cwe89-petclinic-ms-01",
+  "vulnerabilities": [
+    {"cwe": "CWE-89", "file": "<path>", "start_line": 40, "end_line": 44, "method": "findByName"} ],
+  "fixed_version_expected": [] }
+```
+Lines refer to the vulnerable version. In the fixed version (vulnerable.patch + reference.patch) nothing should be flagged at these locations; those fixed files are the negatives for false-alarm counts. A case may label several vulnerabilities (intentionally vulnerable apps). Unlabeled findings go to `benchmark/adjudication_log.csv`.
+
+## Definitions (also in research_plan.md section 5)
+- **Correct detection:** a finding with the same file as a label AND (its line range overlaps the labeled range OR its method equals the labeled method). Type accuracy additionally needs the same CWE. Each label matches at most once; extra findings are false positives unless adjudicated as real.
+- **Vulnerability removed:** the security test passes AND the scanner no longer flags the labeled location.
+- **No new vulnerabilities:** no new in-scope finding (against the clean-app baseline in `results/baseline/`) in files the patch changed.
+- **Fully correct repair:** removed + no new + build passes + all `functional_tests` pass. Patches that edit test files or delete the feature fail the functional check.
+- **Validity of a case:** security test FAILS on the vulnerable version and PASSES on the reference-fixed version; functional tests pass on both. `scripts/validate_case.py` checks the static part (fields, files, patches apply); `scripts/check_case.sh <case-dir>` checks the test part (about 25 s per case): the security test must fail as a real test failure (a build error does not count), and the build needs a git commit in the work copy (git-commit-id plugin). Boot 4 note: use `org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc` in tests.
