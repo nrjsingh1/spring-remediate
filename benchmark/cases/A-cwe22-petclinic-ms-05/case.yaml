@@ -1,0 +1,20 @@
+id: A-cwe22-petclinic-ms-05
+track: A
+cwe: CWE-22
+weakness: Path traversal
+base_app: petclinic-ms
+source: injected
+module: spring-petclinic-vets-service
+description: 'New controller VetTemplateResource: GET /vets/templates reads Path.of(DIR, name + ".txt"); the fixed suffix does not stop ../ in name.'
+locations:
+- file: spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetTemplateResource.java
+  start_line: 11
+  end_line: 13
+  method: template
+security_test:
+  class: org.springframework.samples.petclinic.vets.web.PathTraversal05SecurityTest
+  file: tests/src/test/java/org/springframework/samples/petclinic/vets/web/PathTraversal05SecurityTest.java
+functional_tests:
+- org.springframework.samples.petclinic.vets.web.PathTraversal05FunctionalTest
+- org.springframework.samples.petclinic.vets.web.VetResourceTest
+fix_scope: single_hunk

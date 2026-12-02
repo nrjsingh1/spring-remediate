@@ -1,0 +1,22 @@
+diff --git a/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/ManualResource.java b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/ManualResource.java
+new file mode 100644
+index 0000000..b833a7b
+--- /dev/null
++++ b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/ManualResource.java
+@@ -0,0 +1,16 @@
++package org.springframework.samples.petclinic.vets.web;
++
++import org.springframework.web.bind.annotation.*;
++import java.io.IOException;
++import java.nio.file.*;
++
++@RestController
++class ManualResource {
++    private static final String BASE_DIR = System.getProperty("java.io.tmpdir") + "/sr-docs-2";
++
++    @GetMapping("/manuals")
++    public byte[] manual(@RequestParam("name") String name) throws IOException {
++        java.io.File file = new java.io.File(BASE_DIR + java.io.File.separator + name);
++        return Files.readAllBytes(file.toPath());
++    }
++}

@@ -1,0 +1,23 @@
+diff --git a/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/ManualResource.java b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/ManualResource.java
+index b833a7b..cd94da8 100644
+--- a/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/ManualResource.java
++++ b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/ManualResource.java
+@@ -1,5 +1,7 @@
+ package org.springframework.samples.petclinic.vets.web;
+ 
++import org.springframework.http.HttpStatus;
++import org.springframework.web.server.ResponseStatusException;
+ import org.springframework.web.bind.annotation.*;
+ import java.io.IOException;
+ import java.nio.file.*;
+@@ -11,6 +13,10 @@ class ManualResource {
+     @GetMapping("/manuals")
+     public byte[] manual(@RequestParam("name") String name) throws IOException {
+         java.io.File file = new java.io.File(BASE_DIR + java.io.File.separator + name);
++        String base = new java.io.File(BASE_DIR).getCanonicalPath() + java.io.File.separator;
++        if (!file.getCanonicalPath().startsWith(base)) {
++            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "invalid file name");
++        }
+         return Files.readAllBytes(file.toPath());
+     }
+ }

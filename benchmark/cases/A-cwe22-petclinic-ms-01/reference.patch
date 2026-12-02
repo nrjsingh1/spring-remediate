@@ -1,0 +1,24 @@
+diff --git a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/DocumentResource.java b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/DocumentResource.java
+index 00827a6..1514e67 100644
+--- a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/DocumentResource.java
++++ b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/DocumentResource.java
+@@ -1,5 +1,7 @@
+ package org.springframework.samples.petclinic.customers.web;
+ 
++import org.springframework.http.HttpStatus;
++import org.springframework.web.server.ResponseStatusException;
+ import org.springframework.web.bind.annotation.*;
+ import java.io.IOException;
+ import java.nio.file.*;
+@@ -10,6 +12,10 @@ class DocumentResource {
+ 
+     @GetMapping("/documents")
+     public String read(@RequestParam("file") String file) throws IOException {
+-        return Files.readString(BASE.resolve(file));
++        Path path = BASE.resolve(file).normalize();
++        if (!path.startsWith(BASE)) {
++            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "invalid file name");
++        }
++        return Files.readString(path);
+     }
+ }

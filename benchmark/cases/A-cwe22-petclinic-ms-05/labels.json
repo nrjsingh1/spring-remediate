@@ -1,0 +1,13 @@
+{
+  "case_id": "A-cwe22-petclinic-ms-05",
+  "vulnerabilities": [
+    {
+      "cwe": "CWE-22",
+      "file": "spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetTemplateResource.java",
+      "start_line": 11,
+      "end_line": 13,
+      "method": "template"
+    }
+  ],
+  "fixed_version_expected": []
+}

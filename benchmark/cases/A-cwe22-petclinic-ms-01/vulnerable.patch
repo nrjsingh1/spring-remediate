@@ -1,0 +1,21 @@
+diff --git a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/DocumentResource.java b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/DocumentResource.java
+new file mode 100644
+index 0000000..00827a6
+--- /dev/null
++++ b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/DocumentResource.java
+@@ -0,0 +1,15 @@
++package org.springframework.samples.petclinic.customers.web;
++
++import org.springframework.web.bind.annotation.*;
++import java.io.IOException;
++import java.nio.file.*;
++
++@RestController
++class DocumentResource {
++    private static final Path BASE = Path.of(System.getProperty("java.io.tmpdir"), "sr-docs-1");
++
++    @GetMapping("/documents")
++    public String read(@RequestParam("file") String file) throws IOException {
++        return Files.readString(BASE.resolve(file));
++    }
++}

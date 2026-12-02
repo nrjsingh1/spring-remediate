@@ -1,0 +1,20 @@
+id: A-cwe22-petclinic-ms-04
+track: A
+cwe: CWE-22
+weakness: Path traversal
+base_app: petclinic-ms
+source: injected
+module: spring-petclinic-customers-service
+description: 'New controller UploadResource: POST /uploads writes BASE.resolve(file); a name with .. writes outside BASE (write traversal).'
+locations:
+- file: spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/UploadResource.java
+  start_line: 11
+  end_line: 14
+  method: save
+security_test:
+  class: org.springframework.samples.petclinic.customers.web.PathTraversal04SecurityTest
+  file: tests/src/test/java/org/springframework/samples/petclinic/customers/web/PathTraversal04SecurityTest.java
+functional_tests:
+- org.springframework.samples.petclinic.customers.web.PathTraversal04FunctionalTest
+- org.springframework.samples.petclinic.customers.web.PetResourceTest
+fix_scope: single_hunk

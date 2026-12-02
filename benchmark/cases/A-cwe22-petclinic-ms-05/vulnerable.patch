@@ -1,0 +1,21 @@
+diff --git a/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetTemplateResource.java b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetTemplateResource.java
+new file mode 100644
+index 0000000..e39319d
+--- /dev/null
++++ b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetTemplateResource.java
+@@ -0,0 +1,15 @@
++package org.springframework.samples.petclinic.vets.web;
++
++import org.springframework.web.bind.annotation.*;
++import java.io.IOException;
++import java.nio.file.*;
++
++@RestController
++class VetTemplateResource {
++    private static final String DIR = System.getProperty("java.io.tmpdir") + "/sr-docs-5";
++
++    @GetMapping("/vets/templates")
++    public String template(@RequestParam("name") String name) throws IOException {
++        return Files.readString(Path.of(DIR, name + ".txt"));
++    }
++}

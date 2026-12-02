@@ -1,0 +1,23 @@
+diff --git a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/UploadResource.java b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/UploadResource.java
+new file mode 100644
+index 0000000..6b22d2b
+--- /dev/null
++++ b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/UploadResource.java
+@@ -0,0 +1,17 @@
++package org.springframework.samples.petclinic.customers.web;
++
++import org.springframework.web.bind.annotation.*;
++import java.io.IOException;
++import java.nio.file.*;
++
++@RestController
++class UploadResource {
++    private static final Path BASE = Path.of(System.getProperty("java.io.tmpdir"), "sr-docs-4");
++
++    @PostMapping("/uploads")
++    public String save(@RequestParam("file") String file, @RequestBody String content) throws IOException {
++        Files.createDirectories(BASE);
++        Files.writeString(BASE.resolve(file), content);
++        return "saved";
++    }
++}

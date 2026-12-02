@@ -1,0 +1,20 @@
+id: A-cwe22-petclinic-ms-02
+track: A
+cwe: CWE-22
+weakness: Path traversal
+base_app: petclinic-ms
+source: injected
+module: spring-petclinic-vets-service
+description: 'New controller ManualResource: GET /manuals opens new File(BASE_DIR + separator + name) with no check on the name.'
+locations:
+- file: spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/ManualResource.java
+  start_line: 11
+  end_line: 14
+  method: manual
+security_test:
+  class: org.springframework.samples.petclinic.vets.web.PathTraversal02SecurityTest
+  file: tests/src/test/java/org/springframework/samples/petclinic/vets/web/PathTraversal02SecurityTest.java
+functional_tests:
+- org.springframework.samples.petclinic.vets.web.PathTraversal02FunctionalTest
+- org.springframework.samples.petclinic.vets.web.VetResourceTest
+fix_scope: single_hunk

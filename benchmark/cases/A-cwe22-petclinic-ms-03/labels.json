@@ -1,0 +1,13 @@
+{
+  "case_id": "A-cwe22-petclinic-ms-03",
+  "vulnerabilities": [
+    {
+      "cwe": "CWE-22",
+      "file": "spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/AttachmentResource.java",
+      "start_line": 13,
+      "end_line": 15,
+      "method": "download"
+    }
+  ],
+  "fixed_version_expected": []
+}

@@ -1,0 +1,23 @@
+diff --git a/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/AttachmentResource.java b/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/AttachmentResource.java
+new file mode 100644
+index 0000000..cd015b2
+--- /dev/null
++++ b/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/AttachmentResource.java
+@@ -0,0 +1,17 @@
++package org.springframework.samples.petclinic.visits.web;
++
++import org.springframework.core.io.FileSystemResource;
++import org.springframework.core.io.Resource;
++import org.springframework.http.ResponseEntity;
++import org.springframework.web.bind.annotation.*;
++import java.nio.file.Path;
++
++@RestController
++class AttachmentResource {
++    private static final Path BASE = Path.of(System.getProperty("java.io.tmpdir"), "sr-docs-3");
++
++    @GetMapping("/attachments")
++    public ResponseEntity<Resource> download(@RequestParam("path") String path) {
++        return ResponseEntity.ok(new FileSystemResource(BASE.resolve(path)));
++    }
++}
