@@ -1,0 +1,13 @@
+{
+  "case_id": "A-cwe502-petclinic-ms-01",
+  "vulnerabilities": [
+    {
+      "cwe": "CWE-502",
+      "file": "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/NoteImportResource.java",
+      "start_line": 10,
+      "end_line": 14,
+      "method": "importNote"
+    }
+  ],
+  "fixed_version_expected": []
+}

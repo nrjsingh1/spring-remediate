@@ -1,0 +1,30 @@
+diff --git a/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/PrefsLoadResource.java b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/PrefsLoadResource.java
+index d973ed1..35bff45 100644
+--- a/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/PrefsLoadResource.java
++++ b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/PrefsLoadResource.java
+@@ -8,10 +8,24 @@ import java.util.Base64;
+ 
+ @RestController
+ class PrefsLoadResource {
++    private static class SafeObjectInputStream extends ObjectInputStream {
++        SafeObjectInputStream(InputStream in) throws IOException {
++            super(in);
++        }
++
++        @Override
++        protected Class<?> resolveClass(ObjectStreamClass desc) throws IOException, ClassNotFoundException {
++            if (!desc.getName().equals(PetNote.class.getName()) && !desc.getName().equals("java.lang.String")) {
++                throw new InvalidClassException("class not allowed", desc.getName());
++            }
++            return super.resolveClass(desc);
++        }
++    }
++
+     @GetMapping("/prefs/load")
+     public String load(@RequestParam("data") String data) {
+         byte[] bytes = Base64.getDecoder().decode(data);
+-        try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(bytes))) {
++        try (ObjectInputStream in = new SafeObjectInputStream(new ByteArrayInputStream(bytes))) {
+             PetNote note = (PetNote) in.readObject();
+             return note.name;
+         } catch (IOException | ClassNotFoundException e) {

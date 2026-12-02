@@ -1,0 +1,38 @@
+diff --git a/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/PetNote.java b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/PetNote.java
+new file mode 100644
+index 0000000..0c61677
+--- /dev/null
++++ b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/PetNote.java
+@@ -0,0 +1,5 @@
++package org.springframework.samples.petclinic.vets.web;
++
++public class PetNote implements java.io.Serializable {
++    public String name;
++}
+diff --git a/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/PrefsLoadResource.java b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/PrefsLoadResource.java
+new file mode 100644
+index 0000000..d973ed1
+--- /dev/null
++++ b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/PrefsLoadResource.java
+@@ -0,0 +1,21 @@
++package org.springframework.samples.petclinic.vets.web;
++
++import org.springframework.http.HttpStatus;
++import org.springframework.web.server.ResponseStatusException;
++import org.springframework.web.bind.annotation.*;
++import java.io.*;
++import java.util.Base64;
++
++@RestController
++class PrefsLoadResource {
++    @GetMapping("/prefs/load")
++    public String load(@RequestParam("data") String data) {
++        byte[] bytes = Base64.getDecoder().decode(data);
++        try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(bytes))) {
++            PetNote note = (PetNote) in.readObject();
++            return note.name;
++        } catch (IOException | ClassNotFoundException e) {
++            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "invalid preferences");
++        }
++    }
++}

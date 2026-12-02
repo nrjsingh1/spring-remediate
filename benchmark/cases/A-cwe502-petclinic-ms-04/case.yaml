@@ -1,0 +1,20 @@
+id: A-cwe502-petclinic-ms-04
+track: A
+cwe: CWE-502
+weakness: Unsafe deserialization
+base_app: petclinic-ms
+source: injected
+module: spring-petclinic-customers-service
+description: 'New controller SessionRestoreResource: GET /session/restore decodes the X-Prefs header and runs ObjectInputStream.readObject with no class filter.'
+locations:
+- file: spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/SessionRestoreResource.java
+  start_line: 11
+  end_line: 15
+  method: restore
+security_test:
+  class: org.springframework.samples.petclinic.customers.web.Deser04SecurityTest
+  file: tests/src/test/java/org/springframework/samples/petclinic/customers/web/Deser04SecurityTest.java
+functional_tests:
+- org.springframework.samples.petclinic.customers.web.Deser04FunctionalTest
+- org.springframework.samples.petclinic.customers.web.PetResourceTest
+fix_scope: single_hunk

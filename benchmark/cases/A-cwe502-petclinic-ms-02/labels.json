@@ -1,0 +1,13 @@
+{
+  "case_id": "A-cwe502-petclinic-ms-02",
+  "vulnerabilities": [
+    {
+      "cwe": "CWE-502",
+      "file": "spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/PrefsLoadResource.java",
+      "start_line": 11,
+      "end_line": 16,
+      "method": "load"
+    }
+  ],
+  "fixed_version_expected": []
+}

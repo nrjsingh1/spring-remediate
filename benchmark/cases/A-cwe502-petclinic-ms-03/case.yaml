@@ -1,0 +1,20 @@
+id: A-cwe502-petclinic-ms-03
+track: A
+cwe: CWE-502
+weakness: Unsafe deserialization
+base_app: petclinic-ms
+source: injected
+module: spring-petclinic-visits-service
+description: 'New controller SettingsImportResource: POST /settings/import loads YAML with a Constructor that allows every global tag, so any class can be instantiated.'
+locations:
+- file: spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/SettingsImportResource.java
+  start_line: 11
+  end_line: 16
+  method: importSettings
+security_test:
+  class: org.springframework.samples.petclinic.visits.web.Deser03SecurityTest
+  file: tests/src/test/java/org/springframework/samples/petclinic/visits/web/Deser03SecurityTest.java
+functional_tests:
+- org.springframework.samples.petclinic.visits.web.Deser03FunctionalTest
+- org.springframework.samples.petclinic.visits.web.VisitResourceTest
+fix_scope: single_hunk

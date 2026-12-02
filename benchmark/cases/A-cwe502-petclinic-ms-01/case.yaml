@@ -1,0 +1,20 @@
+id: A-cwe502-petclinic-ms-01
+track: A
+cwe: CWE-502
+weakness: Unsafe deserialization
+base_app: petclinic-ms
+source: injected
+module: spring-petclinic-customers-service
+description: 'New controller NoteImportResource: POST /notes/import runs ObjectInputStream.readObject on the request body with no class filter.'
+locations:
+- file: spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/NoteImportResource.java
+  start_line: 10
+  end_line: 14
+  method: importNote
+security_test:
+  class: org.springframework.samples.petclinic.customers.web.Deser01SecurityTest
+  file: tests/src/test/java/org/springframework/samples/petclinic/customers/web/Deser01SecurityTest.java
+functional_tests:
+- org.springframework.samples.petclinic.customers.web.Deser01FunctionalTest
+- org.springframework.samples.petclinic.customers.web.PetResourceTest
+fix_scope: single_hunk

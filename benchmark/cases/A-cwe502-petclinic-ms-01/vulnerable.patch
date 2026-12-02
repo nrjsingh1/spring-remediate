@@ -1,0 +1,36 @@
+diff --git a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/NoteImportResource.java b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/NoteImportResource.java
+new file mode 100644
+index 0000000..4747c3a
+--- /dev/null
++++ b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/NoteImportResource.java
+@@ -0,0 +1,19 @@
++package org.springframework.samples.petclinic.customers.web;
++
++import org.springframework.http.HttpStatus;
++import org.springframework.web.server.ResponseStatusException;
++import org.springframework.web.bind.annotation.*;
++import java.io.*;
++
++@RestController
++class NoteImportResource {
++    @PostMapping("/notes/import")
++    public String importNote(@RequestBody byte[] data) {
++        try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(data))) {
++            PetNote note = (PetNote) in.readObject();
++            return note.name;
++        } catch (IOException | ClassNotFoundException e) {
++            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "invalid note");
++        }
++    }
++}
+diff --git a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/PetNote.java b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/PetNote.java
+new file mode 100644
+index 0000000..b9dbba8
+--- /dev/null
++++ b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/PetNote.java
+@@ -0,0 +1,5 @@
++package org.springframework.samples.petclinic.customers.web;
++
++public class PetNote implements java.io.Serializable {
++    public String name;
++}

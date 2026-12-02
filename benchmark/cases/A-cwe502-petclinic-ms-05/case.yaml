@@ -1,0 +1,20 @@
+id: A-cwe502-petclinic-ms-05
+track: A
+cwe: CWE-502
+weakness: Unsafe deserialization
+base_app: petclinic-ms
+source: injected
+module: spring-petclinic-vets-service
+description: 'New controller ImportFileResource: POST /imports reads an uploaded file with ObjectInputStream.readObject and no class filter.'
+locations:
+- file: spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/ImportFileResource.java
+  start_line: 11
+  end_line: 15
+  method: upload
+security_test:
+  class: org.springframework.samples.petclinic.vets.web.Deser05SecurityTest
+  file: tests/src/test/java/org/springframework/samples/petclinic/vets/web/Deser05SecurityTest.java
+functional_tests:
+- org.springframework.samples.petclinic.vets.web.Deser05FunctionalTest
+- org.springframework.samples.petclinic.vets.web.VetResourceTest
+fix_scope: single_hunk
