@@ -1,0 +1,6 @@
+# Models (tested 2026-12-02 with the key in .env; ids change fast, re-check before final runs).
+# Budget: minimal (user, 2026-12-02). Hard cap is set on the Google side by the user.
+cheap:   {provider: gemini, id: gemini-3.5-flash-lite, status: tested ok}      # all runs
+mid:     {provider: gemini, id: gemini-3.5-flash,      status: 503 at test (busy); retry}
+strong:  {provider: gemini, id: gemini-3.1-pro-preview, status: 429 quota (no free tier; needs billing on the key)}
+# gemini-2.5-flash is closed to new users (404).
