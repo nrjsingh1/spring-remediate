@@ -1,0 +1,32 @@
+{
+ "case": "A-cwe200-petclinic-ms-02",
+ "cwe": "CWE-200",
+ "labels": 1,
+ "found": 1,
+ "typed": 1,
+ "findings": 1,
+ "false_positives": 0,
+ "fixed_findings": 1,
+ "vulnerable": [
+  {
+   "rule": "spring-actuator-fully-enabled",
+   "cwe": [
+    200
+   ],
+   "file": "spring-petclinic-vets-service/src/main/resources/application.properties",
+   "start": 1,
+   "end": 1
+  }
+ ],
+ "fixed": [
+  {
+   "rule": "spring-actuator-dangerous-endpoints-enabled",
+   "cwe": [
+    200
+   ],
+   "file": "spring-petclinic-vets-service/src/main/resources/application.properties",
+   "start": 1,
+   "end": 1
+  }
+ ]
+}

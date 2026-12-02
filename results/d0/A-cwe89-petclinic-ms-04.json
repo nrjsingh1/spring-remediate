@@ -1,0 +1,50 @@
+{
+ "case": "A-cwe89-petclinic-ms-04",
+ "cwe": "CWE-89",
+ "labels": 1,
+ "found": 1,
+ "typed": 1,
+ "findings": 2,
+ "false_positives": 0,
+ "fixed_findings": 2,
+ "vulnerable": [
+  {
+   "rule": "formatted-sql-string",
+   "cwe": [
+    89
+   ],
+   "file": "spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetSortResource.java",
+   "start": 21,
+   "end": 21
+  },
+  {
+   "rule": "tainted-sql-string",
+   "cwe": [
+    89
+   ],
+   "file": "spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetSortResource.java",
+   "start": 21,
+   "end": 21
+  }
+ ],
+ "fixed": [
+  {
+   "rule": "formatted-sql-string",
+   "cwe": [
+    89
+   ],
+   "file": "spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetSortResource.java",
+   "start": 27,
+   "end": 27
+  },
+  {
+   "rule": "tainted-sql-string",
+   "cwe": [
+    89
+   ],
+   "file": "spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetSortResource.java",
+   "start": 27,
+   "end": 27
+  }
+ ]
+}

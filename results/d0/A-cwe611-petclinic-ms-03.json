@@ -1,0 +1,22 @@
+{
+ "case": "A-cwe611-petclinic-ms-03",
+ "cwe": "CWE-611",
+ "labels": 1,
+ "found": 1,
+ "typed": 1,
+ "findings": 1,
+ "false_positives": 0,
+ "fixed_findings": 0,
+ "vulnerable": [
+  {
+   "rule": "xmlinputfactory-possible-xxe",
+   "cwe": [
+    611
+   ],
+   "file": "spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/VisitXmlResource.java",
+   "start": 17,
+   "end": 17
+  }
+ ],
+ "fixed": []
+}

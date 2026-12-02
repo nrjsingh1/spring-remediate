@@ -1,0 +1,12 @@
+{
+ "case": "A-cwe22-petclinic-ms-05",
+ "cwe": "CWE-22",
+ "labels": 1,
+ "found": 0,
+ "typed": 0,
+ "findings": 0,
+ "false_positives": 0,
+ "fixed_findings": 0,
+ "vulnerable": [],
+ "fixed": []
+}

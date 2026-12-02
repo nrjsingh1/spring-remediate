@@ -1,0 +1,31 @@
+{
+ "case": "A-cwe89-petclinic-ms-01",
+ "cwe": "CWE-89",
+ "labels": 1,
+ "found": 1,
+ "typed": 1,
+ "findings": 2,
+ "false_positives": 0,
+ "fixed_findings": 0,
+ "vulnerable": [
+  {
+   "rule": "tainted-sql-string",
+   "cwe": [
+    89
+   ],
+   "file": "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/OwnerResource.java",
+   "start": 91,
+   "end": 91
+  },
+  {
+   "rule": "formatted-sql-string",
+   "cwe": [
+    89
+   ],
+   "file": "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/OwnerResource.java",
+   "start": 92,
+   "end": 92
+  }
+ ],
+ "fixed": []
+}

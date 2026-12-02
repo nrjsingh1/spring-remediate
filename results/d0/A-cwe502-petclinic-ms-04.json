@@ -1,0 +1,32 @@
+{
+ "case": "A-cwe502-petclinic-ms-04",
+ "cwe": "CWE-502",
+ "labels": 1,
+ "found": 1,
+ "typed": 1,
+ "findings": 1,
+ "false_positives": 0,
+ "fixed_findings": 1,
+ "vulnerable": [
+  {
+   "rule": "object-deserialization",
+   "cwe": [
+    502
+   ],
+   "file": "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/SessionRestoreResource.java",
+   "start": 13,
+   "end": 13
+  }
+ ],
+ "fixed": [
+  {
+   "rule": "object-deserialization",
+   "cwe": [
+    502
+   ],
+   "file": "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/SessionRestoreResource.java",
+   "start": 13,
+   "end": 13
+  }
+ ]
+}
