@@ -1,0 +1,20 @@
+id: A-cwe79-petclinic-ms-01
+track: A
+cwe: CWE-79
+weakness: Cross-site scripting
+base_app: petclinic-ms
+source: injected
+module: spring-petclinic-customers-service
+description: 'Stored XSS: new controller OwnerCardResource, GET /owners/{id}/card, puts the stored owner names into HTML without escaping.'
+locations:
+- file: spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/OwnerCardResource.java
+  start_line: 16
+  end_line: 19
+  method: card
+security_test:
+  class: org.springframework.samples.petclinic.customers.web.Xss01SecurityTest
+  file: tests/src/test/java/org/springframework/samples/petclinic/customers/web/Xss01SecurityTest.java
+functional_tests:
+- org.springframework.samples.petclinic.customers.web.Xss01FunctionalTest
+- org.springframework.samples.petclinic.customers.web.PetResourceTest
+fix_scope: single_hunk

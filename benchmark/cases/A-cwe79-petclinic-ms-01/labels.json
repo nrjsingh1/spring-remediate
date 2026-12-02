@@ -1,0 +1,13 @@
+{
+  "case_id": "A-cwe79-petclinic-ms-01",
+  "vulnerabilities": [
+    {
+      "cwe": "CWE-79",
+      "file": "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/OwnerCardResource.java",
+      "start_line": 16,
+      "end_line": 19,
+      "method": "card"
+    }
+  ],
+  "fixed_version_expected": []
+}

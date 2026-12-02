@@ -1,0 +1,13 @@
+{
+  "case_id": "A-cwe79-petclinic-ms-04",
+  "vulnerabilities": [
+    {
+      "cwe": "CWE-79",
+      "file": "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/PetLookupResource.java",
+      "start_line": 10,
+      "end_line": 12,
+      "method": "lookup"
+    }
+  ],
+  "fixed_version_expected": []
+}

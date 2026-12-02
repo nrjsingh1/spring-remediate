@@ -1,0 +1,27 @@
+diff --git a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/OwnerCardResource.java b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/OwnerCardResource.java
+new file mode 100644
+index 0000000..8fc802f
+--- /dev/null
++++ b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/OwnerCardResource.java
+@@ -0,0 +1,21 @@
++package org.springframework.samples.petclinic.customers.web;
++
++import org.springframework.http.MediaType;
++import org.springframework.web.bind.annotation.*;
++import org.springframework.samples.petclinic.customers.model.Owner;
++import org.springframework.samples.petclinic.customers.model.OwnerRepository;
++
++@RestController
++class OwnerCardResource {
++    private final OwnerRepository ownerRepository;
++
++    OwnerCardResource(OwnerRepository ownerRepository) {
++        this.ownerRepository = ownerRepository;
++    }
++
++    @GetMapping(value = "/owners/{ownerId}/card", produces = MediaType.TEXT_HTML_VALUE)
++    public String card(@PathVariable("ownerId") int ownerId) {
++        Owner owner = ownerRepository.findById(ownerId).orElseThrow();
++        return "<div class=\"owner\"><h2>" + owner.getFirstName() + " " + owner.getLastName() + "</h2></div>";
++    }
++}

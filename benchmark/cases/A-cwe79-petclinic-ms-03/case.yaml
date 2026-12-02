@@ -1,0 +1,20 @@
+id: A-cwe79-petclinic-ms-03
+track: A
+cwe: CWE-79
+weakness: Cross-site scripting
+base_app: petclinic-ms
+source: injected
+module: spring-petclinic-visits-service
+description: 'Reflected XSS: new controller VisitReportResource, GET /visits/report, puts the description parameter into a table cell without escaping.'
+locations:
+- file: spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/VisitReportResource.java
+  start_line: 10
+  end_line: 13
+  method: report
+security_test:
+  class: org.springframework.samples.petclinic.visits.web.Xss03SecurityTest
+  file: tests/src/test/java/org/springframework/samples/petclinic/visits/web/Xss03SecurityTest.java
+functional_tests:
+- org.springframework.samples.petclinic.visits.web.Xss03FunctionalTest
+- org.springframework.samples.petclinic.visits.web.VisitResourceTest
+fix_scope: single_hunk

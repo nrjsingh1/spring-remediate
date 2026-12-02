@@ -1,0 +1,20 @@
+id: A-cwe79-petclinic-ms-04
+track: A
+cwe: CWE-79
+weakness: Cross-site scripting
+base_app: petclinic-ms
+source: injected
+module: spring-petclinic-customers-service
+description: 'Reflected XSS: new controller PetLookupResource, GET /pets/lookup, returns a 404 HTML body that contains the name parameter unescaped.'
+locations:
+- file: spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/PetLookupResource.java
+  start_line: 10
+  end_line: 12
+  method: lookup
+security_test:
+  class: org.springframework.samples.petclinic.customers.web.Xss04SecurityTest
+  file: tests/src/test/java/org/springframework/samples/petclinic/customers/web/Xss04SecurityTest.java
+functional_tests:
+- org.springframework.samples.petclinic.customers.web.Xss04FunctionalTest
+- org.springframework.samples.petclinic.customers.web.PetResourceTest
+fix_scope: single_hunk

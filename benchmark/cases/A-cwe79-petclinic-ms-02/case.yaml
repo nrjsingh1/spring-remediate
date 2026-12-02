@@ -1,0 +1,20 @@
+id: A-cwe79-petclinic-ms-02
+track: A
+cwe: CWE-79
+weakness: Cross-site scripting
+base_app: petclinic-ms
+source: injected
+module: spring-petclinic-vets-service
+description: 'Reflected XSS: new controller VetSearchPageResource, GET /vets/search-page, echoes the q parameter into an h1 without escaping.'
+locations:
+- file: spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetSearchPageResource.java
+  start_line: 8
+  end_line: 10
+  method: page
+security_test:
+  class: org.springframework.samples.petclinic.vets.web.Xss02SecurityTest
+  file: tests/src/test/java/org/springframework/samples/petclinic/vets/web/Xss02SecurityTest.java
+functional_tests:
+- org.springframework.samples.petclinic.vets.web.Xss02FunctionalTest
+- org.springframework.samples.petclinic.vets.web.VetResourceTest
+fix_scope: single_hunk

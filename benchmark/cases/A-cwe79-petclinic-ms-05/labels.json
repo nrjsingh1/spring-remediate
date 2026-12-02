@@ -1,0 +1,13 @@
+{
+  "case_id": "A-cwe79-petclinic-ms-05",
+  "vulnerabilities": [
+    {
+      "cwe": "CWE-79",
+      "file": "spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetLinkResource.java",
+      "start_line": 8,
+      "end_line": 10,
+      "method": "link"
+    }
+  ],
+  "fixed_version_expected": []
+}

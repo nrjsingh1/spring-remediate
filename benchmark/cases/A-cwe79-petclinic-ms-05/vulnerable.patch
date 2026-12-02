@@ -1,0 +1,18 @@
+diff --git a/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetLinkResource.java b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetLinkResource.java
+new file mode 100644
+index 0000000..c298846
+--- /dev/null
++++ b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetLinkResource.java
+@@ -0,0 +1,12 @@
++package org.springframework.samples.petclinic.vets.web;
++
++import org.springframework.http.MediaType;
++import org.springframework.web.bind.annotation.*;
++
++@RestController
++class VetLinkResource {
++    @GetMapping(value = "/vets/link", produces = MediaType.TEXT_HTML_VALUE)
++    public String link(@RequestParam("name") String name) {
++        return "<a href=\"/vets?name=" + name + "\">filter</a>";
++    }
++}
