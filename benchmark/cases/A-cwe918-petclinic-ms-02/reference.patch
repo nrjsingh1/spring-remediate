@@ -1,0 +1,24 @@
+diff --git a/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/LinkPreviewResource.java b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/LinkPreviewResource.java
+index b2571ca..bdf2e94 100644
+--- a/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/LinkPreviewResource.java
++++ b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/LinkPreviewResource.java
+@@ -3,6 +3,8 @@ package org.springframework.samples.petclinic.vets.web;
+ import org.springframework.beans.factory.annotation.Value;
+ import org.springframework.web.bind.annotation.*;
+ import java.io.IOException;
++import org.springframework.http.HttpStatus;
++import org.springframework.web.server.ResponseStatusException;
+ import java.net.URI;
+ import java.util.List;
+ 
+@@ -13,6 +15,10 @@ class LinkPreviewResource {
+ 
+     @GetMapping("/preview")
+     public String preview(@RequestParam("url") String url) throws IOException {
++        String host = URI.create(url).getHost();
++        if (host == null || !allowedHosts.contains(host)) {
++            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "host not allowed");
++        }
+         try (var in = URI.create(url).toURL().openStream()) {
+             return new String(in.readAllBytes());
+         }

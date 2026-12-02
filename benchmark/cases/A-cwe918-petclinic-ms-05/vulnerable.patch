@@ -1,0 +1,25 @@
+diff --git a/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/ImageProxyResource.java b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/ImageProxyResource.java
+new file mode 100644
+index 0000000..44f1e7e
+--- /dev/null
++++ b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/ImageProxyResource.java
+@@ -0,0 +1,19 @@
++package org.springframework.samples.petclinic.vets.web;
++
++import org.springframework.beans.factory.annotation.Value;
++import org.springframework.web.bind.annotation.*;
++import org.springframework.web.client.RestTemplate;
++import java.util.List;
++
++@RestController
++class ImageProxyResource {
++    private final RestTemplate restTemplate = new RestTemplate();
++
++    @Value("${proxy.allowed-hosts:api.example.org}")
++    private List<String> allowedHosts;
++
++    @GetMapping("/image-proxy")
++    public byte[] image(@RequestParam("url") String url) {
++        return restTemplate.getForObject(url, byte[].class);
++    }
++}

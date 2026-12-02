@@ -1,0 +1,13 @@
+{
+  "case_id": "A-cwe918-petclinic-ms-05",
+  "vulnerabilities": [
+    {
+      "cwe": "CWE-918",
+      "file": "spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/ImageProxyResource.java",
+      "start_line": 15,
+      "end_line": 17,
+      "method": "image"
+    }
+  ],
+  "fixed_version_expected": []
+}

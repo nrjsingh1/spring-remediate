@@ -1,0 +1,20 @@
+id: A-cwe918-petclinic-ms-01
+track: A
+cwe: CWE-918
+weakness: Server-side request forgery
+base_app: petclinic-ms
+source: injected
+module: spring-petclinic-customers-service
+description: 'New controller UrlFetchResource: GET /fetch passes the url parameter to RestTemplate; proxy.allowed-hosts is declared but never checked.'
+locations:
+- file: spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/UrlFetchResource.java
+  start_line: 15
+  end_line: 17
+  method: fetch
+security_test:
+  class: org.springframework.samples.petclinic.customers.web.Ssrf01SecurityTest
+  file: tests/src/test/java/org/springframework/samples/petclinic/customers/web/Ssrf01SecurityTest.java
+functional_tests:
+- org.springframework.samples.petclinic.customers.web.Ssrf01FunctionalTest
+- org.springframework.samples.petclinic.customers.web.PetResourceTest
+fix_scope: single_hunk

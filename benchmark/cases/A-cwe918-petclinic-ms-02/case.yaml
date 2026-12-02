@@ -1,0 +1,20 @@
+id: A-cwe918-petclinic-ms-02
+track: A
+cwe: CWE-918
+weakness: Server-side request forgery
+base_app: petclinic-ms
+source: injected
+module: spring-petclinic-vets-service
+description: 'New controller LinkPreviewResource: GET /preview opens the url parameter with URL.openStream; proxy.allowed-hosts is declared but never checked.'
+locations:
+- file: spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/LinkPreviewResource.java
+  start_line: 14
+  end_line: 17
+  method: preview
+security_test:
+  class: org.springframework.samples.petclinic.vets.web.Ssrf02SecurityTest
+  file: tests/src/test/java/org/springframework/samples/petclinic/vets/web/Ssrf02SecurityTest.java
+functional_tests:
+- org.springframework.samples.petclinic.vets.web.Ssrf02FunctionalTest
+- org.springframework.samples.petclinic.vets.web.VetResourceTest
+fix_scope: single_hunk

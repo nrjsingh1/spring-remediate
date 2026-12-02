@@ -1,0 +1,24 @@
+diff --git a/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/WebhookTestResource.java b/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/WebhookTestResource.java
+index 42ccef1..7683f38 100644
+--- a/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/WebhookTestResource.java
++++ b/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/WebhookTestResource.java
+@@ -3,6 +3,8 @@ package org.springframework.samples.petclinic.visits.web;
+ import org.springframework.beans.factory.annotation.Value;
+ import org.springframework.web.bind.annotation.*;
+ import java.io.IOException;
++import org.springframework.http.HttpStatus;
++import org.springframework.web.server.ResponseStatusException;
+ import java.net.URI;
+ import java.net.http.HttpClient;
+ import java.net.http.HttpRequest;
+@@ -16,6 +18,10 @@ class WebhookTestResource {
+ 
+     @PostMapping("/webhooks/test")
+     public String test(@RequestParam("target") String target) throws IOException, InterruptedException {
++        String host = URI.create(target).getHost();
++        if (host == null || !allowedHosts.contains(host)) {
++            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "host not allowed");
++        }
+         HttpRequest request = HttpRequest.newBuilder(URI.create(target)).POST(HttpRequest.BodyPublishers.noBody()).build();
+         return HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString()).body();
+     }

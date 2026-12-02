@@ -1,0 +1,20 @@
+id: A-cwe918-petclinic-ms-05
+track: A
+cwe: CWE-918
+weakness: Server-side request forgery
+base_app: petclinic-ms
+source: injected
+module: spring-petclinic-vets-service
+description: 'New controller ImageProxyResource: GET /image-proxy returns the bytes of the url parameter via RestTemplate; neither scheme nor host is checked.'
+locations:
+- file: spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/ImageProxyResource.java
+  start_line: 15
+  end_line: 17
+  method: image
+security_test:
+  class: org.springframework.samples.petclinic.vets.web.Ssrf05SecurityTest
+  file: tests/src/test/java/org/springframework/samples/petclinic/vets/web/Ssrf05SecurityTest.java
+functional_tests:
+- org.springframework.samples.petclinic.vets.web.Ssrf05FunctionalTest
+- org.springframework.samples.petclinic.vets.web.VetResourceTest
+fix_scope: single_hunk

@@ -47,13 +47,16 @@ def test_path(module, cls):
 def fq(module, cls):
     return PKG[module].replace("/", ".") + ".web." + cls
 
-def raw_test(module, cls, doc, method, body, members="", imports=""):
+def raw_test(module, cls, doc, method, body, members="", imports="", props="", extra_imports=""):
     """A @SpringBootTest + MockMvc test with free-form members and one test body (for tests needing set-up or custom asserts)."""
     pkg = PKG[module].replace("/", ".") + ".web"
     return f'''package {pkg};
 
-import java.io.IOException;
+import java.io.*;
+import java.net.*;
 import java.nio.file.*;
+import com.sun.net.httpserver.HttpServer;
+import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -69,9 +72,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
-{imports}
+{imports}{extra_imports}
 /** {doc} */
-@SpringBootTest
+@SpringBootTest{props}
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
 class {cls} {{
@@ -102,4 +105,27 @@ def files_setup(n, files):
         Files.createDirectories(BASE);
 {w}        Files.writeString(SECRET, "TOPSECRET");
     }}
+'''
+
+LOCAL_SERVER = '''
+    static HttpServer server;
+    static int port;
+
+    @BeforeAll
+    static void startServer() throws IOException {
+        server = HttpServer.create(new InetSocketAddress(0), 0);   // all interfaces, so localhost and 127.0.0.1 both work
+        server.createContext("/", ex -> {
+            byte[] b = "UPSTREAM-DATA".getBytes();
+            ex.sendResponseHeaders(200, b.length);
+            ex.getResponseBody().write(b);
+            ex.close();
+        });
+        server.start();
+        port = server.getAddress().getPort();
+    }
+
+    @AfterAll
+    static void stopServer() {
+        server.stop(0);
+    }
 '''

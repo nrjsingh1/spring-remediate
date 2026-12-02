@@ -1,0 +1,26 @@
+diff --git a/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/LinkPreviewResource.java b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/LinkPreviewResource.java
+new file mode 100644
+index 0000000..b2571ca
+--- /dev/null
++++ b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/LinkPreviewResource.java
+@@ -0,0 +1,20 @@
++package org.springframework.samples.petclinic.vets.web;
++
++import org.springframework.beans.factory.annotation.Value;
++import org.springframework.web.bind.annotation.*;
++import java.io.IOException;
++import java.net.URI;
++import java.util.List;
++
++@RestController
++class LinkPreviewResource {
++    @Value("${proxy.allowed-hosts:api.example.org}")
++    private List<String> allowedHosts;
++
++    @GetMapping("/preview")
++    public String preview(@RequestParam("url") String url) throws IOException {
++        try (var in = URI.create(url).toURL().openStream()) {
++            return new String(in.readAllBytes());
++        }
++    }
++}

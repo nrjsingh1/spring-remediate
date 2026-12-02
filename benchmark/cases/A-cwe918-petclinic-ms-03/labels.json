@@ -1,0 +1,13 @@
+{
+  "case_id": "A-cwe918-petclinic-ms-03",
+  "vulnerabilities": [
+    {
+      "cwe": "CWE-918",
+      "file": "spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/WebhookTestResource.java",
+      "start_line": 17,
+      "end_line": 20,
+      "method": "test"
+    }
+  ],
+  "fixed_version_expected": []
+}

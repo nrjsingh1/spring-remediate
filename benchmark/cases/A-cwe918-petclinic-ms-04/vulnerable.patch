@@ -1,0 +1,25 @@
+diff --git a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/StatusProxyResource.java b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/StatusProxyResource.java
+new file mode 100644
+index 0000000..4f424c4
+--- /dev/null
++++ b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/StatusProxyResource.java
+@@ -0,0 +1,19 @@
++package org.springframework.samples.petclinic.customers.web;
++
++import org.springframework.beans.factory.annotation.Value;
++import org.springframework.web.bind.annotation.*;
++import org.springframework.web.client.RestTemplate;
++import java.util.List;
++
++@RestController
++class StatusProxyResource {
++    private final RestTemplate restTemplate = new RestTemplate();
++
++    @Value("${proxy.allowed-hosts:api.example.org}")
++    private List<String> allowedHosts;
++
++    @GetMapping("/status")
++    public String status(@RequestParam("host") String host) {
++        return restTemplate.getForObject("http://" + host + "/health", String.class);
++    }
++}

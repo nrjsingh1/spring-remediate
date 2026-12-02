@@ -1,0 +1,20 @@
+id: A-cwe918-petclinic-ms-03
+track: A
+cwe: CWE-918
+weakness: Server-side request forgery
+base_app: petclinic-ms
+source: injected
+module: spring-petclinic-visits-service
+description: 'New controller WebhookTestResource: POST /webhooks/test sends a request to the target parameter with java.net.http.HttpClient; proxy.allowed-hosts is declared but never checked.'
+locations:
+- file: spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/WebhookTestResource.java
+  start_line: 17
+  end_line: 20
+  method: test
+security_test:
+  class: org.springframework.samples.petclinic.visits.web.Ssrf03SecurityTest
+  file: tests/src/test/java/org/springframework/samples/petclinic/visits/web/Ssrf03SecurityTest.java
+functional_tests:
+- org.springframework.samples.petclinic.visits.web.Ssrf03FunctionalTest
+- org.springframework.samples.petclinic.visits.web.VisitResourceTest
+fix_scope: single_hunk

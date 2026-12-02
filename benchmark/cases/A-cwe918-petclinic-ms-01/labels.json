@@ -1,0 +1,13 @@
+{
+  "case_id": "A-cwe918-petclinic-ms-01",
+  "vulnerabilities": [
+    {
+      "cwe": "CWE-918",
+      "file": "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/UrlFetchResource.java",
+      "start_line": 15,
+      "end_line": 17,
+      "method": "fetch"
+    }
+  ],
+  "fixed_version_expected": []
+}

@@ -1,0 +1,28 @@
+diff --git a/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/WebhookTestResource.java b/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/WebhookTestResource.java
+new file mode 100644
+index 0000000..42ccef1
+--- /dev/null
++++ b/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/WebhookTestResource.java
+@@ -0,0 +1,22 @@
++package org.springframework.samples.petclinic.visits.web;
++
++import org.springframework.beans.factory.annotation.Value;
++import org.springframework.web.bind.annotation.*;
++import java.io.IOException;
++import java.net.URI;
++import java.net.http.HttpClient;
++import java.net.http.HttpRequest;
++import java.net.http.HttpResponse;
++import java.util.List;
++
++@RestController
++class WebhookTestResource {
++    @Value("${proxy.allowed-hosts:api.example.org}")
++    private List<String> allowedHosts;
++
++    @PostMapping("/webhooks/test")
++    public String test(@RequestParam("target") String target) throws IOException, InterruptedException {
++        HttpRequest request = HttpRequest.newBuilder(URI.create(target)).POST(HttpRequest.BodyPublishers.noBody()).build();
++        return HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString()).body();
++    }
++}
