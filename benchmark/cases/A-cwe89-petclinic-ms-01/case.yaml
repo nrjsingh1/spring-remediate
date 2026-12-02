@@ -1,0 +1,20 @@
+id: A-cwe89-petclinic-ms-01
+track: A
+cwe: CWE-89
+weakness: SQL injection
+base_app: petclinic-ms
+source: injected
+module: spring-petclinic-customers-service
+description: New endpoint GET /owners/search builds a native SQL query by concatenating the lastName request parameter.
+locations:
+  - file: spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/OwnerResource.java
+    start_line: 88
+    end_line: 92
+    method: searchByLastName
+security_test:
+  class: org.springframework.samples.petclinic.customers.web.OwnerSearchSecurityTest
+  file: tests/src/test/java/org/springframework/samples/petclinic/customers/web/OwnerSearchSecurityTest.java
+functional_tests:
+  - org.springframework.samples.petclinic.customers.web.OwnerSearchFunctionalTest
+  - org.springframework.samples.petclinic.customers.web.PetResourceTest
+fix_scope: single_hunk

@@ -1,0 +1,40 @@
+diff --git a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/OwnerResource.java b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/OwnerResource.java
+index 5b5a531..e14d84d 100644
+--- a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/OwnerResource.java
++++ b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/OwnerResource.java
+@@ -16,6 +16,8 @@
+ package org.springframework.samples.petclinic.customers.web;
+ 
+ import io.micrometer.core.annotation.Timed;
++import jakarta.persistence.EntityManager;
++import jakarta.persistence.PersistenceContext;
+ import jakarta.validation.Valid;
+ import jakarta.validation.constraints.Min;
+ import org.slf4j.Logger;
+@@ -43,6 +45,9 @@ class OwnerResource {
+ 
+     private static final Logger log = LoggerFactory.getLogger(OwnerResource.class);
+ 
++    @PersistenceContext
++    private EntityManager entityManager;
++
+     private final OwnerRepository ownerRepository;
+     private final OwnerEntityMapper ownerEntityMapper;
+ 
+@@ -77,6 +82,16 @@ class OwnerResource {
+         return ownerRepository.findAll();
+     }
+ 
++    /**
++     * Search Owners by last name
++     */
++    @GetMapping(value = "/search")
++    @SuppressWarnings("unchecked")
++    public List<Owner> searchByLastName(@RequestParam("lastName") String lastName) {
++        String sql = "SELECT * FROM owners WHERE last_name = '" + lastName + "'";
++        return entityManager.createNativeQuery(sql, Owner.class).getResultList();
++    }
++
+     /**
+      * Update Owner
+      */
