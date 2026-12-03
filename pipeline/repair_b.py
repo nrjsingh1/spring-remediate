@@ -26,7 +26,7 @@ def rule_based_edit(pkgs):
     picks = {}
     for x in BASE:
         if x["pkg"] not in pkgs or x["severity"] not in HI or not x["fixed"]: continue
-        major = x["version"].split(".")[0]; cands = [f.strip() for f in x["fixed"].split(",") if f.strip().split(".")[0] == major and "M" not in f.split(".")[-1] and "rc" not in f.lower()]
+        major = x["version"].split(".")[0]; cands = [f.strip() for f in x["fixed"].split(",") if f.strip().split(".")[0] == major and "M" not in f.split(".")[-1] and "rc" not in f.lower() and vkey(f.strip()) > vkey(x["version"])]   # never a downgrade
         if cands: picks[x["pkg"]] = max(picks.get(x["pkg"], "0"), min(cands, key=vkey), key=vkey)
     if not picks: return None
     deps = "".join(f"      <dependency>\n        <groupId>{p.split(':')[0]}</groupId>\n        <artifactId>{p.split(':')[1]}</artifactId>\n        <version>{v}</version>\n      </dependency>\n" for p, v in sorted(picks.items()))

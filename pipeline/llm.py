@@ -45,6 +45,8 @@ def call(prompt, system=None, model="cheap", temperature=0.5, repeat=0, max_toke
             return out
         except urllib.error.HTTPError as e:
             err = f"HTTP {e.code}"
+            if e.code == 429 and "PerDay" in e.read().decode(errors="replace"):
+                err = "daily quota exhausted (free tier); wait for the reset or enable billing"; break   # retrying cannot help
             if e.code not in (429, 500, 503): break
         except (urllib.error.URLError, TimeoutError, KeyError, IndexError) as e:
             err = type(e).__name__
