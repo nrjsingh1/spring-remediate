@@ -1,0 +1,16 @@
+{
+ "case": "B-08-spring-framework",
+ "config": "B1",
+ "rep": 0,
+ "track": "B",
+ "fix_scope": "single_hunk",
+ "cwe": "dependency",
+ "edit_applied": true,
+ "edit_message": "pinned {'org.springframework:spring-expression': '5.3.27', 'org.springframework:spring-web': '5.3.34', 'org.springframework:spring-webmvc': '5.3.26'}",
+ "build_ok": true,
+ "tests_pass": true,
+ "targets_total": 5,
+ "targets_removed": 5,
+ "new_high_critical": [],
+ "fully_correct": true
+}

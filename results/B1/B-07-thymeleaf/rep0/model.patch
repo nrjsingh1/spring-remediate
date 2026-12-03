@@ -1,0 +1,26 @@
+diff --git a/pom.xml b/pom.xml
+index 049b006..5efce6f 100644
+--- a/pom.xml
++++ b/pom.xml
+@@ -29,6 +29,21 @@
+ 
+   </properties>
+ 
++  <dependencyManagement>
++    <dependencies>
++      <dependency>
++        <groupId>org.thymeleaf</groupId>
++        <artifactId>thymeleaf</artifactId>
++        <version>3.1.5.RELEASE</version>
++      </dependency>
++      <dependency>
++        <groupId>org.thymeleaf</groupId>
++        <artifactId>thymeleaf-spring5</artifactId>
++        <version>3.1.5.RELEASE</version>
++      </dependency>
++    </dependencies>
++  </dependencyManagement>
++
+   <dependencies>
+     <!-- Spring and Spring Boot dependencies -->
+     <dependency>

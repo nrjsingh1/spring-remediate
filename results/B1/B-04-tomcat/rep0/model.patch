@@ -1,0 +1,21 @@
+diff --git a/pom.xml b/pom.xml
+index 049b006..10332d3 100644
+--- a/pom.xml
++++ b/pom.xml
+@@ -29,6 +29,16 @@
+ 
+   </properties>
+ 
++  <dependencyManagement>
++    <dependencies>
++      <dependency>
++        <groupId>org.apache.tomcat.embed</groupId>
++        <artifactId>tomcat-embed-core</artifactId>
++        <version>9.0.121</version>
++      </dependency>
++    </dependencies>
++  </dependencyManagement>
++
+   <dependencies>
+     <!-- Spring and Spring Boot dependencies -->
+     <dependency>

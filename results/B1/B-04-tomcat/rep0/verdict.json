@@ -1,0 +1,16 @@
+{
+ "case": "B-04-tomcat",
+ "config": "B1",
+ "rep": 0,
+ "track": "B",
+ "fix_scope": "single_hunk",
+ "cwe": "dependency",
+ "edit_applied": true,
+ "edit_message": "pinned {'org.apache.tomcat.embed:tomcat-embed-core': '9.0.121'}",
+ "build_ok": true,
+ "tests_pass": true,
+ "targets_total": 29,
+ "targets_removed": 29,
+ "new_high_critical": [],
+ "fully_correct": true
+}

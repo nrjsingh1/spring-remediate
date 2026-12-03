@@ -1,0 +1,18 @@
+{
+ "case": "B-06-postgresql",
+ "config": "B1",
+ "rep": 0,
+ "track": "B",
+ "fix_scope": "single_hunk",
+ "cwe": "dependency",
+ "edit_applied": true,
+ "edit_message": "pinned {'org.postgresql:postgresql': '42.7.11'}",
+ "build_ok": true,
+ "tests_pass": true,
+ "targets_total": 1,
+ "targets_removed": 1,
+ "new_high_critical": [
+  "CVE-2026-54291"
+ ],
+ "fully_correct": false
+}

@@ -1,0 +1,16 @@
+{
+ "case": "B-02-jackson-databind",
+ "config": "B1",
+ "rep": 0,
+ "track": "B",
+ "fix_scope": "single_hunk",
+ "cwe": "dependency",
+ "edit_applied": true,
+ "edit_message": "pinned {'com.fasterxml.jackson.core:jackson-databind': '2.18.11'}",
+ "build_ok": true,
+ "tests_pass": false,
+ "targets_total": 2,
+ "targets_removed": 0,
+ "new_high_critical": [],
+ "fully_correct": false
+}

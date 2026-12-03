@@ -1,0 +1,16 @@
+{
+ "case": "B-05-logback",
+ "config": "B1",
+ "rep": 0,
+ "track": "B",
+ "fix_scope": "single_hunk",
+ "cwe": "dependency",
+ "edit_applied": true,
+ "edit_message": "pinned {'ch.qos.logback:logback-classic': '1.2.13', 'ch.qos.logback:logback-core': '1.2.13'}",
+ "build_ok": true,
+ "tests_pass": true,
+ "targets_total": 1,
+ "targets_removed": 1,
+ "new_high_critical": [],
+ "fully_correct": true
+}

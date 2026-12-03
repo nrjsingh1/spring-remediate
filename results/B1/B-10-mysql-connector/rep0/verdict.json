@@ -1,0 +1,11 @@
+{
+ "case": "B-10-mysql-connector",
+ "config": "B1",
+ "rep": 0,
+ "track": "B",
+ "fix_scope": "single_hunk",
+ "cwe": "dependency",
+ "edit_applied": false,
+ "edit_message": "no same-major fixed version listed",
+ "fully_correct": false
+}
