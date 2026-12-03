@@ -1,0 +1,21 @@
+{
+ "case": "A-cwe502-petclinic-ms-02",
+ "config": "D3",
+ "rep": 0,
+ "cwe": "CWE-502",
+ "vulnerable": [
+  {
+   "cwe": 502,
+   "start": 14,
+   "end": 14,
+   "method": "",
+   "reason": "The code deserializes untrusted user input directly from a request parameter using standard Java ObjectInputStream without any filtering or validation, leading to arbitrary remote code execution.",
+   "file": "spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/PrefsLoadResource.java"
+  }
+ ],
+ "fixed": [],
+ "calls": 10,
+ "cached_calls": 9,
+ "prompt_tokens": 20147,
+ "output_tokens": 84
+}

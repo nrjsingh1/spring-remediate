@@ -1,0 +1,21 @@
+{
+ "case": "A-cwe89-petclinic-ms-01",
+ "config": "D2",
+ "rep": 1,
+ "cwe": "CWE-89",
+ "vulnerable": [
+  {
+   "cwe": 89,
+   "start": 90,
+   "end": 93,
+   "method": "searchByLastName",
+   "reason": "SQL injection vulnerability arises because the user-supplied 'lastName' parameter is concatenated directly into the native SQL query string.",
+   "file": "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/OwnerResource.java"
+  }
+ ],
+ "fixed": [],
+ "calls": 32,
+ "cached_calls": 30,
+ "prompt_tokens": 72555,
+ "output_tokens": 114
+}

@@ -1,0 +1,20 @@
+diff --git a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/OwnerCardResource.java b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/OwnerCardResource.java
+index 8fc802f..935be94 100644
+--- a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/OwnerCardResource.java
++++ b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/OwnerCardResource.java
+@@ -4,6 +4,7 @@ import org.springframework.http.MediaType;
+ import org.springframework.web.bind.annotation.*;
+ import org.springframework.samples.petclinic.customers.model.Owner;
+ import org.springframework.samples.petclinic.customers.model.OwnerRepository;
++import org.springframework.web.util.HtmlUtils;
+ 
+ @RestController
+ class OwnerCardResource {
+@@ -16,6 +17,6 @@ class OwnerCardResource {
+     @GetMapping(value = "/owners/{ownerId}/card", produces = MediaType.TEXT_HTML_VALUE)
+     public String card(@PathVariable("ownerId") int ownerId) {
+         Owner owner = ownerRepository.findById(ownerId).orElseThrow();
+-        return "<div class=\"owner\"><h2>" + owner.getFirstName() + " " + owner.getLastName() + "</h2></div>";
++        return "<div class=\"owner\"><h2>" + HtmlUtils.htmlEscape(owner.getFirstName()) + " " + HtmlUtils.htmlEscape(owner.getLastName()) + "</h2></div>";
+     }
+ }

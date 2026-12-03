@@ -1,0 +1,18 @@
+<<<<<<< SEARCH
+            TransformerFactory factory = TransformerFactory.newInstance();
+            Transformer transformer = factory.newTransformer();
+=======
+            TransformerFactory factory = TransformerFactory.newInstance();
+            factory.setFeature(javax.xml.XMLConstants.FEATURE_SECURE_PROCESSING, true);
+            try {
+                factory.setAttribute(javax.xml.XMLConstants.ACCESS_EXTERNAL_DTD, "");
+            } catch (IllegalArgumentException e) {
+                // Feature/attribute might not be supported by all implementations, ignore if so
+            }
+            try {
+                factory.setAttribute(javax.xml.XMLConstants.ACCESS_EXTERNAL_STYLESHEET, "");
+            } catch (IllegalArgumentException e) {
+                // Feature/attribute might not be supported by all implementations, ignore if so
+            }
+            Transformer transformer = factory.newTransformer();
+>>>>>>> REPLACE

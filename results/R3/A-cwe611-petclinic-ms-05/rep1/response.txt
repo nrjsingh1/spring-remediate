@@ -1,0 +1,30 @@
+<<<<<<< SEARCH
+import javax.xml.parsers.DocumentBuilderFactory;
+import javax.xml.parsers.ParserConfigurationException;
+import java.io.IOException;
+import java.io.StringReader;
+
+@RestController
+class XmlFormResource {
+    @PostMapping("/vets/xml-form")
+    public String parse(@RequestParam("xml") String xml) {
+        try {
+            DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+            Document doc = factory.newDocumentBuilder().parse(new InputSource(new StringReader(xml)));
+=======
+import javax.xml.XMLConstants;
+import javax.xml.parsers.DocumentBuilderFactory;
+import javax.xml.parsers.ParserConfigurationException;
+import java.io.IOException;
+import java.io.StringReader;
+
+@RestController
+class XmlFormResource {
+    @PostMapping("/vets/xml-form")
+    public String parse(@RequestParam("xml") String xml) {
+        try {
+            DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+            factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
+            factory.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
+            Document doc = factory.newDocumentBuilder().parse(new InputSource(new StringReader(xml)));
+>>>>>>> REPLACE

@@ -1,0 +1,30 @@
+{
+ "case": "A-cwe611-petclinic-ms-02",
+ "config": "D2",
+ "rep": 0,
+ "cwe": "CWE-611",
+ "vulnerable": [
+  {
+   "cwe": 611,
+   "start": 19,
+   "end": 26,
+   "method": "importXml",
+   "reason": "The SAXParserFactory is instantiated without disabling external entities or DTDs, leading to XML External Entity (XXE) vulnerability.",
+   "file": "spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetImportResource.java"
+  }
+ ],
+ "fixed": [
+  {
+   "cwe": 611,
+   "start": 19,
+   "end": 22,
+   "method": "importXml",
+   "reason": "The SAXParserFactory is configured by setting individual entity and DTD features instead of disallowing DOCTYPE declarations entirely using 'http://apache.org/xml/features/disallow-doctype-decl', leav",
+   "file": "spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetImportResource.java"
+  }
+ ],
+ "calls": 18,
+ "cached_calls": 16,
+ "prompt_tokens": 40679,
+ "output_tokens": 218
+}

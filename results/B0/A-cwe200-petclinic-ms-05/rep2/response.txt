@@ -1,0 +1,14 @@
+<<<<<<< SEARCH
+  endpoints:
+    web:
+      exposure:
+        include: health,info,env
+  endpoint:
+    env:
+      show-values: ALWAYS
+=======
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+>>>>>>> REPLACE

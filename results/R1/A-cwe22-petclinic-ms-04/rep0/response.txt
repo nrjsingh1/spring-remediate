@@ -1,0 +1,19 @@
+<<<<<<< SEARCH
+    @PostMapping("/uploads")
+    public String save(@RequestParam("file") String file, @RequestBody String content) throws IOException {
+        Files.createDirectories(BASE);
+        Files.writeString(BASE.resolve(file), content);
+        return "saved";
+    }
+=======
+    @PostMapping("/uploads")
+    public String save(@RequestParam("file") String file, @RequestBody String content) throws IOException {
+        Files.createDirectories(BASE);
+        Path target = BASE.resolve(file).normalize();
+        if (!target.startsWith(BASE)) {
+            throw new IllegalArgumentException("Invalid file path");
+        }
+        Files.writeString(target, content);
+        return "saved";
+    }
+>>>>>>> REPLACE

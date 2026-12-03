@@ -1,0 +1,42 @@
+Vulnerability: Cross-site scripting (CWE-79)
+File: spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetSearchPageResource.java
+Vulnerable lines: 8 to 10 (method/area: page)
+
+File content (the line numbers and the | separator on the left are not part of the file):
+   1 | package org.springframework.samples.petclinic.vets.web;
+   2 | 
+   3 | import org.springframework.http.MediaType;
+   4 | import org.springframework.web.bind.annotation.*;
+   5 | 
+   6 | @RestController
+   7 | class VetSearchPageResource {
+   8 |     @GetMapping(value = "/vets/search-page", produces = MediaType.TEXT_HTML_VALUE)
+   9 |     public String page(@RequestParam("q") String q) {
+  10 |         return "<h1>Results for " + q + "</h1>";
+  11 |     }
+  12 | }
+
+Reference material retrieved for this weakness (it may not match this code exactly; use it only where relevant):
+
+[1] (MITRE CWE)
+CWE-79 Improper Neutralization of Input During Web Page Generation - potential mitigation (Implementation): With Struts, write all data from form beans with the bean's filter attribute set to true.
+
+[2] (OWASP Cheat Sheet Cross_Site_Scripting_Prevention)
+### Reliance on HTTP Interceptors
+
+The other common anti-pattern that we have observed is the attempt to deal with validation and/or output encoding in some sort of interceptor such as a Spring Interceptor that generally implements `org.springframework.web.servlet.HandlerInterceptor` or as a JavaEE servlet filter that implements `javax.servlet.Filter`. While this can be successful for very specific applications (for instance, if you validate that all the input requests that are ever rendered are only alphanumeric data), it violates the major tenet of XSS defense where perform output encoding as close to where the data is rendered is possible. Generally, the HTTP request is examined for query and POST parameters but other things HTTP request headers that might be rendered such as cookie data, are not examined. The common approach that we've seen is someone will call either `ESAPI.validator().getValidSafeHTML()` or `ESAPI.encoder.canonicalize()` and depending on the results will redirect to an error page or call something like `ESAPI.encoder().encodeForHTML()`. Aside from the fact that this approach often misses tainted input such as request headers or "extra path information" in a URI, the approach completely ignores the fact that the output encoding is completely non-contextual. For example, how does a servlet filter know that an input query parameter is going to be rendered in an HTML context (i.e., between HTML tags) rather than in a JavaScript context such as within a `<script>` tag or used with a JavaScript event handler attribute? It doesn't. And because JavaScript and HTML encoding are not interchangeable, you leave yourself still open to XSS attacks.
+
+[3] (MITRE CWE)
+CWE-79 Improper Neutralization of Input During Web Page Generation - potential mitigation (Implementation): Understand the context in which your data will be used and the encoding that will be expected. This is especially important when transmitting data between different components, or when generating outputs that can contain multiple encodings at the same time, such as web pages or multi-part mail messages. Study all expected communication protocols and data representations to determine the required encoding strategies. For any data that will be output to another web page, especially any data that was received from external inputs, use the appropriate encoding on all non-alphanumeric characters. Parts of the same output document may require different encodings, which will vary depending on whether the output is in the: HTML body Element attributes (such as src="XYZ") URIs JavaScript sections Cascading Style Sheets and style property etc. Note that HTML Entity Encoding is only appropriate for the HTML body. Consult the XSS Prevention Cheat Sheet [REF-724] for more details on the types of encoding and escaping that are needed.
+
+Fix the vulnerability.
+
+Reply with one or more edit blocks and nothing else. Each block must look exactly like this:
+
+<<<<<<< SEARCH
+exact lines to replace, copied from the file
+=======
+replacement lines
+>>>>>>> REPLACE
+
+Rules: SEARCH text must match the file exactly (including indentation) and occur exactly once. Edit only this file. Do not edit tests. Keep the behaviour for valid input unchanged.

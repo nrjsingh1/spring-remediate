@@ -1,0 +1,21 @@
+{
+ "case": "A-cwe918-petclinic-ms-01",
+ "config": "D2",
+ "rep": 2,
+ "cwe": "CWE-918",
+ "vulnerable": [
+  {
+   "cwe": 918,
+   "start": 15,
+   "end": 18,
+   "method": "fetch",
+   "reason": "The method fetches a user-supplied URL directly using RestTemplate without validating against allowed hosts, leading to Server-Side Request Forgery.",
+   "file": "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/UrlFetchResource.java"
+  }
+ ],
+ "fixed": [],
+ "calls": 34,
+ "cached_calls": 32,
+ "prompt_tokens": 75247,
+ "output_tokens": 119
+}

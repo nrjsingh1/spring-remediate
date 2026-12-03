@@ -1,0 +1,78 @@
+Vulnerability: XML external entity (CWE-611)
+File: spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/XmlFormResource.java
+Vulnerable lines: 16 to 21 (method/area: parse)
+
+File content (the line numbers and the | separator on the left are not part of the file):
+   1 | package org.springframework.samples.petclinic.vets.web;
+   2 | 
+   3 | import org.springframework.http.HttpStatus;
+   4 | import org.springframework.web.server.ResponseStatusException;
+   5 | import org.springframework.web.bind.annotation.*;
+   6 | import org.w3c.dom.Document;
+   7 | import org.xml.sax.InputSource;
+   8 | import org.xml.sax.SAXException;
+   9 | import javax.xml.parsers.DocumentBuilderFactory;
+  10 | import javax.xml.parsers.ParserConfigurationException;
+  11 | import java.io.IOException;
+  12 | import java.io.StringReader;
+  13 | 
+  14 | @RestController
+  15 | class XmlFormResource {
+  16 |     @PostMapping("/vets/xml-form")
+  17 |     public String parse(@RequestParam("xml") String xml) {
+  18 |         try {
+  19 |             DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+  20 |             Document doc = factory.newDocumentBuilder().parse(new InputSource(new StringReader(xml)));
+  21 |             return doc.getDocumentElement().getTextContent();
+  22 |         } catch (ParserConfigurationException | SAXException | IOException e) {
+  23 |             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "invalid xml");
+  24 |         }
+  25 |     }
+  26 | }
+
+Reference material retrieved for this weakness (it may not match this code exactly; use it only where relevant):
+
+[1] (Vul4J VUL4J-47 (FasterXML/jackson-dataformat-xml@eeff2c312e))
+Real security fix (CWE-611, CVE-2016-7051, FasterXML/jackson-dataformat-xml commit eeff2c312e), file src/main/java/com/fasterxml/jackson/dataformat/xml/XmlFactory.java:
+@@ -113,6 +113,8 @@ protected XmlFactory(ObjectCodec oc, int xpFeatures, int xgFeatures,
+             xmlIn = XMLInputFactory.newInstance();
+             // as per [dataformat-xml#190], disable external entity expansion by default
+             xmlIn.setProperty(XMLInputFactory.IS_SUPPORTING_EXTERNAL_ENTITIES, Boolean.FALSE);
++            // and ditto wrt [dataformat-xml#211], SUPPORT_DTD
++            xmlIn.setProperty(XMLInputFactory.SUPPORT_DTD, Boolean.FALSE);
+         }
+         if (xmlOut == null) {
+             xmlOut = XMLOutputFactory.newInstance();
+
+
+[2] (Vul4J VUL4J-2 (apache/xmlgraphics-batik@660ef628d6))
+Real security fix (CWE-611, CVE-2017-5662, apache/xmlgraphics-batik commit 660ef628d6), file batik-dom/src/main/java/org/apache/batik/dom/util/SAXDocumentFactory.java:
+@@ -402,6 +402,7 @@ protected Document createDocument(String ns, String root, String uri,
+         try {
+             saxFactory.setFeature("http://xml.org/sax/features/external-general-entities", false);
+             saxFactory.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
++			saxFactory.setFeature("http://apache.org/xml/features/nonvalidating/load-external-dtd", false);
+         } catch (SAXNotRecognizedException e) {
+             e.printStackTrace();
+         } catch (SAXNotSupportedException e) {
+@@ -446,6 +447,7 @@ protected Document createDocument(InputSource is)
+                               isValidating);
+             parser.setFeature("http://xml.org/sax/features/external-general-entities", false);
+             parser.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
++			parser.setFeature("http://apache.org/xml/features/nonvalidating/load-external-dtd", false);
+             parser.setProperty("http://xml.org/sax/properties/lexical-handler",
+                                this);
+             parser.parse(is);
+
+
+Fix the vulnerability.
+
+Reply with one or more edit blocks and nothing else. Each block must look exactly like this:
+
+<<<<<<< SEARCH
+exact lines to replace, copied from the file
+=======
+replacement lines
+>>>>>>> REPLACE
+
+Rules: SEARCH text must match the file exactly (including indentation) and occur exactly once. Edit only this file. Do not edit tests. Keep the behaviour for valid input unchanged.

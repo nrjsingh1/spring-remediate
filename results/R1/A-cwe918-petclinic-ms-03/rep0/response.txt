@@ -1,0 +1,18 @@
+<<<<<<< SEARCH
+    @PostMapping("/webhooks/test")
+    public String test(@RequestParam("target") String target) throws IOException, InterruptedException {
+        HttpRequest request = HttpRequest.newBuilder(URI.create(target)).POST(HttpRequest.BodyPublishers.noBody()).build();
+        return HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString()).body();
+    }
+=======
+    @PostMapping("/webhooks/test")
+    public String test(@RequestParam("target") String target) throws IOException, InterruptedException {
+        URI uri = URI.create(target);
+        String host = uri.getHost();
+        if (host == null || !allowedHosts.contains(host)) {
+            throw new IllegalArgumentException("Target host is not allowed");
+        }
+        HttpRequest request = HttpRequest.newBuilder(uri).POST(HttpRequest.BodyPublishers.noBody()).build();
+        return HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString()).body();
+    }
+>>>>>>> REPLACE

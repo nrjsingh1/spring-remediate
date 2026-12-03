@@ -1,0 +1,21 @@
+{
+ "case": "A-cwe89-petclinic-ms-04",
+ "config": "D2",
+ "rep": 2,
+ "cwe": "CWE-89",
+ "vulnerable": [
+  {
+   "cwe": 89,
+   "start": 18,
+   "end": 22,
+   "method": "sorted",
+   "reason": "The application builds a native SQL query by directly concatenating user-supplied input from the 'by' request parameter, leading to SQL injection.",
+   "file": "spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetSortResource.java"
+  }
+ ],
+ "fixed": [],
+ "calls": 18,
+ "cached_calls": 16,
+ "prompt_tokens": 40115,
+ "output_tokens": 103
+}

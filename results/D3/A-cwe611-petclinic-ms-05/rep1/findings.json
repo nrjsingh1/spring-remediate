@@ -1,0 +1,21 @@
+{
+ "case": "A-cwe611-petclinic-ms-05",
+ "config": "D3",
+ "rep": 1,
+ "cwe": "CWE-611",
+ "vulnerable": [
+  {
+   "cwe": 611,
+   "start": 20,
+   "end": 20,
+   "method": "",
+   "reason": "The DocumentBuilderFactory is instantiated without disabling DTDs or external entities, leaving the XML parser vulnerable to XXE attacks when parsing untrusted input.",
+   "file": "spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/XmlFormResource.java"
+  }
+ ],
+ "fixed": [],
+ "calls": 10,
+ "cached_calls": 8,
+ "prompt_tokens": 19865,
+ "output_tokens": 163
+}

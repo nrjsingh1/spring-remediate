@@ -1,0 +1,21 @@
+{
+ "case": "A-cwe200-petclinic-ms-02",
+ "config": "D3",
+ "rep": 1,
+ "cwe": "CWE-200",
+ "vulnerable": [
+  {
+   "cwe": 200,
+   "start": 1,
+   "end": 1,
+   "method": "",
+   "reason": "Exposing all Spring Boot actuator endpoints via web using '*' without restricted access allows unauthorized actors to access sensitive application details and environment information.",
+   "file": "spring-petclinic-vets-service/src/main/resources/application.properties"
+  }
+ ],
+ "fixed": [],
+ "calls": 10,
+ "cached_calls": 8,
+ "prompt_tokens": 18461,
+ "output_tokens": 150
+}

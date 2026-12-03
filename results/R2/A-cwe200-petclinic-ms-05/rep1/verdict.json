@@ -1,0 +1,32 @@
+{
+ "case": "A-cwe200-petclinic-ms-05",
+ "config": "R2",
+ "rep": 1,
+ "cwe": "CWE-200",
+ "fix_scope": "single_hunk",
+ "retrieved": [
+  {
+   "id": "patch-00479",
+   "title": "VUL4J-39 server/src/main/java/org/cloudfoundry/identity/uaa/authentication/UaaAuthenticationDetails.java",
+   "source": "Vul4J VUL4J-39 (cloudfoundry/uaa@a61bfabbad)",
+   "distance": 0.634
+  }
+ ],
+ "tokens": {
+  "prompt": 811,
+  "output": 75,
+  "thoughts": null
+ },
+ "edit_applied": true,
+ "edit_message": "1 edit block(s) applied",
+ "build_ok": true,
+ "security_pass": true,
+ "functional_pass": true,
+ "tests_seen": [
+  "org.springframework.samples.petclinic.vets.web.Actuator05FunctionalTest",
+  "org.springframework.samples.petclinic.vets.web.Actuator05SecurityTest",
+  "org.springframework.samples.petclinic.vets.web.VetResourceTest"
+ ],
+ "new_scanner_findings": [],
+ "fully_correct": true
+}

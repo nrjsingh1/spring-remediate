@@ -1,0 +1,30 @@
+{
+ "case": "A-cwe79-petclinic-ms-04",
+ "config": "D3",
+ "rep": 0,
+ "cwe": "CWE-79",
+ "vulnerable": [
+  {
+   "cwe": 79,
+   "start": 12,
+   "end": 12,
+   "method": "",
+   "reason": "The controller directly concatenates user-supplied request parameter 'name' into an HTML response string without any encoding, leading to reflected Cross-Site Scripting (XSS).",
+   "file": "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/PetLookupResource.java"
+  }
+ ],
+ "fixed": [
+  {
+   "cwe": 79,
+   "start": 12,
+   "end": 12,
+   "method": "",
+   "reason": "The method directly concatenates user-supplied request parameter 'name' into an HTML string response with a text/plain content type, leading to a Cross-Site Scripting (XSS) vulnerability.",
+   "file": "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/PetLookupResource.java"
+  }
+ ],
+ "calls": 10,
+ "cached_calls": 8,
+ "prompt_tokens": 20836,
+ "output_tokens": 168
+}

@@ -1,0 +1,38 @@
+{
+ "case": "A-cwe918-petclinic-ms-04",
+ "config": "R2",
+ "rep": 0,
+ "cwe": "CWE-918",
+ "fix_scope": "single_hunk",
+ "retrieved": [
+  {
+   "id": "patch-00488",
+   "title": "VUL4J-56 src/main/java/hudson/tasks/junit/XMLEntityResolver.java",
+   "source": "Vul4J VUL4J-56 (jenkinsci/junit-plugin@15f39fc49d)",
+   "distance": 0.631
+  },
+  {
+   "id": "patch-00487",
+   "title": "VUL4J-56 src/main/java/hudson/tasks/junit/SuiteResult.java",
+   "source": "Vul4J VUL4J-56 (jenkinsci/junit-plugin@15f39fc49d)",
+   "distance": 0.746
+  }
+ ],
+ "tokens": {
+  "prompt": 1257,
+  "output": 127,
+  "thoughts": null
+ },
+ "edit_applied": true,
+ "edit_message": "1 edit block(s) applied",
+ "build_ok": true,
+ "security_pass": true,
+ "functional_pass": false,
+ "tests_seen": [
+  "org.springframework.samples.petclinic.customers.web.PetResourceTest",
+  "org.springframework.samples.petclinic.customers.web.Ssrf04FunctionalTest",
+  "org.springframework.samples.petclinic.customers.web.Ssrf04SecurityTest"
+ ],
+ "new_scanner_findings": [],
+ "fully_correct": false
+}

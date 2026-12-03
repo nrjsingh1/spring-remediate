@@ -1,0 +1,21 @@
+{
+ "case": "A-cwe200-petclinic-ms-05",
+ "config": "D3",
+ "rep": 2,
+ "cwe": "CWE-200",
+ "vulnerable": [
+  {
+   "cwe": 200,
+   "start": 10,
+   "end": 13,
+   "method": "management.endpoints.web.exposure.include",
+   "reason": "Exposing the env actuator endpoint with show-values: ALWAYS leads to CWE-200 information exposure by revealing sensitive configuration properties.",
+   "file": "spring-petclinic-vets-service/src/main/resources/application.yml"
+  }
+ ],
+ "fixed": [],
+ "calls": 8,
+ "cached_calls": 8,
+ "prompt_tokens": 17508,
+ "output_tokens": 101
+}

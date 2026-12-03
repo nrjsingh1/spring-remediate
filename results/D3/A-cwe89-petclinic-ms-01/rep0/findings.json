@@ -1,0 +1,29 @@
+{
+ "case": "A-cwe89-petclinic-ms-01",
+ "config": "D3",
+ "rep": 0,
+ "cwe": "CWE-89",
+ "vulnerable": [
+  {
+   "cwe": 89,
+   "start": 91,
+   "end": 91,
+   "method": "",
+   "reason": "The request parameter 'lastName' is directly concatenated into a native SQL query string without parameterization or escaping, allowing SQL injection.",
+   "file": "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/OwnerResource.java"
+  },
+  {
+   "cwe": 89,
+   "start": 92,
+   "end": 92,
+   "method": "",
+   "reason": "The SQL query is constructed using string concatenation with untrusted input and then executed via an unparameterized native query, causing a SQL injection vulnerability.",
+   "file": "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/OwnerResource.java"
+  }
+ ],
+ "fixed": [],
+ "calls": 8,
+ "cached_calls": 7,
+ "prompt_tokens": 18761,
+ "output_tokens": 144
+}

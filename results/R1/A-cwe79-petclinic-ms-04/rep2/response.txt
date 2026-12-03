@@ -1,0 +1,11 @@
+<<<<<<< SEARCH
+    @GetMapping(value = "/pets/lookup", produces = MediaType.TEXT_HTML_VALUE)
+    public ResponseEntity<String> lookup(@RequestParam("name") String name) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body("<p>Pet " + name + " not found</p>");
+    }
+=======
+    @GetMapping(value = "/pets/lookup", produces = MediaType.TEXT_PLAIN_VALUE)
+    public ResponseEntity<String> lookup(@RequestParam("name") String name) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Pet " + name + " not found");
+    }
+>>>>>>> REPLACE

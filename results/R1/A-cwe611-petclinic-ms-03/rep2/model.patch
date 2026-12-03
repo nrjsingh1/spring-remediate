@@ -1,0 +1,18 @@
+diff --git a/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/VisitXmlResource.java b/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/VisitXmlResource.java
+index 5023b30..fa5a396 100644
+--- a/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/VisitXmlResource.java
++++ b/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/VisitXmlResource.java
+@@ -14,7 +14,12 @@ class VisitXmlResource {
+     @PostMapping("/visits/xml")
+     public String read(@RequestBody String xml) {
+         try {
+-            XMLInputFactory factory = XMLInputFactory.newFactory();
++            XMLInputFactory factory = XMLInputFactory.newDefaultFactory();
++            factory.setProperty(XMLInputFactory.SUPPORT_DTD, false);
++            factory.setProperty(XMLInputFactory.IS_SUPPORTING_EXTERNAL_ENTITIES, false);
++            factory.setXMLResolver((publicId, systemId, baseURI, namespace) -> {
++                throw new XMLStreamException("External references are not allowed");
++            });
+             XMLStreamReader reader = factory.createXMLStreamReader(new StringReader(xml));
+             StringBuilder text = new StringBuilder();
+             while (reader.hasNext()) {

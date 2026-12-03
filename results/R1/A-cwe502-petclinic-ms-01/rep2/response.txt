@@ -1,0 +1,27 @@
+<<<<<<< SEARCH
+    @PostMapping("/notes/import")
+    public String importNote(@RequestBody byte[] data) {
+        try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(data))) {
+            PetNote note = (PetNote) in.readObject();
+            return note.name;
+        } catch (IOException | ClassNotFoundException e) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "invalid note");
+        }
+    }
+=======
+    @PostMapping("/notes/import")
+    public String importNote(@RequestBody byte[] data) {
+        try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(data))) {
+            in.setObjectInputFilter(filter -> {
+                if (filter.serialClass() != null && filter.serialClass() != PetNote.class) {
+                    return ObjectInputFilter.Status.REJECTED;
+                }
+                return ObjectInputFilter.Status.ALLOWED;
+            });
+            PetNote note = (PetNote) in.readObject();
+            return note.name;
+        } catch (IOException | ClassNotFoundException e) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "invalid note");
+        }
+    }
+>>>>>>> REPLACE

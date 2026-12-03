@@ -1,0 +1,16 @@
+diff --git a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/OwnerResource.java b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/OwnerResource.java
+index e14d84d..a50c3e5 100644
+--- a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/OwnerResource.java
++++ b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/OwnerResource.java
+@@ -86,10 +86,8 @@ class OwnerResource {
+      * Search Owners by last name
+      */
+     @GetMapping(value = "/search")
+-    @SuppressWarnings("unchecked")
+     public List<Owner> searchByLastName(@RequestParam("lastName") String lastName) {
+-        String sql = "SELECT * FROM owners WHERE last_name = '" + lastName + "'";
+-        return entityManager.createNativeQuery(sql, Owner.class).getResultList();
++        return ownerRepository.findByLastName(lastName + "%");
+     }
+ 
+     /**

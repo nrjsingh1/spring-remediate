@@ -1,0 +1,21 @@
+{
+ "case": "A-cwe502-petclinic-ms-03",
+ "config": "D2",
+ "rep": 1,
+ "cwe": "CWE-502",
+ "vulnerable": [
+  {
+   "cwe": 502,
+   "start": 11,
+   "end": 17,
+   "method": "importSettings",
+   "reason": "Unsafe deserialization occurs via SnakeYAML parsing untrusted request body data with an unrestricted TagInspector.",
+   "file": "spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/SettingsImportResource.java"
+  }
+ ],
+ "fixed": [],
+ "calls": 14,
+ "cached_calls": 12,
+ "prompt_tokens": 31903,
+ "output_tokens": 93
+}

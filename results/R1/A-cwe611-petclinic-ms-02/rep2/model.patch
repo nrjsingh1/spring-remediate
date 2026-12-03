@@ -1,0 +1,15 @@
+diff --git a/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetImportResource.java b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetImportResource.java
+index 13e7e13..5086c06 100644
+--- a/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetImportResource.java
++++ b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetImportResource.java
+@@ -16,7 +16,9 @@ class VetImportResource {
+     @PostMapping("/vets/import")
+     public String importXml(@RequestBody String xml) {
+         try {
+-            SAXParserFactory factory = SAXParserFactory.newInstance();
++            SAXParserFactory factory = SAXParserFactory.newDefaultInstance();
++            factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
++            factory.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
+             StringBuilder text = new StringBuilder();
+             factory.newSAXParser().parse(new InputSource(new StringReader(xml)), new DefaultHandler() {
+                 @Override

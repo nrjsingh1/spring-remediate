@@ -1,0 +1,8 @@
+<<<<<<< SEARCH
+        http.authorizeHttpRequests(auth -> auth.requestMatchers("/webhooks/**").permitAll().anyRequest().authenticated())
+            .formLogin(Customizer.withDefaults())
+            .csrf(csrf -> csrf.ignoringRequestMatchers("/webhooks/**", "/owners/**"));
+=======
+        http.authorizeHttpRequests(auth -> auth.requestMatchers("/webhooks/**").permitAll().anyRequest().authenticated())
+            .formLogin(Customizer.withDefaults());
+>>>>>>> REPLACE

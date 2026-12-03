@@ -1,0 +1,12 @@
+<<<<<<< SEARCH
+    @GetMapping(value = "/vets/link", produces = MediaType.TEXT_HTML_VALUE)
+    public String link(@RequestParam("name") String name) {
+        return "<a href=\"/vets?name=" + name + "\">filter</a>";
+    }
+=======
+    @GetMapping(value = "/vets/link", produces = MediaType.TEXT_HTML_VALUE)
+    public String link(@RequestParam("name") String name) {
+        String encodedName = org.springframework.web.util.HtmlUtils.htmlEscape(java.net.URLEncoder.encode(name, java.nio.charset.StandardCharsets.UTF_8));
+        return "<a href=\"/vets?name=" + encodedName + "\">filter</a>";
+    }
+>>>>>>> REPLACE

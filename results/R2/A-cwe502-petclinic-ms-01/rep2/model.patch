@@ -1,0 +1,26 @@
+diff --git a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/NoteImportResource.java b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/NoteImportResource.java
+index 4747c3a..5246932 100644
+--- a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/NoteImportResource.java
++++ b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/NoteImportResource.java
+@@ -3,16 +3,17 @@ package org.springframework.samples.petclinic.customers.web;
+ import org.springframework.http.HttpStatus;
+ import org.springframework.web.server.ResponseStatusException;
+ import org.springframework.web.bind.annotation.*;
+-import java.io.*;
++import com.fasterxml.jackson.databind.ObjectMapper;
+ 
+ @RestController
+ class NoteImportResource {
+     @PostMapping("/notes/import")
+     public String importNote(@RequestBody byte[] data) {
+-        try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(data))) {
+-            PetNote note = (PetNote) in.readObject();
++        try {
++            ObjectMapper mapper = new ObjectMapper();
++            PetNote note = mapper.readValue(data, PetNote.class);
+             return note.name;
+-        } catch (IOException | ClassNotFoundException e) {
++        } catch (Exception e) {
+             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "invalid note");
+         }
+     }

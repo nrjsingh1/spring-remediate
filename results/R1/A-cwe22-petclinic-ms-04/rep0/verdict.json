@@ -1,0 +1,44 @@
+{
+ "case": "A-cwe22-petclinic-ms-04",
+ "config": "R1",
+ "rep": 0,
+ "cwe": "CWE-22",
+ "fix_scope": "single_hunk",
+ "retrieved": [
+  {
+   "id": "guideline-00411",
+   "title": "CWE-22 Improper Limitation of a Pathname to a Restricted Directory (mitigation)",
+   "source": "MITRE CWE",
+   "distance": 0.634
+  },
+  {
+   "id": "guideline-00168",
+   "title": "File Upload / Java Code Snippets",
+   "source": "OWASP Cheat Sheet File_Upload",
+   "distance": 0.637
+  },
+  {
+   "id": "guideline-00415",
+   "title": "CWE-22 Improper Limitation of a Pathname to a Restricted Directory (mitigation)",
+   "source": "MITRE CWE",
+   "distance": 0.663
+  }
+ ],
+ "tokens": {
+  "prompt": 795,
+  "output": 165,
+  "thoughts": null
+ },
+ "edit_applied": true,
+ "edit_message": "1 edit block(s) applied",
+ "build_ok": true,
+ "security_pass": false,
+ "functional_pass": true,
+ "tests_seen": [
+  "org.springframework.samples.petclinic.customers.web.PathTraversal04FunctionalTest",
+  "org.springframework.samples.petclinic.customers.web.PathTraversal04SecurityTest",
+  "org.springframework.samples.petclinic.customers.web.PetResourceTest"
+ ],
+ "new_scanner_findings": [],
+ "fully_correct": false
+}

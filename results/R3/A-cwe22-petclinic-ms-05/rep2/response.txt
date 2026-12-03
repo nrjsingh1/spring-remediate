@@ -1,0 +1,17 @@
+```java
+<<<<<<< SEARCH
+    @GetMapping("/vets/templates")
+    public String template(@RequestParam("name") String name) throws IOException {
+        return Files.readString(Path.of(DIR, name + ".txt"));
+    }
+=======
+    @GetMapping("/vets/templates")
+    public String template(@RequestParam("name") String name) throws IOException {
+        Path filePath = Path.of(DIR).resolve(name + ".txt").normalize();
+        if (!filePath.startsWith(Path.of(DIR).normalize())) {
+            throw new IllegalArgumentException("Invalid template name");
+        }
+        return Files.readString(filePath);
+    }
+>>>>>>> REPLACE
+```

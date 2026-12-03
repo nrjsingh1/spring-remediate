@@ -1,0 +1,30 @@
+{
+ "case": "A-cwe611-petclinic-ms-02",
+ "config": "D3",
+ "rep": 1,
+ "cwe": "CWE-611",
+ "vulnerable": [
+  {
+   "cwe": 611,
+   "start": 21,
+   "end": 26,
+   "method": "",
+   "reason": "The SAXParserFactory is instantiated without disabling DOCTYPE declarations or external entities, allowing XXE attacks via untrusted XML input from the request body.",
+   "file": "spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetImportResource.java"
+  }
+ ],
+ "fixed": [
+  {
+   "cwe": 611,
+   "start": 16,
+   "end": 34,
+   "method": "importXml",
+   "reason": "The SAX parser is configured without disabling DOCTYPE declarations (disallow-doctype-decl), leaving it vulnerable to XML External Entity (XXE) attacks.",
+   "file": "spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetImportResource.java"
+  }
+ ],
+ "calls": 10,
+ "cached_calls": 9,
+ "prompt_tokens": 20794,
+ "output_tokens": 176
+}

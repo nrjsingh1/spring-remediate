@@ -1,0 +1,21 @@
+{
+ "case": "A-cwe918-petclinic-ms-03",
+ "config": "D3",
+ "rep": 0,
+ "cwe": "CWE-918",
+ "vulnerable": [
+  {
+   "cwe": 918,
+   "start": 17,
+   "end": 21,
+   "method": "test",
+   "reason": "The application fetches a URL directly from the user-controlled 'target' request parameter without validating it against the configured allowed hosts, enabling Server-Side Request Forgery.",
+   "file": "spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/WebhookTestResource.java"
+  }
+ ],
+ "fixed": [],
+ "calls": 8,
+ "cached_calls": 8,
+ "prompt_tokens": 16239,
+ "output_tokens": 99
+}

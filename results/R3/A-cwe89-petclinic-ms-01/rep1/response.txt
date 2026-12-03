@@ -1,0 +1,15 @@
+```java
+<<<<<<< SEARCH
+    @GetMapping(value = "/search")
+    @SuppressWarnings("unchecked")
+    public List<Owner> searchByLastName(@RequestParam("lastName") String lastName) {
+        String sql = "SELECT * FROM owners WHERE last_name = '" + lastName + "'";
+        return entityManager.createNativeQuery(sql, Owner.class).getResultList();
+    }
+=======
+    @GetMapping(value = "/search")
+    public List<Owner> searchByLastName(@RequestParam("lastName") String lastName) {
+        return ownerRepository.findByLastName(lastName);
+    }
+>>>>>>> REPLACE
+```

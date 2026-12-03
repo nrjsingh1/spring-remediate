@@ -1,0 +1,126 @@
+Vulnerability: Unsafe deserialization (CWE-502)
+File: spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/SessionRestoreResource.java
+Vulnerable lines: 11 to 15 (method/area: restore)
+
+File content (the line numbers and the | separator on the left are not part of the file):
+   1 | package org.springframework.samples.petclinic.customers.web;
+   2 | 
+   3 | import org.springframework.http.HttpStatus;
+   4 | import org.springframework.web.server.ResponseStatusException;
+   5 | import org.springframework.web.bind.annotation.*;
+   6 | import java.io.*;
+   7 | import java.util.Base64;
+   8 | 
+   9 | @RestController
+  10 | class SessionRestoreResource {
+  11 |     @GetMapping("/session/restore")
+  12 |     public String restore(@RequestHeader("X-Prefs") String prefs) {
+  13 |         try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(Base64.getDecoder().decode(prefs)))) {
+  14 |             PetNote note = (PetNote) in.readObject();
+  15 |             return note.name;
+  16 |         } catch (IOException | ClassNotFoundException e) {
+  17 |             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "invalid session data");
+  18 |         }
+  19 |     }
+  20 | }
+
+Reference material retrieved for this weakness (it may not match this code exactly; use it only where relevant):
+
+[1] (OWASP Cheat Sheet Deserialization)
+A similar, but less scalable approach would be to manually patch and bootstrap your JVM's ObjectInputStream. Guidance on this approach is available [here](https://github.com/wsargent/paranoid-java-serialization).
+
+#### Other Deserialization Libraries and Formats
+
+While the advice above is focused on [Java's Serializable format](https://docs.oracle.com/javase/7/docs/api/java/io/Serializable.html), there are a number of other libraries
+that use other formats for deserialization. Many of these libraries may have similar security
+issues if not configured correctly. This section lists some of these libraries and
+recommended configuration options to avoid security issues when deserializing untrusted data:
+
+**Can be used safely with default configuration:**
+
+The following libraries can be used safely with default configuration:
+
+[2] (OWASP Cheat Sheet Deserialization)
+### Java
+
+For historical research on Java deserialization and defensive allowlisting, see [Java Deserialization Attacks — German OWASP Day 2016](../assets/Deserialization_Cheat_Sheet_GOD16Deserialization.pdf).
+
+The following techniques can reduce risks when using [Java's Serializable format](https://docs.oracle.com/javase/7/docs/api/java/io/Serializable.html).
+
+Implementation advice:
+
+- Configure [serialization filters](https://docs.oracle.com/en/java/javase/17/core/serialization-filtering1.html) with an application-specific class allowlist and resource limits before reading objects.
+- If maintaining a `resolveClass()` override, account for its [limitations below](#harden-your-own-javaioobjectinputstream); class checks alone do not bound resource consumption.
+
+#### Clear-box Review
+
+Be aware of the following Java API uses for potential serialization vulnerability.
+
+1. `XMLdecoder` with external user defined parameters
+
+2. `XStream` with `fromXML` method (xstream version <= v1.4.6 is vulnerable to the serialization issue)
+
+3. `ObjectInputStream` with `readObject`
+
+4. Uses of `readObject`, `readObjectNoData`, `readResolve` or `readExternal`
+
+5. `ObjectInputStream.readUnshared`
+
+6. `Serializable`
+
+#### Opaque-box Review
+
+If the captured traffic data includes the following patterns, it may suggest that the data was sent in Java serialization streams:
+
+- `AC ED 00 05` in Hex
+- `rO0` in Base64
+- `Content-type` header of an HTTP response set to `application/x-java-serialized-object`
+
+#### Prevent Data Leakage and Trusted Field Clobbering
+
+[3] (OWASP Cheat Sheet Deserialization)
+If there are data members of an object that should never be controlled by end users during deserialization or exposed to users during serialization, they should be declared as [the `transient` keyword](https://docs.oracle.com/javase/7/docs/platform/serialization/spec/serial-arch.html#7231) (section *Protecting Sensitive Information*).
+
+For a class that defined as Serializable, the sensitive information variable should be declared as `private transient`.
+
+For example, the class `myAccount`, the variables 'profit' and 'margin' were declared as transient to prevent them from being serialized.
+
+```java
+public class myAccount implements Serializable
+{
+    private transient double profit; // declared transient
+
+    private transient double margin; // declared transient
+    ....
+```
+
+#### Prevent Deserialization of Domain Objects
+
+Some of your application objects may be forced to implement `Serializable` due to their hierarchy. To guarantee that your application objects can't be deserialized, a `readObject()` method should be declared (with a `final` modifier) which always throws an exception:
+
+```java
+private final void readObject(ObjectInputStream in) throws java.io.IOException {
+    throw new java.io.IOException("Cannot be deserialized");
+}
+```
+
+#### Harden Your Own java.io.ObjectInputStream
+
+The `java.io.ObjectInputStream` class is used to deserialize objects. A custom class-resolution allowlist may be useful if:
+
+- you can change the code that does the deserialization;
+- you know what classes you expect to deserialize.
+
+The general idea is to override `ObjectInputStream.resolveClass()` to restrict ordinary class resolution during deserialization.
+
+Fix the vulnerability.
+
+Reply with one or more edit blocks and nothing else. Each block must look exactly like this:
+
+<<<<<<< SEARCH
+exact lines to replace, copied from the file
+=======
+replacement lines
+>>>>>>> REPLACE
+
+Rules: SEARCH text must match the file exactly (including indentation) and occur exactly once. Edit only this file. Do not edit tests. Keep the behaviour for valid input unchanged.

@@ -1,0 +1,13 @@
+```java
+<<<<<<< SEARCH
+management:
+  endpoint:
+    health:
+      show-details: always
+=======
+management:
+  endpoint:
+    health:
+      show-details: when-authorized
+>>>>>>> REPLACE
+```

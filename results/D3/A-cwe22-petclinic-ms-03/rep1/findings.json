@@ -1,0 +1,21 @@
+{
+ "case": "A-cwe22-petclinic-ms-03",
+ "config": "D3",
+ "rep": 1,
+ "cwe": "CWE-22",
+ "vulnerable": [
+  {
+   "cwe": 22,
+   "start": 13,
+   "end": 16,
+   "method": "download",
+   "reason": "User-supplied 'path' parameter is directly concatenated via BASE.resolve(path) without sanitization, leading to a path traversal vulnerability.",
+   "file": "spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/AttachmentResource.java"
+  }
+ ],
+ "fixed": [],
+ "calls": 8,
+ "cached_calls": 8,
+ "prompt_tokens": 16995,
+ "output_tokens": 93
+}

@@ -1,0 +1,8 @@
+```java
+<<<<<<< SEARCH
+            .formLogin(Customizer.withDefaults())
+            .csrf(csrf -> csrf.disable());
+=======
+            .formLogin(Customizer.withDefaults());
+>>>>>>> REPLACE
+```

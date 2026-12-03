@@ -1,0 +1,21 @@
+{
+ "case": "A-cwe200-petclinic-ms-02",
+ "config": "D2",
+ "rep": 0,
+ "cwe": "CWE-200",
+ "vulnerable": [
+  {
+   "cwe": 200,
+   "start": 1,
+   "end": 1,
+   "method": "management.endpoints.web.exposure.include",
+   "reason": "Exposing all Spring Boot Actuator endpoints via 'management.endpoints.web.exposure.include=*' can lead to sensitive information disclosure if not properly secured.",
+   "file": "spring-petclinic-vets-service/src/main/resources/application.properties"
+  }
+ ],
+ "fixed": [],
+ "calls": 18,
+ "cached_calls": 8,
+ "prompt_tokens": 38943,
+ "output_tokens": 114
+}

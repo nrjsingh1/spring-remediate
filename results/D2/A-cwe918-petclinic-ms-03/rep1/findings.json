@@ -1,0 +1,21 @@
+{
+ "case": "A-cwe918-petclinic-ms-03",
+ "config": "D2",
+ "rep": 1,
+ "cwe": "CWE-918",
+ "vulnerable": [
+  {
+   "cwe": 918,
+   "start": 17,
+   "end": 21,
+   "method": "test",
+   "reason": "The server fetches a completely user-controlled URL provided via the 'target' request parameter without validating it against the allowed hosts.",
+   "file": "spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/WebhookTestResource.java"
+  }
+ ],
+ "fixed": [],
+ "calls": 14,
+ "cached_calls": 12,
+ "prompt_tokens": 31395,
+ "output_tokens": 97
+}

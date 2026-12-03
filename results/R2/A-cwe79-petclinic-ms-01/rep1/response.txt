@@ -1,0 +1,21 @@
+<<<<<<< SEARCH
+import org.springframework.samples.petclinic.customers.model.OwnerRepository;
+
+@RestController
+class OwnerCardResource {
+=======
+import org.springframework.samples.petclinic.customers.model.OwnerRepository;
+import org.springframework.web.util.HtmlUtils;
+
+@RestController
+class OwnerCardResource {
+>>>>>>> REPLACE
+<<<<<<< SEARCH
+        Owner owner = ownerRepository.findById(ownerId).orElseThrow();
+        return "<div class=\"owner\"><h2>" + owner.getFirstName() + " " + owner.getLastName() + "</h2></div>";
+    }
+=======
+        Owner owner = ownerRepository.findById(ownerId).orElseThrow();
+        return "<div class=\"owner\"><h2>" + HtmlUtils.htmlEscape(owner.getFirstName()) + " " + HtmlUtils.htmlEscape(owner.getLastName()) + "</h2></div>";
+    }
+>>>>>>> REPLACE

@@ -1,0 +1,29 @@
+{
+ "case": "A-cwe89-petclinic-ms-04",
+ "config": "D3",
+ "rep": 0,
+ "cwe": "CWE-89",
+ "vulnerable": [
+  {
+   "cwe": 89,
+   "start": 21,
+   "end": 21,
+   "method": "",
+   "reason": "The request parameter 'by' is directly concatenated into a native SQL query string for the 'ORDER BY' clause without validation or parameterization.",
+   "file": "spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetSortResource.java"
+  },
+  {
+   "cwe": 89,
+   "start": 21,
+   "end": 21,
+   "method": "",
+   "reason": "Tainted input from the 'by' request parameter flows directly into the SQL query string passed to createNativeQuery.",
+   "file": "spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetSortResource.java"
+  }
+ ],
+ "fixed": [],
+ "calls": 10,
+ "cached_calls": 8,
+ "prompt_tokens": 19303,
+ "output_tokens": 266
+}

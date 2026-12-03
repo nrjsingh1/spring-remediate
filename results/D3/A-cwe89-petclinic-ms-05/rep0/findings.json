@@ -1,0 +1,29 @@
+{
+ "case": "A-cwe89-petclinic-ms-05",
+ "config": "D3",
+ "rep": 0,
+ "cwe": "CWE-89",
+ "vulnerable": [
+  {
+   "cwe": 89,
+   "start": 91,
+   "end": 91,
+   "method": "",
+   "reason": "The city request parameter is concatenated directly into the SQL string via String.format, leading to SQL injection.",
+   "file": "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/OwnerResource.java"
+  },
+  {
+   "cwe": 89,
+   "start": 92,
+   "end": 92,
+   "method": "",
+   "reason": "The native query is constructed using a formatted string containing untrusted input without parameterization.",
+   "file": "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/OwnerResource.java"
+  }
+ ],
+ "fixed": [],
+ "calls": 8,
+ "cached_calls": 7,
+ "prompt_tokens": 18660,
+ "output_tokens": 128
+}

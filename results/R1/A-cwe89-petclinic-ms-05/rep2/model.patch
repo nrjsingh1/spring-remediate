@@ -1,0 +1,16 @@
+diff --git a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/OwnerResource.java b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/OwnerResource.java
+index c54dbca..6c78cc1 100644
+--- a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/OwnerResource.java
++++ b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/OwnerResource.java
+@@ -88,8 +88,9 @@ class OwnerResource {
+     @GetMapping(value = "/by-city")
+     @SuppressWarnings("unchecked")
+     public List<Owner> findByCity(@RequestParam("city") String city) {
+-        String query = String.format("SELECT * FROM owners WHERE city = '%s'", city);
+-        return entityManager.createNativeQuery(query, Owner.class).getResultList();
++        return entityManager.createNativeQuery("SELECT * FROM owners WHERE city = ?", Owner.class)
++                .setParameter(1, city)
++                .getResultList();
+     }
+ 
+     /**

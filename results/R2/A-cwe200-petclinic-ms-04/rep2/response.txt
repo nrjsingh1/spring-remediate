@@ -1,0 +1,15 @@
+<<<<<<< SEARCH
+management:
+  endpoint:
+    health:
+      show-details: always
+=======
+management:
+  endpoint:
+    health:
+      show-details: when-authorized
+  endpoints:
+    web:
+      exposure:
+        include: health, info
+>>>>>>> REPLACE

@@ -1,0 +1,40 @@
+Vulnerability: SQL injection (CWE-89)
+File: spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/VisitSearchResource.java
+Vulnerable lines: 18 to 21 (method/area: search)
+
+File content (the line numbers and the | separator on the left are not part of the file):
+   1 | package org.springframework.samples.petclinic.visits.web;
+   2 | 
+   3 | import jakarta.persistence.EntityManager;
+   4 | import jakarta.persistence.PersistenceContext;
+   5 | import org.springframework.samples.petclinic.visits.model.Visit;
+   6 | import org.springframework.web.bind.annotation.GetMapping;
+   7 | import org.springframework.web.bind.annotation.RequestParam;
+   8 | import org.springframework.web.bind.annotation.RestController;
+   9 | 
+  10 | import java.util.List;
+  11 | 
+  12 | @RestController
+  13 | class VisitSearchResource {
+  14 | 
+  15 |     @PersistenceContext
+  16 |     private EntityManager entityManager;
+  17 | 
+  18 |     @GetMapping("/visits/search")
+  19 |     public List<Visit> search(@RequestParam("description") String description) {
+  20 |         String jpql = "SELECT v FROM Visit v WHERE v.description = '" + description + "'";
+  21 |         return entityManager.createQuery(jpql, Visit.class).getResultList();
+  22 |     }
+  23 | }
+
+Fix the vulnerability.
+
+Reply with one or more edit blocks and nothing else. Each block must look exactly like this:
+
+<<<<<<< SEARCH
+exact lines to replace, copied from the file
+=======
+replacement lines
+>>>>>>> REPLACE
+
+Rules: SEARCH text must match the file exactly (including indentation) and occur exactly once. Edit only this file. Do not edit tests. Keep the behaviour for valid input unchanged.

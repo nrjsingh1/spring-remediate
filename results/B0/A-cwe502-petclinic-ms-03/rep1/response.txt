@@ -1,0 +1,8 @@
+<<<<<<< SEARCH
+        LoaderOptions options = new LoaderOptions();
+        options.setTagInspector(tag -> true);
+        Object data = new Yaml(new Constructor(Object.class, options)).load(body);
+=======
+        Yaml yaml = new Yaml();
+        Object data = yaml.load(body);
+>>>>>>> REPLACE

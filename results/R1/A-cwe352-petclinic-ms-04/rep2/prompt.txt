@@ -1,0 +1,107 @@
+Vulnerability: CSRF protection disabled (CWE-352)
+File: spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/config/SecurityConfig.java
+Vulnerable lines: 14 to 17 (method/area: filterChain)
+
+File content (the line numbers and the | separator on the left are not part of the file):
+   1 | package org.springframework.samples.petclinic.customers.config;
+   2 | 
+   3 | import org.springframework.context.annotation.Bean;
+   4 | import org.springframework.context.annotation.Configuration;
+   5 | import org.springframework.security.config.Customizer;
+   6 | import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+   7 | import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+   8 | import org.springframework.security.web.SecurityFilterChain;
+   9 | 
+  10 | @Configuration
+  11 | @EnableWebSecurity
+  12 | class SecurityConfig {
+  13 |     @Bean
+  14 |     SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+  15 |         http.authorizeHttpRequests(auth -> auth.requestMatchers("/webhooks/**").permitAll().anyRequest().authenticated())
+  16 |             .formLogin(Customizer.withDefaults())
+  17 |             .csrf(csrf -> csrf.ignoringRequestMatchers("/webhooks/**", "/owners/**"));
+  18 |         return http.build();
+  19 |     }
+  20 | }
+
+Reference material retrieved for this weakness (it may not match this code exactly; use it only where relevant):
+
+[1] (Spring docs security_csrf.adoc)
+// FIXME: Add links to Servlet and WebFlux support
+
+[[csrf]]
+= Cross Site Request Forgery (CSRF)
+
+Spring provides comprehensive support for protecting against https://en.wikipedia.org/wiki/Cross-site_request_forgery[Cross Site Request Forgery (CSRF)] attacks.
+In the following sections, we explore:
+
+* <<csrf-explained>>
+* <<csrf-protection>>
+* <<csrf-considerations>>
+
+// FIXME: Add WebFlux csrf documentation (the link below is broken)
+[NOTE]
+====
+This portion of the documentation discusses the general topic of CSRF protection.
+See the relevant sections for specific information on CSRF protection for xref:servlet/exploits/csrf.adoc#servlet-csrf[servlet] and xref:reactive/exploits/csrf.adoc#webflux-csrf[WebFlux] based applications.
+====
+
+[[csrf-explained]]
+
+[2] (Spring docs security_csrf.adoc)
+==== HiddenHttpMethodFilter
+Some applications can use a form parameter to override the HTTP method.
+For example, the following form can treat the HTTP method as a `delete` rather than a `post`.
+
+.CSRF Hidden HTTP Method Form
+[source,html]
+----
+<form action="/process"
+	method="post">
+	<!-- ... -->
+	<input type="hidden"
+		name="_method"
+		value="delete"/>
+</form>
+----
+
+
+Overriding the HTTP method occurs in a filter.
+That filter must be placed before Spring Security's support.
+Note that overriding happens only on a `post`, so this is actually unlikely to cause any real problems.
+However, it is still best practice to ensure that it is placed before Spring Security's filters.
+
+[3] (Spring docs security_csrf.adoc)
+=== Multipart (file upload)
+
+Protecting multipart requests (file uploads) from CSRF attacks causes a https://en.wikipedia.org/wiki/Chicken_or_the_egg[chicken or the egg] problem.
+To prevent a CSRF attack from occurring, the body of the HTTP request must be read to obtain the actual CSRF token.
+However, reading the body means that the file is uploaded, which means an external site can upload a file.
+
+There are three options to using CSRF protection with multipart/form-data:
+
+* <<csrf-considerations-multipart-header,Include CSRF Token in an HTTP Request Header>>
+* <<csrf-considerations-multipart-body,Place CSRF Token in the Body>>
+* <<csrf-considerations-multipart-url,Place CSRF Token in the URL>>
+
+Each option has its trade-offs.
+
+[NOTE]
+====
+Before you integrate Spring Security's CSRF protection with multipart file upload, you should first ensure that you can upload without the CSRF protection.
+More information about using multipart forms with Spring, see the {spring-framework-reference-url}web/webmvc/mvc-servlet/multipart.html[Multipart Resolver] section of the Spring reference and the {spring-framework-api-url}org/springframework/web/multipart/support/MultipartFilter.html[`MultipartFilter` Javadoc].
+====
+
+[[csrf-considerations-multipart-header]]
+
+Fix the vulnerability.
+
+Reply with one or more edit blocks and nothing else. Each block must look exactly like this:
+
+<<<<<<< SEARCH
+exact lines to replace, copied from the file
+=======
+replacement lines
+>>>>>>> REPLACE
+
+Rules: SEARCH text must match the file exactly (including indentation) and occur exactly once. Edit only this file. Do not edit tests. Keep the behaviour for valid input unchanged.

@@ -1,0 +1,21 @@
+{
+ "case": "A-cwe22-petclinic-ms-04",
+ "config": "D2",
+ "rep": 2,
+ "cwe": "CWE-22",
+ "vulnerable": [
+  {
+   "cwe": 22,
+   "start": 12,
+   "end": 16,
+   "method": "save",
+   "reason": "The file parameter from the user input is directly resolved against the base directory without sanitization, leading to a path traversal vulnerability.",
+   "file": "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/UploadResource.java"
+  }
+ ],
+ "fixed": [],
+ "calls": 34,
+ "cached_calls": 32,
+ "prompt_tokens": 75567,
+ "output_tokens": 116
+}

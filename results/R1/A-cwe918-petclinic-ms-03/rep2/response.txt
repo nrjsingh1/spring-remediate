@@ -1,0 +1,19 @@
+```java
+<<<<<<< SEARCH
+    @PostMapping("/webhooks/test")
+    public String test(@RequestParam("target") String target) throws IOException, InterruptedException {
+        HttpRequest request = HttpRequest.newBuilder(URI.create(target)).POST(HttpRequest.BodyPublishers.noBody()).build();
+        return HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString()).body();
+    }
+=======
+    @PostMapping("/webhooks/test")
+    public String test(@RequestParam("target") String target) throws IOException, InterruptedException {
+        URI uri = URI.create(target);
+        if (uri.getHost() == null || !allowedHosts.contains(uri.getHost())) {
+            throw new IllegalArgumentException("Target host not allowed");
+        }
+        HttpRequest request = HttpRequest.newBuilder(uri).POST(HttpRequest.BodyPublishers.noBody()).build();
+        return HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString()).body();
+    }
+>>>>>>> REPLACE
+```

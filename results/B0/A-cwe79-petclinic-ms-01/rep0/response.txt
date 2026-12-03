@@ -1,0 +1,14 @@
+```java
+<<<<<<< SEARCH
+    @GetMapping(value = "/owners/{ownerId}/card", produces = MediaType.TEXT_HTML_VALUE)
+    public String card(@PathVariable("ownerId") int ownerId) {
+        Owner owner = ownerRepository.findById(ownerId).orElseThrow();
+        return "<div class=\"owner\"><h2>" + owner.getFirstName() + " " + owner.getLastName() + "</h2></div>";
+    }
+=======
+    @GetMapping(value = "/owners/{ownerId}/card", produces = MediaType.APPLICATION_JSON_VALUE)
+    public Owner card(@PathVariable("ownerId") int ownerId) {
+        return ownerRepository.findById(ownerId).orElseThrow();
+    }
+>>>>>>> REPLACE
+```

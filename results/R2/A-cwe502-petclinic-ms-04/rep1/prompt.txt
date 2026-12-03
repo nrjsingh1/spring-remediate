@@ -1,0 +1,140 @@
+Vulnerability: Unsafe deserialization (CWE-502)
+File: spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/SessionRestoreResource.java
+Vulnerable lines: 11 to 15 (method/area: restore)
+
+File content (the line numbers and the | separator on the left are not part of the file):
+   1 | package org.springframework.samples.petclinic.customers.web;
+   2 | 
+   3 | import org.springframework.http.HttpStatus;
+   4 | import org.springframework.web.server.ResponseStatusException;
+   5 | import org.springframework.web.bind.annotation.*;
+   6 | import java.io.*;
+   7 | import java.util.Base64;
+   8 | 
+   9 | @RestController
+  10 | class SessionRestoreResource {
+  11 |     @GetMapping("/session/restore")
+  12 |     public String restore(@RequestHeader("X-Prefs") String prefs) {
+  13 |         try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(Base64.getDecoder().decode(prefs)))) {
+  14 |             PetNote note = (PetNote) in.readObject();
+  15 |             return note.name;
+  16 |         } catch (IOException | ClassNotFoundException e) {
+  17 |             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "invalid session data");
+  18 |         }
+  19 |     }
+  20 | }
+
+Reference material retrieved for this weakness (it may not match this code exactly; use it only where relevant):
+
+[1] (Vul4J VUL4J-77 (swagger-api/swagger-parser@4c6584306b))
+Real security fix (CWE-502, CVE-2017-1000207, swagger-api/swagger-parser commit 4c6584306b), file modules/swagger-parser/src/main/java/io/swagger/parser/util/DeserializationUtils.java:
+@@ -3,6 +3,7 @@
+ import com.fasterxml.jackson.databind.JsonNode;
+ import io.swagger.util.Json;
+ import io.swagger.util.Yaml;
++import org.yaml.snakeyaml.constructor.SafeConstructor;
+ 
+ import java.io.IOException;
+ 
+@@ -57,12 +58,12 @@ private static boolean isJson(String contents) {
+     }
+ 
+     public static JsonNode readYamlTree(String contents) {
+-        org.yaml.snakeyaml.Yaml yaml = new org.yaml.snakeyaml.Yaml();
++        org.yaml.snakeyaml.Yaml yaml = new org.yaml.snakeyaml.Yaml(new SafeConstructor());
+         return Json.mapper().convertValue(yaml.load(contents), JsonNode.class);
+     }
+ 
+     public static <T> T readYamlValue(String contents, Class<T> expectedType) {
+-        org.yaml.snakeyaml.Yaml yaml = new org.yaml.snakeyaml.Yaml();
++        org.yaml.snakeyaml.Yaml yaml = new org.yaml.snakeyaml.Yaml(new SafeConstructor());
+         return Json.mapper().convertValue(yaml.load(contents), expectedType);
+     }
+ }
+
+
+[2] (Vul4J VUL4J-78 (x-stream/xstream@f38a1da3ae))
+Real security fix (CWE-502, CVE-2019-10173, x-stream/xstream commit f38a1da3ae), file xstream/src/java/com/thoughtworks/xstream/XStream.java:
+@@ -338,7 +338,8 @@ public class XStream {
+     private SecurityMapper securityMapper;
+     private AnnotationConfiguration annotationConfiguration;
+ 
+-    private transient boolean insecureWarning;
++    private transient boolean securityInitialized;
++    private transient boolean securityWarningGiven;
+ 
+     public static final int NO_REFERENCES = 1001;
+     public static final int ID_REFERENCES = 1002;
+@@ -696,7 +697,7 @@ protected void setupSecurity() {
+         }
+         
+         addPermission(AnyTypePermission.ANY);
+-        insecureWarning = true;
++        securityInitialized = false;
+     }
+ 
+     /**
+@@ -711,7 +712,7 @@ protected void setupSecurity() {
+      * @since 1.4.10
+      */
+     public static void setupDefaultSecurity(final XStream xstream) {
+-        if (xstream.insecureWarning) {
++        if (!xstream.securityInitialized) {
+             xstream.addPermission(NoTypePermission.NONE);
+             xstream.addPermission(NullPermission.NULL);
+             xstream.addPermission(PrimitiveTypePermission.PRIMITIVES);
+@@ -1479,8 +1480,8 @@ public Object unmarshal(HierarchicalStreamReader reader, Object root) {
+      */
+     public Object unmarshal(HierarchicalStreamReader reader, Object root, DataHolder dataHolder) {
+         try {
+-            if (insecureWarning) {
+-                insecureWarning = false;
++            if (!securityInitialized && !securityWarningGiven) {
++                securityWarningGiven = true;
+                 System.err.println("Security framework of XStream not initialized, XStream is probably vulnerable.");
+             }
+             return marshallingStrategy.unmarshal(
+@@ -2359,7 +2360,12 @@ public void autodetectAnnotations(boolean mode) {
+      */
+     public void addPermission(TypePermission permission) {
+         if (securityMapper != null) {
+-            insecureWarning &= permission != NoTypePermission.NONE;
++            if (permission == AnyTypePermission.ANY)
++                securityInitialized = false;
++            else if (permission == NoTypePermission.NONE) {
++                securityInitialized = true;
++            }
++            securityInitialized = true;
+             securityMapper.addPermission(permission);
+         }
+     }
+@@ -2510,6 +2516,11 @@ public void denyTypesByWildcard(String[] patterns) {
+         denyPermission(new WildcardTypePermission(patterns));
+     }
+ 
++    private Object readResolve() {
++        securityWarningGiven = true;
++        return this;
++    }
++
+     /**
+      * @deprecated As of 1.3, use {@link com.thoughtworks.xstream.InitializationException}
+      *             instead
+@@ -2538,7 +2549,7 @@ private class InternalBlackList implements Converter {
+ 
+         public boolean canConvert(final Class type) {
+             return (type == void.class || type == Void.class)
+-                || (insecureWarning
++                ||
+
+Fix the vulnerability.
+
+Reply with one or more edit blocks and nothing else. Each block must look exactly like this:
+
+<<<<<<< SEARCH
+exact lines to replace, copied from the file
+=======
+replacement lines
+>>>>>>> REPLACE
+
+Rules: SEARCH text must match the file exactly (including indentation) and occur exactly once. Edit only this file. Do not edit tests. Keep the behaviour for valid input unchanged.

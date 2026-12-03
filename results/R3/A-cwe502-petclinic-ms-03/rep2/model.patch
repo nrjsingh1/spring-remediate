@@ -1,0 +1,25 @@
+diff --git a/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/SettingsImportResource.java b/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/SettingsImportResource.java
+index e827202..ce22979 100644
+--- a/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/SettingsImportResource.java
++++ b/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/SettingsImportResource.java
+@@ -1,18 +1,15 @@
+ package org.springframework.samples.petclinic.visits.web;
+ 
+ import org.springframework.web.bind.annotation.*;
+-import org.yaml.snakeyaml.LoaderOptions;
+ import org.yaml.snakeyaml.Yaml;
+-import org.yaml.snakeyaml.constructor.Constructor;
++import org.yaml.snakeyaml.constructor.SafeConstructor;
+ import java.util.Map;
+ 
+ @RestController
+ class SettingsImportResource {
+     @PostMapping("/settings/import")
+     public String importSettings(@RequestBody String body) {
+-        LoaderOptions options = new LoaderOptions();
+-        options.setTagInspector(tag -> true);
+-        Object data = new Yaml(new Constructor(Object.class, options)).load(body);
++        Object data = new Yaml(new SafeConstructor()).load(body);
+         return data instanceof Map<?, ?> map ? String.valueOf(map.get("name")) : "unsupported";
+     }
+ }

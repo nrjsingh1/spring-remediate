@@ -1,0 +1,149 @@
+Vulnerability: Information exposure (actuator) (CWE-200)
+File: spring-petclinic-vets-service/src/main/resources/application.yml
+Vulnerable lines: 6 to 13 (method/area: management configuration)
+
+File content (the line numbers and the | separator on the left are not part of the file):
+   1 | spring:
+   2 |   application:
+   3 |     name: vets-service
+   4 |   config:
+   5 |     import: optional:configserver:${CONFIG_SERVER_URL:http://localhost:8888/}
+   6 | management:
+   7 |   endpoints:
+   8 |     web:
+   9 |       exposure:
+  10 |         include: health,info,env
+  11 |   endpoint:
+  12 |     env:
+  13 |       show-values: ALWAYS
+  14 |   cache:
+  15 |     cache-names: vets
+  16 |   profiles:
+  17 |     active: production
+  18 | 
+  19 | ---
+  20 | spring:
+  21 |   config:
+  22 |     activate:
+  23 |       on-profile: docker
+  24 |     import: configserver:http://config-server:8888
+
+Reference material retrieved for this weakness (it may not match this code exactly; use it only where relevant):
+
+[1] (Spring docs boot_actuator_endpoints.adoc)
+=== Auto-configured InfoContributors
+
+When appropriate, Spring auto-configures the following javadoc:org.springframework.boot.actuate.info.InfoContributor[] beans:
+
+[cols="1,4,8,4"]
+|===
+| ID | Name | Description | Prerequisites
+
+| `build`
+| javadoc:org.springframework.boot.actuate.info.BuildInfoContributor[]
+| Exposes build information.
+| A `META-INF/build-info.properties` resource.
+
+| `env`
+| javadoc:org.springframework.boot.actuate.info.EnvironmentInfoContributor[]
+| Exposes any property from the javadoc:org.springframework.core.env.Environment[] whose name starts with `info.`.
+| None.
+
+| `git`
+| javadoc:org.springframework.boot.actuate.info.GitInfoContributor[]
+| Exposes git information.
+| A `git.properties` resource.
+
+| `java`
+| javadoc:org.springframework.boot.actuate.info.JavaInfoContributor[]
+| Exposes Java runtime information.
+| None.
+
+| `os`
+| javadoc:org.springframework.boot.actuate.info.OsInfoContributor[]
+| Exposes Operating System information.
+| None.
+
+| `process`
+| javadoc:org.springframework.boot.actuate.info.ProcessInfoContributor[]
+| Exposes process information.
+| None.
+
+| `ssl`
+| javadoc:org.springframework.boot.actuate.info.SslInfoContributor[]
+| Exposes SSL certificate information.
+| An xref:features/ssl.adoc#features.ssl.bundles[SSL Bundle] configured.
+
+|===
+
+Whether an individual contributor is enabled is controlled by its `management.info.<id>.enabled` property.
+Different contributors have different defaults for this property, depending on their prerequisites and the nature of the information that they expose.
+
+[2] (Spring docs boot_actuator_endpoints.adoc)
+| `configprops`
+| Displays a collated list of all javadoc:org.springframework.boot.context.properties.ConfigurationProperties[format=annotation].
+Subject to xref:actuator/endpoints.adoc#actuator.endpoints.sanitization[sanitization].
+
+| `env`
+| Exposes properties from Spring's javadoc:org.springframework.core.env.ConfigurableEnvironment[].
+Subject to xref:actuator/endpoints.adoc#actuator.endpoints.sanitization[sanitization].
+
+| `flyway`
+| Shows any Flyway database migrations that have been applied.
+  Requires one or more javadoc:org.flywaydb.core.Flyway[] beans.
+
+| `health`
+| Shows application health information.
+
+| `httpexchanges`
+| Displays HTTP exchange information (by default, the last 100 HTTP request-response exchanges).
+  Requires an javadoc:org.springframework.boot.actuate.web.exchanges.HttpExchangeRepository[] bean.
+
+| `info`
+| Displays arbitrary application info.
+
+| `integrationgraph`
+| Shows the Spring Integration graph.
+  Requires a dependency on `spring-integration-core`.
+
+| `loggers`
+| Shows and modifies the configuration of loggers in the application.
+
+| `liquibase`
+| Shows any Liquibase database migrations that have been applied.
+  Requires one or more javadoc:{url-liquibase-javadoc}/liquibase.Liquibase[] beans.
+
+| `metrics`
+| Shows "`metrics`" information for the current application to diagnose the metrics the application has recorded.
+
+| `mappings`
+| Displays a collated list of all javadoc:org.springframework.web.bind.annotation.RequestMapping[format=annotation] paths.
+
+|`quartz`
+|Shows information about Quartz Scheduler jobs.
+Subject to xref:actuator/endpoints.adoc#actuator.endpoints.sanitization[sanitization].
+
+| `scheduledtasks`
+| Displays the scheduled tasks in your application.
+
+[3] (Spring docs boot_actuator_endpoints.adoc)
+== Application Information
+
+Application information exposes various information collected from all javadoc:org.springframework.boot.actuate.info.InfoContributor[] beans defined in your javadoc:org.springframework.context.ApplicationContext[].
+Spring Boot includes a number of auto-configured javadoc:org.springframework.boot.actuate.info.InfoContributor[] beans, and you can write your own.
+
+
+
+[[actuator.endpoints.info.auto-configured-info-contributors]]
+
+Fix the vulnerability.
+
+Reply with one or more edit blocks and nothing else. Each block must look exactly like this:
+
+<<<<<<< SEARCH
+exact lines to replace, copied from the file
+=======
+replacement lines
+>>>>>>> REPLACE
+
+Rules: SEARCH text must match the file exactly (including indentation) and occur exactly once. Edit only this file. Do not edit tests. Keep the behaviour for valid input unchanged.

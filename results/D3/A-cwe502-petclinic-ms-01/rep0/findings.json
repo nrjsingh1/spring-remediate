@@ -1,0 +1,21 @@
+{
+ "case": "A-cwe502-petclinic-ms-01",
+ "config": "D3",
+ "rep": 0,
+ "cwe": "CWE-502",
+ "vulnerable": [
+  {
+   "cwe": 502,
+   "start": 12,
+   "end": 12,
+   "method": "",
+   "reason": "The code deserializes untrusted raw byte array data using standard Java ObjectInputStream without any input validation, class filtering, or allowlisting.",
+   "file": "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/NoteImportResource.java"
+  }
+ ],
+ "fixed": [],
+ "calls": 10,
+ "cached_calls": 8,
+ "prompt_tokens": 21210,
+ "output_tokens": 153
+}

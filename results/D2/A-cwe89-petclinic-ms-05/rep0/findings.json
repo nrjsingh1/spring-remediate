@@ -1,0 +1,21 @@
+{
+ "case": "A-cwe89-petclinic-ms-05",
+ "config": "D2",
+ "rep": 0,
+ "cwe": "CWE-89",
+ "vulnerable": [
+  {
+   "cwe": 89,
+   "start": 90,
+   "end": 93,
+   "method": "findByCity",
+   "reason": "User input from the 'city' request parameter is directly concatenated into a native SQL query string, leading to SQL injection.",
+   "file": "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/OwnerResource.java"
+  }
+ ],
+ "fixed": [],
+ "calls": 32,
+ "cached_calls": 29,
+ "prompt_tokens": 72500,
+ "output_tokens": 114
+}

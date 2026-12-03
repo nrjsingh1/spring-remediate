@@ -1,0 +1,12 @@
+{
+ "case": "A-cwe352-petclinic-ms-05",
+ "config": "D2",
+ "rep": 0,
+ "cwe": "CWE-352",
+ "vulnerable": [],
+ "fixed": [],
+ "calls": 20,
+ "cached_calls": 18,
+ "prompt_tokens": 41430,
+ "output_tokens": 20
+}

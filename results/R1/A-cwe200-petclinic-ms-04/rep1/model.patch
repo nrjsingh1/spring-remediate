@@ -1,0 +1,17 @@
+diff --git a/spring-petclinic-customers-service/src/main/resources/application.yml b/spring-petclinic-customers-service/src/main/resources/application.yml
+index 4ff9946..79f62fe 100644
+--- a/spring-petclinic-customers-service/src/main/resources/application.yml
++++ b/spring-petclinic-customers-service/src/main/resources/application.yml
+@@ -6,7 +6,11 @@ spring:
+ management:
+   endpoint:
+     health:
+-      show-details: always
++      show-details: ${MANAGEMENT_ENDPOINT_HEALTH_SHOW_DETAILS:when-authorized}
++  endpoints:
++    web:
++      exposure:
++        include: health,info
+ 
+ 
+ ---

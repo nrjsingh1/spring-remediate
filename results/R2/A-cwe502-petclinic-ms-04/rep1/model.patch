@@ -1,0 +1,29 @@
+diff --git a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/SessionRestoreResource.java b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/SessionRestoreResource.java
+index ac6aa64..c9349f0 100644
+--- a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/SessionRestoreResource.java
++++ b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/SessionRestoreResource.java
+@@ -3,17 +3,21 @@ package org.springframework.samples.petclinic.customers.web;
+ import org.springframework.http.HttpStatus;
+ import org.springframework.web.server.ResponseStatusException;
+ import org.springframework.web.bind.annotation.*;
++import com.fasterxml.jackson.databind.ObjectMapper;
+ import java.io.*;
+ import java.util.Base64;
++import java.nio.charset.StandardCharsets;
+ 
+ @RestController
+ class SessionRestoreResource {
+     @GetMapping("/session/restore")
+     public String restore(@RequestHeader("X-Prefs") String prefs) {
+-        try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(Base64.getDecoder().decode(prefs)))) {
+-            PetNote note = (PetNote) in.readObject();
++        try {
++            byte[] decoded = Base64.getDecoder().decode(prefs);
++            ObjectMapper mapper = new ObjectMapper();
++            PetNote note = mapper.readValue(new String(decoded, StandardCharsets.UTF_8), PetNote.class);
+             return note.name;
+-        } catch (IOException | ClassNotFoundException e) {
++        } catch (IOException e) {
+             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "invalid session data");
+         }
+     }

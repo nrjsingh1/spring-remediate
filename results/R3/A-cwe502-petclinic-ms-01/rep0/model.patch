@@ -1,0 +1,22 @@
+diff --git a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/NoteImportResource.java b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/NoteImportResource.java
+index 4747c3a..20618e6 100644
+--- a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/NoteImportResource.java
++++ b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/NoteImportResource.java
+@@ -4,12 +4,16 @@ import org.springframework.http.HttpStatus;
+ import org.springframework.web.server.ResponseStatusException;
+ import org.springframework.web.bind.annotation.*;
+ import java.io.*;
++import java.io.ObjectInputFilter;
+ 
+ @RestController
+ class NoteImportResource {
+     @PostMapping("/notes/import")
+     public String importNote(@RequestBody byte[] data) {
+-        try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(data))) {
++        try (ByteArrayInputStream bais = new ByteArrayInputStream(data);
++             ObjectInputStream in = new ObjectInputStream(bais)) {
++            ObjectInputFilter filter = ObjectInputFilter.Config.createFilter("org.springframework.samples.petclinic.customers.web.PetNote;!*");
++            in.setObjectInputFilter(filter);
+             PetNote note = (PetNote) in.readObject();
+             return note.name;
+         } catch (IOException | ClassNotFoundException e) {

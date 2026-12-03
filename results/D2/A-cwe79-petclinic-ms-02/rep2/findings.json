@@ -1,0 +1,21 @@
+{
+ "case": "A-cwe79-petclinic-ms-02",
+ "config": "D2",
+ "rep": 2,
+ "cwe": "CWE-79",
+ "vulnerable": [
+  {
+   "cwe": 79,
+   "start": 9,
+   "end": 11,
+   "method": "page",
+   "reason": "User-supplied parameter 'q' is directly concatenated into an HTML response without escaping, leading to Reflected Cross-Site Scripting (XSS).",
+   "file": "spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetSearchPageResource.java"
+  }
+ ],
+ "fixed": [],
+ "calls": 18,
+ "cached_calls": 16,
+ "prompt_tokens": 38240,
+ "output_tokens": 104
+}

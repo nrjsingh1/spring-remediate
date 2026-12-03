@@ -1,0 +1,12 @@
+<<<<<<< SEARCH
+    @GetMapping(value = org.springframework.http.MediaType.TEXT_HTML_VALUE, produces = org.springframework.http.MediaType.TEXT_HTML_VALUE)
+    public String page(@RequestParam("q") String q) {
+        return "<h1>Results for " + q + "</h1>";
+    }
+=======
+    @GetMapping(value = "/vets/search-page", produces = MediaType.TEXT_HTML_VALUE)
+    public String page(@RequestParam("q") String q) {
+        String safeQ = org.springframework.web.util.HtmlUtils.htmlEscape(q);
+        return "<h1>Results for " + safeQ + "</h1>";
+    }
+>>>>>>> REPLACE

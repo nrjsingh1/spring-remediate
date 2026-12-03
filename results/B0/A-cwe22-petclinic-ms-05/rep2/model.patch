@@ -1,0 +1,17 @@
+diff --git a/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetTemplateResource.java b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetTemplateResource.java
+index e39319d..405f7c9 100644
+--- a/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetTemplateResource.java
++++ b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetTemplateResource.java
+@@ -10,6 +10,11 @@ class VetTemplateResource {
+ 
+     @GetMapping("/vets/templates")
+     public String template(@RequestParam("name") String name) throws IOException {
+-        return Files.readString(Path.of(DIR, name + ".txt"));
++        Path basePath = Path.of(DIR).normalize();
++        Path resolvedPath = basePath.resolve(name + ".txt").normalize();
++        if (!resolvedPath.startsWith(basePath)) {
++            throw new IllegalArgumentException("Invalid template name");
++        }
++        return Files.readString(resolvedPath);
+     }
+ }

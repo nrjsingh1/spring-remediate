@@ -1,0 +1,24 @@
+diff --git a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/UrlFetchResource.java b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/UrlFetchResource.java
+index bcbba69..6e32678 100644
+--- a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/UrlFetchResource.java
++++ b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/UrlFetchResource.java
+@@ -3,6 +3,7 @@ package org.springframework.samples.petclinic.customers.web;
+ import org.springframework.beans.factory.annotation.Value;
+ import org.springframework.web.bind.annotation.*;
+ import org.springframework.web.client.RestTemplate;
++import java.net.URI;
+ import java.util.List;
+ 
+ @RestController
+@@ -14,6 +15,10 @@ class UrlFetchResource {
+ 
+     @GetMapping("/fetch")
+     public String fetch(@RequestParam("url") String url) {
+-        return restTemplate.getForObject(url, String.class);
++        URI uri = URI.create(url);
++        if (!allowedHosts.contains(uri.getHost())) {
++            throw new IllegalArgumentException("Host not allowed");
++        }
++        return restTemplate.getForObject(uri, String.class);
+     }
+ }

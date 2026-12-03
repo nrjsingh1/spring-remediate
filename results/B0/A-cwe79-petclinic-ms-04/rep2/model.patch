@@ -1,0 +1,19 @@
+diff --git a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/PetLookupResource.java b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/PetLookupResource.java
+index 87cf9ec..d43dacd 100644
+--- a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/PetLookupResource.java
++++ b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/PetLookupResource.java
+@@ -4,11 +4,13 @@ import org.springframework.http.HttpStatus;
+ import org.springframework.http.MediaType;
+ import org.springframework.http.ResponseEntity;
+ import org.springframework.web.bind.annotation.*;
++import org.springframework.web.util.HtmlUtils;
+ 
+ @RestController
+ class PetLookupResource {
+     @GetMapping(value = "/pets/lookup", produces = MediaType.TEXT_HTML_VALUE)
+     public ResponseEntity<String> lookup(@RequestParam("name") String name) {
+-        return ResponseEntity.status(HttpStatus.NOT_FOUND).body("<p>Pet " + name + " not found</p>");
++        String safeName = HtmlUtils.htmlEscape(name);
++        return ResponseEntity.status(HttpStatus.NOT_FOUND).body("<p>Pet " + safeName + " not found</p>");
+     }
+ }

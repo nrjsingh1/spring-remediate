@@ -1,0 +1,5 @@
+<<<<<<< SEARCH
+            .csrf(csrf -> csrf.ignoringRequestMatchers("/webhooks/**", "/owners/**"));
+=======
+            .csrf(csrf -> csrf.ignoringRequestMatchers("/webhooks/**"));
+>>>>>>> REPLACE

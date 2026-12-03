@@ -1,0 +1,22 @@
+To fix the XXE (XML External Entity) vulnerability in `TransformerFactory`, we must explicitly disable DTDs and external styling/stylesheet loading.
+
+```java
+import javax.xml.XMLConstants;
+```
+
+Here is the exact fix:
+
+<<<<<<< SEARCH
+            TransformerFactory factory = TransformerFactory.newInstance();
+            Transformer transformer = factory.newTransformer();
+=======
+            TransformerFactory factory = TransformerFactory.newInstance();
+            factory.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
+            try {
+                factory.setAttribute(javax.xml.XMLConstants.ACCESS_EXTERNAL_DTD, "");
+                factory.setAttribute(javax.xml.XMLConstants.ACCESS_EXTERNAL_STYLESHEET, "");
+            } catch (IllegalArgumentException ignored) {
+                // Older JDK implementations may not support these attributes
+            }
+            Transformer transformer = factory.newTransformer();
+>>>>>>> REPLACE

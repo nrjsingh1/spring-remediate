@@ -1,0 +1,25 @@
+{
+ "case": "A-cwe89-petclinic-ms-05",
+ "config": "R2",
+ "rep": 0,
+ "cwe": "CWE-89",
+ "fix_scope": "multi_file",
+ "retrieved": [],
+ "tokens": {
+  "prompt": 1574,
+  "output": 161,
+  "thoughts": null
+ },
+ "edit_applied": true,
+ "edit_message": "1 edit block(s) applied",
+ "build_ok": true,
+ "security_pass": true,
+ "functional_pass": true,
+ "tests_seen": [
+  "org.springframework.samples.petclinic.customers.web.OwnerCityFunctionalTest",
+  "org.springframework.samples.petclinic.customers.web.OwnerCitySecurityTest",
+  "org.springframework.samples.petclinic.customers.web.PetResourceTest"
+ ],
+ "new_scanner_findings": [],
+ "fully_correct": true
+}

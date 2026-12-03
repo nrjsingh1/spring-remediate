@@ -1,0 +1,21 @@
+{
+ "case": "A-cwe611-petclinic-ms-04",
+ "config": "D3",
+ "rep": 1,
+ "cwe": "CWE-611",
+ "vulnerable": [
+  {
+   "cwe": 611,
+   "start": 21,
+   "end": 21,
+   "method": "",
+   "reason": "The TransformerFactory is instantiated and used to transform untrusted XML input without disabling DTDs or restricting external access attributes.",
+   "file": "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/XmlTransformResource.java"
+  }
+ ],
+ "fixed": [],
+ "calls": 10,
+ "cached_calls": 9,
+ "prompt_tokens": 22898,
+ "output_tokens": 77
+}

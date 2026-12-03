@@ -1,0 +1,21 @@
+{
+ "case": "A-cwe79-petclinic-ms-01",
+ "config": "D3",
+ "rep": 2,
+ "cwe": "CWE-79",
+ "vulnerable": [
+  {
+   "cwe": 79,
+   "start": 16,
+   "end": 20,
+   "method": "card",
+   "reason": "Unescaped database fields from the owner object are directly concatenated into an HTML response, leading to a Cross-Site Scripting (XSS) vulnerability.",
+   "file": "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/OwnerCardResource.java"
+  }
+ ],
+ "fixed": [],
+ "calls": 10,
+ "cached_calls": 10,
+ "prompt_tokens": 22333,
+ "output_tokens": 98
+}

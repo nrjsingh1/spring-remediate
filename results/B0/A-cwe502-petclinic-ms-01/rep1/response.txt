@@ -1,0 +1,39 @@
+```java
+<<<<<<< SEARCH
+import java.io.*;
+
+@RestController
+class NoteImportResource {
+    @PostMapping("/notes/import")
+    public String importNote(@RequestBody byte[] data) {
+        try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(data))) {
+            PetNote note = (PetNote) in.readObject();
+            return note.name;
+        } catch (IOException | ClassNotFoundException e) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "invalid note");
+        }
+    }
+}
+=======
+import com.fasterxml.jackson.databind.ObjectMapper;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
+import org.springframework.web.bind.annotation.*;
+import java.io.*;
+
+@RestController
+class NoteImportResource {
+    private final ObjectMapper objectMapper = new ObjectMapper();
+
+    @PostMapping("/notes/import")
+    public String importNote(@RequestBody byte[] data) {
+        try {
+            PetNote note = objectMapper.readValue(data, PetNote.class);
+            return note.name;
+        } catch (IOException e) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "invalid note");
+        }
+    }
+}
+>>>>>>> REPLACE
+```

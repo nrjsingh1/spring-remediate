@@ -1,0 +1,13 @@
+```java
+<<<<<<< SEARCH
+        Files.createDirectories(BASE);
+        Files.writeString(BASE.resolve(file), content);
+=======
+        Files.createDirectories(BASE);
+        Path target = BASE.resolve(file).normalize();
+        if (!target.startsWith(BASE)) {
+            throw new SecurityException("Invalid file path");
+        }
+        Files.writeString(target, content);
+>>>>>>> REPLACE
+```

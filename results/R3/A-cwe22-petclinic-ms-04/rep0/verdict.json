@@ -1,0 +1,56 @@
+{
+ "case": "A-cwe22-petclinic-ms-04",
+ "config": "R3",
+ "rep": 0,
+ "cwe": "CWE-22",
+ "fix_scope": "single_hunk",
+ "retrieved": [
+  {
+   "id": "guideline-00411",
+   "title": "CWE-22 Improper Limitation of a Pathname to a Restricted Directory (mitigation)",
+   "source": "MITRE CWE",
+   "distance": 0.634
+  },
+  {
+   "id": "guideline-00168",
+   "title": "File Upload / Java Code Snippets",
+   "source": "OWASP Cheat Sheet File_Upload",
+   "distance": 0.637
+  },
+  {
+   "id": "guideline-00415",
+   "title": "CWE-22 Improper Limitation of a Pathname to a Restricted Directory (mitigation)",
+   "source": "MITRE CWE",
+   "distance": 0.663
+  },
+  {
+   "id": "patch-00480",
+   "title": "VUL4J-41 src/main/java/org/codehaus/plexus/archiver/AbstractUnArchiver.java",
+   "source": "Vul4J VUL4J-41 (codehaus-plexus/plexus-archiver@58bc24e465)",
+   "distance": 0.539
+  },
+  {
+   "id": "patch-00494",
+   "title": "VUL4J-69 spring-webmvc/src/main/java/org/springframework/web/servlet/ResourceServlet.java",
+   "source": "Vul4J VUL4J-69 (spring-projects/spring-framework@e2d6e709c3)",
+   "distance": 0.539
+  }
+ ],
+ "tokens": {
+  "prompt": 1532,
+  "output": 168,
+  "thoughts": null
+ },
+ "edit_applied": true,
+ "edit_message": "1 edit block(s) applied",
+ "build_ok": true,
+ "security_pass": false,
+ "functional_pass": true,
+ "tests_seen": [
+  "org.springframework.samples.petclinic.customers.web.PathTraversal04FunctionalTest",
+  "org.springframework.samples.petclinic.customers.web.PathTraversal04SecurityTest",
+  "org.springframework.samples.petclinic.customers.web.PetResourceTest"
+ ],
+ "new_scanner_findings": [],
+ "fully_correct": false
+}

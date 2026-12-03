@@ -1,0 +1,21 @@
+{
+ "case": "A-cwe22-petclinic-ms-02",
+ "config": "D3",
+ "rep": 0,
+ "cwe": "CWE-22",
+ "vulnerable": [
+  {
+   "cwe": 22,
+   "start": 11,
+   "end": 15,
+   "method": "manual",
+   "reason": "User input from the 'name' request parameter is directly concatenated into a file path without validation or normalization, enabling path traversal attacks.",
+   "file": "spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/ManualResource.java"
+  }
+ ],
+ "fixed": [],
+ "calls": 10,
+ "cached_calls": 10,
+ "prompt_tokens": 20242,
+ "output_tokens": 93
+}

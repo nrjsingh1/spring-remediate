@@ -1,0 +1,56 @@
+{
+ "case": "A-cwe611-petclinic-ms-03",
+ "config": "R3",
+ "rep": 0,
+ "cwe": "CWE-611",
+ "fix_scope": "single_hunk",
+ "retrieved": [
+  {
+   "id": "guideline-00292",
+   "title": "XML External Entity Prevention / Secure configuration by API",
+   "source": "OWASP Cheat Sheet XML_External_Entity_Prevention",
+   "distance": 0.429
+  },
+  {
+   "id": "guideline-00297",
+   "title": "XML External Entity Prevention / Parsers that wrap a JAXP parser",
+   "source": "OWASP Cheat Sheet XML_External_Entity_Prevention",
+   "distance": 0.436
+  },
+  {
+   "id": "guideline-00299",
+   "title": "XML External Entity Prevention / java.beans.XMLDecoder",
+   "source": "OWASP Cheat Sheet XML_External_Entity_Prevention",
+   "distance": 0.496
+  },
+  {
+   "id": "patch-00482",
+   "title": "VUL4J-47 src/main/java/com/fasterxml/jackson/dataformat/xml/XmlFactory.java",
+   "source": "Vul4J VUL4J-47 (FasterXML/jackson-dataformat-xml@eeff2c312e)",
+   "distance": 0.396
+  },
+  {
+   "id": "patch-00466",
+   "title": "VUL4J-2 batik-dom/src/main/java/org/apache/batik/dom/util/SAXDocumentFactory.java",
+   "source": "Vul4J VUL4J-2 (apache/xmlgraphics-batik@660ef628d6)",
+   "distance": 0.404
+  }
+ ],
+ "tokens": {
+  "prompt": 2174,
+  "output": 120,
+  "thoughts": null
+ },
+ "edit_applied": true,
+ "edit_message": "1 edit block(s) applied",
+ "build_ok": true,
+ "security_pass": true,
+ "functional_pass": true,
+ "tests_seen": [
+  "org.springframework.samples.petclinic.visits.web.VisitResourceTest",
+  "org.springframework.samples.petclinic.visits.web.Xxe03FunctionalTest",
+  "org.springframework.samples.petclinic.visits.web.Xxe03SecurityTest"
+ ],
+ "new_scanner_findings": [],
+ "fully_correct": true
+}

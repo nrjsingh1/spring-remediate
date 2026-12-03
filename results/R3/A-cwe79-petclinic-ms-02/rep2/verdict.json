@@ -1,0 +1,56 @@
+{
+ "case": "A-cwe79-petclinic-ms-02",
+ "config": "R3",
+ "rep": 2,
+ "cwe": "CWE-79",
+ "fix_scope": "single_hunk",
+ "retrieved": [
+  {
+   "id": "guideline-00445",
+   "title": "CWE-79 Improper Neutralization of Input During Web Page Generation (mitigation)",
+   "source": "MITRE CWE",
+   "distance": 0.604
+  },
+  {
+   "id": "guideline-00068",
+   "title": "Cross Site Scripting Prevention / Reliance on HTTP Interceptors",
+   "source": "OWASP Cheat Sheet Cross_Site_Scripting_Prevention",
+   "distance": 0.616
+  },
+  {
+   "id": "guideline-00440",
+   "title": "CWE-79 Improper Neutralization of Input During Web Page Generation (mitigation)",
+   "source": "MITRE CWE",
+   "distance": 0.641
+  },
+  {
+   "id": "patch-00470",
+   "title": "VUL4J-25 src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+   "source": "Vul4J VUL4J-25 (apache/sling-org-apache-sling-xss@ec6764d165)",
+   "distance": 0.629
+  },
+  {
+   "id": "patch-00471",
+   "title": "VUL4J-34 core/src/main/java/com/opensymphony/xwork2/interceptor/I18nInterceptor.java",
+   "source": "Vul4J VUL4J-34 (apache/struts@fc2179cf1a)",
+   "distance": 0.688
+  }
+ ],
+ "tokens": {
+  "prompt": 2138,
+  "output": 136,
+  "thoughts": null
+ },
+ "edit_applied": true,
+ "edit_message": "1 edit block(s) applied",
+ "build_ok": true,
+ "security_pass": true,
+ "functional_pass": true,
+ "tests_seen": [
+  "org.springframework.samples.petclinic.vets.web.VetResourceTest",
+  "org.springframework.samples.petclinic.vets.web.Xss02FunctionalTest",
+  "org.springframework.samples.petclinic.vets.web.Xss02SecurityTest"
+ ],
+ "new_scanner_findings": [],
+ "fully_correct": true
+}

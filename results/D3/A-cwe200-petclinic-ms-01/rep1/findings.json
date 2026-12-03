@@ -1,0 +1,21 @@
+{
+ "case": "A-cwe200-petclinic-ms-01",
+ "config": "D3",
+ "rep": 1,
+ "cwe": "CWE-200",
+ "vulnerable": [
+  {
+   "cwe": 200,
+   "start": 10,
+   "end": 10,
+   "method": "",
+   "reason": "Exposing all Spring Boot Actuator web endpoints using 'include: \"*\"' without authentication or restrictions can leak sensitive system information.",
+   "file": "spring-petclinic-customers-service/src/main/resources/application.yml"
+  }
+ ],
+ "fixed": [],
+ "calls": 8,
+ "cached_calls": 7,
+ "prompt_tokens": 18420,
+ "output_tokens": 78
+}

@@ -1,0 +1,44 @@
+{
+ "case": "A-cwe352-petclinic-ms-04",
+ "config": "R1",
+ "rep": 2,
+ "cwe": "CWE-352",
+ "fix_scope": "single_hunk",
+ "retrieved": [
+  {
+   "id": "guideline-00320",
+   "title": "security csrf",
+   "source": "Spring docs security_csrf.adoc",
+   "distance": 0.474
+  },
+  {
+   "id": "guideline-00341",
+   "title": "security csrf / HiddenHttpMethodFilter",
+   "source": "Spring docs security_csrf.adoc",
+   "distance": 0.478
+  },
+  {
+   "id": "guideline-00337",
+   "title": "security csrf / Multipart (file upload)",
+   "source": "Spring docs security_csrf.adoc",
+   "distance": 0.502
+  }
+ ],
+ "tokens": {
+  "prompt": 1216,
+  "output": 125,
+  "thoughts": null
+ },
+ "edit_applied": true,
+ "edit_message": "1 edit block(s) applied",
+ "build_ok": true,
+ "security_pass": true,
+ "functional_pass": true,
+ "tests_seen": [
+  "org.springframework.samples.petclinic.customers.web.Csrf04FunctionalTest",
+  "org.springframework.samples.petclinic.customers.web.Csrf04SecurityTest",
+  "org.springframework.samples.petclinic.customers.web.PetResourceTest"
+ ],
+ "new_scanner_findings": [],
+ "fully_correct": true
+}

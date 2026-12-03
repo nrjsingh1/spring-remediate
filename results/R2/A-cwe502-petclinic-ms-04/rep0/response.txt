@@ -1,0 +1,44 @@
+```java
+<<<<<<< SEARCH
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
+import org.springframework.web.bind.annotation.*;
+import java.io.*;
+import java.util.Base64;
+
+@RestController
+class SessionRestoreResource {
+    @GetMapping("/session/restore")
+    public String restore(@RequestHeader("X-Prefs") String prefs) {
+        try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(Base64.getDecoder().decode(prefs)))) {
+            PetNote note = (PetNote) in.readObject();
+            return note.name;
+        } catch (IOException | ClassNotFoundException e) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "invalid session data");
+        }
+    }
+}
+=======
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
+import org.springframework.web.bind.annotation.*;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import java.io.*;
+import java.util.Base64;
+import java.nio.charset.StandardCharsets;
+
+@RestController
+class SessionRestoreResource {
+    @GetMapping("/session/restore")
+    public String restore(@RequestHeader("X-Prefs") String prefs) {
+        try {
+            byte[] decoded = Base64.getDecoder().decode(prefs);
+            PetNote note = new ObjectMapper().readValue(new String(decoded, StandardCharsets.UTF_8), PetNote.class);
+            return note.name;
+        } catch (IOException e) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "invalid session data");
+        }
+    }
+}
+>>>>>>> REPLACE
+```

@@ -1,0 +1,11 @@
+<<<<<<< SEARCH
+import org.springframework.samples.petclinic.customers.model.OwnerRepository;
+=======
+import org.springframework.samples.petclinic.customers.model.OwnerRepository;
+import org.springframework.web.util.HtmlUtils;
+>>>>>>> REPLACE
+<<<<<<< SEARCH
+        return "<div class=\"owner\"><h2>" + owner.getFirstName() + " " + owner.getLastName() + "</h2></div>";
+=======
+        return "<div class=\"owner\"><h2>" + HtmlUtils.htmlEscape(owner.getFirstName()) + " " + HtmlUtils.htmlEscape(owner.getLastName()) + "</h2></div>";
+>>>>>>> REPLACE

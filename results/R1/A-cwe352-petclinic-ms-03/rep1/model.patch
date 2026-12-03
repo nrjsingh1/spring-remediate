@@ -1,0 +1,14 @@
+diff --git a/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/system/SecurityConfig.java b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/system/SecurityConfig.java
+index 460e891..03cdb07 100644
+--- a/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/system/SecurityConfig.java
++++ b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/system/SecurityConfig.java
+@@ -13,8 +13,7 @@ class SecurityConfig {
+     @Bean
+     SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+         http.authorizeHttpRequests(auth -> auth.anyRequest().authenticated())
+-            .formLogin(Customizer.withDefaults())
+-            .csrf(csrf -> csrf.ignoringRequestMatchers("/**"));
++            .formLogin(Customizer.withDefaults());
+         return http.build();
+     }
+ }

@@ -1,0 +1,44 @@
+{
+ "case": "A-cwe79-petclinic-ms-01",
+ "config": "R1",
+ "rep": 1,
+ "cwe": "CWE-79",
+ "fix_scope": "single_hunk",
+ "retrieved": [
+  {
+   "id": "guideline-00079",
+   "title": "DOM based XSS Prevention / Example Dangerous HTML Methods",
+   "source": "OWASP Cheat Sheet DOM_based_XSS_Prevention",
+   "distance": 0.675
+  },
+  {
+   "id": "guideline-00445",
+   "title": "CWE-79 Improper Neutralization of Input During Web Page Generation (mitigation)",
+   "source": "MITRE CWE",
+   "distance": 0.693
+  },
+  {
+   "id": "guideline-00440",
+   "title": "CWE-79 Improper Neutralization of Input During Web Page Generation (mitigation)",
+   "source": "MITRE CWE",
+   "distance": 0.706
+  }
+ ],
+ "tokens": {
+  "prompt": 881,
+  "output": 158,
+  "thoughts": null
+ },
+ "edit_applied": true,
+ "edit_message": "1 edit block(s) applied",
+ "build_ok": true,
+ "security_pass": false,
+ "functional_pass": true,
+ "tests_seen": [
+  "org.springframework.samples.petclinic.customers.web.PetResourceTest",
+  "org.springframework.samples.petclinic.customers.web.Xss01FunctionalTest",
+  "org.springframework.samples.petclinic.customers.web.Xss01SecurityTest"
+ ],
+ "new_scanner_findings": [],
+ "fully_correct": false
+}

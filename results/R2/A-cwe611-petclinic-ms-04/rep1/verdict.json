@@ -1,0 +1,38 @@
+{
+ "case": "A-cwe611-petclinic-ms-04",
+ "config": "R2",
+ "rep": 1,
+ "cwe": "CWE-611",
+ "fix_scope": "single_hunk",
+ "retrieved": [
+  {
+   "id": "patch-00482",
+   "title": "VUL4J-47 src/main/java/com/fasterxml/jackson/dataformat/xml/XmlFactory.java",
+   "source": "Vul4J VUL4J-47 (FasterXML/jackson-dataformat-xml@eeff2c312e)",
+   "distance": 0.344
+  },
+  {
+   "id": "patch-00492",
+   "title": "VUL4J-64 main/src/com/google/refine/importers/XmlImporter.java",
+   "source": "Vul4J VUL4J-64 (OpenRefine/OpenRefine@6a0d7d56e4)",
+   "distance": 0.406
+  }
+ ],
+ "tokens": {
+  "prompt": 1111,
+  "output": 79,
+  "thoughts": null
+ },
+ "edit_applied": true,
+ "edit_message": "1 edit block(s) applied",
+ "build_ok": true,
+ "security_pass": true,
+ "functional_pass": true,
+ "tests_seen": [
+  "org.springframework.samples.petclinic.customers.web.PetResourceTest",
+  "org.springframework.samples.petclinic.customers.web.Xxe04FunctionalTest",
+  "org.springframework.samples.petclinic.customers.web.Xxe04SecurityTest"
+ ],
+ "new_scanner_findings": [],
+ "fully_correct": true
+}

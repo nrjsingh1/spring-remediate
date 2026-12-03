@@ -1,0 +1,29 @@
+{
+ "case": "A-cwe89-petclinic-ms-03",
+ "config": "D3",
+ "rep": 0,
+ "cwe": "CWE-89",
+ "vulnerable": [
+  {
+   "cwe": 89,
+   "start": 20,
+   "end": 20,
+   "method": "",
+   "reason": "The JPQL query string is directly concatenated with the untrusted request parameter 'description', leading to JPQL/SQL injection.",
+   "file": "spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/VisitSearchResource.java"
+  },
+  {
+   "cwe": 89,
+   "start": 21,
+   "end": 21,
+   "method": "",
+   "reason": "The entity manager executes a dynamically concatenated JPQL string containing user input without parameterization.",
+   "file": "spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/VisitSearchResource.java"
+  }
+ ],
+ "fixed": [],
+ "calls": 8,
+ "cached_calls": 7,
+ "prompt_tokens": 16380,
+ "output_tokens": 132
+}

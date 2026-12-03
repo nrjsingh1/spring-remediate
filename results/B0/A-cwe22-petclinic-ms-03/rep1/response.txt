@@ -1,0 +1,15 @@
+<<<<<<< SEARCH
+    @GetMapping("/attachments")
+    public ResponseEntity<Resource> download(@RequestParam("path") String path) {
+        return ResponseEntity.ok(new FileSystemResource(BASE.resolve(path)));
+    }
+=======
+    @GetMapping("/attachments")
+    public ResponseEntity<Resource> download(@RequestParam("path") String path) {
+        Path target = BASE.resolve(path).normalize();
+        if (!target.startsWith(BASE)) {
+            return ResponseEntity.badRequest().build();
+        }
+        return ResponseEntity.ok(new FileSystemResource(target));
+    }
+>>>>>>> REPLACE

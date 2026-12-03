@@ -1,0 +1,95 @@
+Vulnerability: Path traversal (CWE-22)
+File: spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/AttachmentResource.java
+Vulnerable lines: 13 to 15 (method/area: download)
+
+File content (the line numbers and the | separator on the left are not part of the file):
+   1 | package org.springframework.samples.petclinic.visits.web;
+   2 | 
+   3 | import org.springframework.core.io.FileSystemResource;
+   4 | import org.springframework.core.io.Resource;
+   5 | import org.springframework.http.ResponseEntity;
+   6 | import org.springframework.web.bind.annotation.*;
+   7 | import java.nio.file.Path;
+   8 | 
+   9 | @RestController
+  10 | class AttachmentResource {
+  11 |     private static final Path BASE = Path.of(System.getProperty("java.io.tmpdir"), "sr-docs-3");
+  12 | 
+  13 |     @GetMapping("/attachments")
+  14 |     public ResponseEntity<Resource> download(@RequestParam("path") String path) {
+  15 |         return ResponseEntity.ok(new FileSystemResource(BASE.resolve(path)));
+  16 |     }
+  17 | }
+
+Reference material retrieved for this weakness (it may not match this code exactly; use it only where relevant):
+
+[1] (MITRE CWE)
+CWE-22 Improper Limitation of a Pathname to a Restricted Directory - potential mitigation (Architecture and Design): Use a vetted library or framework that does not allow this weakness to occur or provides constructs that make this weakness easier to avoid [REF-1482].
+
+[2] (MITRE CWE)
+CWE-22 Improper Limitation of a Pathname to a Restricted Directory
+The product uses external input to construct a pathname that is intended to identify a file or directory that is located underneath a restricted parent directory, but the product does not properly neutralize special elements within the pathname that can cause the pathname to resolve to a location that is outside of the restricted directory.
+Many file operations are intended to take place within a restricted directory. By using special elements such as ".." and "/" separators, attackers can escape outside of the restricted location to access files or directories that are elsewhere on the system. One of the most common special elements is the "../" sequence, which in most modern operating systems is interpreted as the parent directory of the current location. This is referred to as relative path traversal. Path traversal also covers the use of absolute pathnames such as "/usr/local/bin" to access unexpected files. This is referred to as absolute path traversal.
+
+[3] (MITRE CWE)
+CWE-22 Improper Limitation of a Pathname to a Restricted Directory - potential mitigation (Implementation): Inputs should be decoded and canonicalized to the application's current internal representation before being validated (CWE-180). Make sure that the application does not decode the same input twice (CWE-174). Such errors could be used to bypass allowlist validation schemes by introducing dangerous inputs after they have been checked. Use a built-in path canonicalization function (such as realpath() in C) that produces the canonical version of the pathname, which effectively removes ".." sequences and symbolic links (CWE-23, CWE-59). This includes: realpath() in C getCanonicalPath() in Java GetFullPath() in ASP.NET realpath() or abs_path() in Perl realpath() in PHP
+
+[4] (Vul4J VUL4J-41 (codehaus-plexus/plexus-archiver@58bc24e465))
+Real security fix (CWE-22, CVE-2018-1002200, codehaus-plexus/plexus-archiver commit 58bc24e465), file src/main/java/org/codehaus/plexus/archiver/AbstractUnArchiver.java:
+@@ -308,6 +308,15 @@ protected void extractFile( final File srcF, final File dir, final InputStream c
+         // Hmm. Symlinks re-evaluate back to the original file here. Unsure if this is a good thing...
+         final File f = FileUtils.resolveFile( dir, entryName );
+ 
++        // Make sure that the resolved path of the extracted file doesn't escape the destination directory
++        String canonicalDirPath = dir.getCanonicalPath();
++        String canonicalDestPath = f.getCanonicalPath();
++
++        if ( !canonicalDestPath.startsWith( canonicalDirPath ) )
++        {
++            throw new ArchiverException( "Entry is outside of the target directory (" + entryName + ")" );
++        }
++
+         try
+         {
+             if ( !isOverwrite() && f.exists() && ( f.lastModified() >= entryDate.getTime() ) )
+
+
+[5] (Vul4J VUL4J-69 (spring-projects/spring-framework@e2d6e709c3))
+Real security fix (CWE-22, CVE-2016-9878, spring-projects/spring-framework commit e2d6e709c3), file spring-webmvc/src/main/java/org/springframework/web/servlet/ResourceServlet.java:
+@@ -273,18 +273,18 @@ private void doInclude(HttpServletRequest request, HttpServletResponse response,
+ 		if (this.contentType != null) {
+ 			response.setContentType(this.contentType);
+ 		}
+-
+ 		String[] resourceUrls = StringUtils.tokenizeToStringArray(resourceUrl, RESOURCE_URL_DELIMITERS);
+ 		for (String url : resourceUrls) {
++			String path = StringUtils.cleanPath(url);
+ 			// Check whether URL matches allowed resources
+-			if (this.allowedResources != null && !this.pathMatcher.match(this.allowedResources, url)) {
+-				throw new ServletException("Resource [" + url +
++			if (this.allowedResources != null && !this.pathMatcher.match(this.allowedResources, path)) {
++				throw new ServletException("Resource [" + path +
+ 						"] does not match allowed pattern [" + this.allowedResources + "]");
+ 			}
+ 			if (logger.isDebugEnabled()) {
+-				logger.debug("Including resource [" + url + "]");
++				logger.debug("Including resource [" + path + "]");
+ 			}
+-			RequestDispatcher rd = request.getRequestDispatcher(url);
++			RequestDispatcher rd = request.getRequestDispatcher(path);
+ 			rd.include(request, response);
+ 		}
+ 	}
+
+
+Fix the vulnerability.
+
+Reply with one or more edit blocks and nothing else. Each block must look exactly like this:
+
+<<<<<<< SEARCH
+exact lines to replace, copied from the file
+=======
+replacement lines
+>>>>>>> REPLACE
+
+Rules: SEARCH text must match the file exactly (including indentation) and occur exactly once. Edit only this file. Do not edit tests. Keep the behaviour for valid input unchanged.

@@ -1,0 +1,21 @@
+{
+ "case": "A-cwe502-petclinic-ms-05",
+ "config": "D3",
+ "rep": 1,
+ "cwe": "CWE-502",
+ "vulnerable": [
+  {
+   "cwe": 502,
+   "start": 13,
+   "end": 13,
+   "method": "",
+   "reason": "The code directly deserializes untrusted multipart file input using standard Java ObjectInputStream without any filtering or allowlisting, leading to arbitrary remote code execution via unsafe deseria",
+   "file": "spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/ImportFileResource.java"
+  }
+ ],
+ "fixed": [],
+ "calls": 10,
+ "cached_calls": 8,
+ "prompt_tokens": 19070,
+ "output_tokens": 157
+}

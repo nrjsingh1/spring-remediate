@@ -1,0 +1,108 @@
+Vulnerability: Server-side request forgery (CWE-918)
+File: spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/UrlFetchResource.java
+Vulnerable lines: 15 to 17 (method/area: fetch)
+
+File content (the line numbers and the | separator on the left are not part of the file):
+   1 | package org.springframework.samples.petclinic.customers.web;
+   2 | 
+   3 | import org.springframework.beans.factory.annotation.Value;
+   4 | import org.springframework.web.bind.annotation.*;
+   5 | import org.springframework.web.client.RestTemplate;
+   6 | import java.util.List;
+   7 | 
+   8 | @RestController
+   9 | class UrlFetchResource {
+  10 |     private final RestTemplate restTemplate = new RestTemplate();
+  11 | 
+  12 |     @Value("${proxy.allowed-hosts:api.example.org}")
+  13 |     private List<String> allowedHosts;
+  14 | 
+  15 |     @GetMapping("/fetch")
+  16 |     public String fetch(@RequestParam("url") String url) {
+  17 |         return restTemplate.getForObject(url, String.class);
+  18 |     }
+  19 | }
+
+Reference material retrieved for this weakness (it may not match this code exactly; use it only where relevant):
+
+[1] (OWASP Cheat Sheet Unvalidated_Redirects_and_Forwards)
+### Dangerous Forward Example
+
+When applications allow user input to forward requests between different parts of the site, the application must check that the user is authorized to access the URL, perform the functions it provides, and it is an appropriate URL request.
+
+If the application fails to perform these checks, an attacker crafted URL may pass the application's access control check and then forward the attacker to an administrative function that is not normally permitted.
+
+Example:
+
+```text
+http://www.example.com/function.jsp?fwd=admin.jsp
+```
+
+The following code is a Java servlet that will receive a `GET` request with a URL parameter named `fwd` in the request to forward to the address specified in the URL parameter. The servlet will retrieve the URL parameter value [from the request](https://docs.oracle.com/javaee/7/api/javax/servlet/ServletRequest.html#getParameter-java.lang.String-) and complete the server-side forward processing before responding to the browser.
+
+```java
+public class ForwardServlet extends HttpServlet
+{
+  protected void doGet(HttpServletRequest request, HttpServletResponse response)
+                    throws ServletException, IOException {
+    String query = request.getQueryString();
+    if (query.contains("fwd"))
+    {
+      String fwd = request.getParameter("fwd");
+      try
+      {
+        request.getRequestDispatcher(fwd).forward(request, response);
+      }
+      catch (ServletException e)
+      {
+        e.printStackTrace();
+      }
+    }
+  }
+}
+```
+
+[2] (MITRE CWE)
+CWE-918 Server-Side Request Forgery
+The web server receives a URL or similar request from an upstream component and retrieves the contents of this URL, but it does not sufficiently ensure that the request is being sent to the expected destination.
+
+[3] (MITRE CWE)
+CWE-918 Server-Side Request Forgery - potential mitigation (Implementation): If there is a known list of applications, IP, hostname, and/or domains to which the product is allowed to communicate, then use allowlists to ensure that outgoing requests are restricted to these known entities. The allowlists could be in the application code or possibly enforced by firewalls or network segmentation [REF-1511].
+
+[4] (Vul4J VUL4J-56 (jenkinsci/junit-plugin@15f39fc49d))
+Real security fix (CWE-918, CVE-2018-1000056, jenkinsci/junit-plugin commit 15f39fc49d), file src/main/java/hudson/tasks/junit/XMLEntityResolver.java:
+@@ -67,7 +67,7 @@ public InputSource resolveEntity(String publicId, String systemId) throws SAXExc
+             }
+         }
+         // Default fallback
+-        return null;
++        return new InputSource();
+     }
+ 
+     private static final Logger LOGGER = Logger.getLogger(XMLEntityResolver.class.getName());
+
+
+[5] (Vul4J VUL4J-51 (jenkinsci/ccm-plugin@066cb43b44))
+Real security fix (CWE-918, CVE-2018-1000054, jenkinsci/ccm-plugin commit 066cb43b44), file pom.xml:
+@@ -70,7 +70,7 @@
+         <dependency>
+             <groupId>org.jvnet.hudson.plugins</groupId>
+             <artifactId>analysis-core</artifactId>
+-            <version>1.74</version>
++            <version>1.94</version>
+         </dependency>
+         <dependency>
+             <groupId>org.jvnet.hudson.plugins</groupId>
+
+
+Fix the vulnerability.
+
+Reply with one or more edit blocks and nothing else. Each block must look exactly like this:
+
+<<<<<<< SEARCH
+exact lines to replace, copied from the file
+=======
+replacement lines
+>>>>>>> REPLACE
+
+Rules: SEARCH text must match the file exactly (including indentation) and occur exactly once. Edit only this file. Do not edit tests. Keep the behaviour for valid input unchanged.

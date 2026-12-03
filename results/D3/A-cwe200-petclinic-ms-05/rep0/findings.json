@@ -1,0 +1,21 @@
+{
+ "case": "A-cwe200-petclinic-ms-05",
+ "config": "D3",
+ "rep": 0,
+ "cwe": "CWE-200",
+ "vulnerable": [
+  {
+   "cwe": 200,
+   "start": 10,
+   "end": 13,
+   "method": "management.endpoints.web.exposure.include",
+   "reason": "Exposing the environment endpoint with values shown via 'show-values: ALWAYS' can leak sensitive configuration data like credentials and internal IPs.",
+   "file": "spring-petclinic-vets-service/src/main/resources/application.yml"
+  }
+ ],
+ "fixed": [],
+ "calls": 8,
+ "cached_calls": 8,
+ "prompt_tokens": 17508,
+ "output_tokens": 101
+}

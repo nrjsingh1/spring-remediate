@@ -1,0 +1,21 @@
+{
+ "case": "A-cwe200-petclinic-ms-01",
+ "config": "D2",
+ "rep": 1,
+ "cwe": "CWE-200",
+ "vulnerable": [
+  {
+   "cwe": 200,
+   "start": 6,
+   "end": 10,
+   "method": "management.endpoints.web.exposure.include",
+   "reason": "Exposing all Spring Boot actuator endpoints via '*' can lead to severe information exposure of internal application details, environment variables, and configuration properties.",
+   "file": "spring-petclinic-customers-service/src/main/resources/application.yml"
+  }
+ ],
+ "fixed": [],
+ "calls": 32,
+ "cached_calls": 15,
+ "prompt_tokens": 72418,
+ "output_tokens": 124
+}

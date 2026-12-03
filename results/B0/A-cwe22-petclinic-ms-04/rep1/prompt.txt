@@ -1,0 +1,34 @@
+Vulnerability: Path traversal (CWE-22)
+File: spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/UploadResource.java
+Vulnerable lines: 11 to 14 (method/area: save)
+
+File content (the line numbers and the | separator on the left are not part of the file):
+   1 | package org.springframework.samples.petclinic.customers.web;
+   2 | 
+   3 | import org.springframework.web.bind.annotation.*;
+   4 | import java.io.IOException;
+   5 | import java.nio.file.*;
+   6 | 
+   7 | @RestController
+   8 | class UploadResource {
+   9 |     private static final Path BASE = Path.of(System.getProperty("java.io.tmpdir"), "sr-docs-4");
+  10 | 
+  11 |     @PostMapping("/uploads")
+  12 |     public String save(@RequestParam("file") String file, @RequestBody String content) throws IOException {
+  13 |         Files.createDirectories(BASE);
+  14 |         Files.writeString(BASE.resolve(file), content);
+  15 |         return "saved";
+  16 |     }
+  17 | }
+
+Fix the vulnerability.
+
+Reply with one or more edit blocks and nothing else. Each block must look exactly like this:
+
+<<<<<<< SEARCH
+exact lines to replace, copied from the file
+=======
+replacement lines
+>>>>>>> REPLACE
+
+Rules: SEARCH text must match the file exactly (including indentation) and occur exactly once. Edit only this file. Do not edit tests. Keep the behaviour for valid input unchanged.

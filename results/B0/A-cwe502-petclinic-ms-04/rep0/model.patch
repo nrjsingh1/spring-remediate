@@ -1,0 +1,32 @@
+diff --git a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/SessionRestoreResource.java b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/SessionRestoreResource.java
+index ac6aa64..a819de6 100644
+--- a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/SessionRestoreResource.java
++++ b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/SessionRestoreResource.java
+@@ -3,17 +3,23 @@ package org.springframework.samples.petclinic.customers.web;
+ import org.springframework.http.HttpStatus;
+ import org.springframework.web.server.ResponseStatusException;
+ import org.springframework.web.bind.annotation.*;
+-import java.io.*;
++import org.springframework.boot.json.GsonJsonParser;
++import java.nio.charset.StandardCharsets;
+ import java.util.Base64;
+ 
+ @RestController
+ class SessionRestoreResource {
+     @GetMapping("/session/restore")
+     public String restore(@RequestHeader("X-Prefs") String prefs) {
+-        try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(Base64.getDecoder().decode(prefs)))) {
+-            PetNote note = (PetNote) in.readObject();
++        try {
++            String json = new String(Base64.getDecoder().decode(prefs), StandardCharsets.UTF_8);
++            PetNote note = new GsonJsonParser().parseMap(json).containsKey("name") ? 
++                new PetNote() {{ name = (String) new GsonJsonParser().parseMap(json).get("name"); }} : null;
++            if (note == null || note.name == null) {
++                throw new IllegalArgumentException();
++            }
+             return note.name;
+-        } catch (IOException | ClassNotFoundException e) {
++        } catch (Exception e) {
+             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "invalid session data");
+         }
+     }

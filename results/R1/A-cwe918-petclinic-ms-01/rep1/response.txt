@@ -1,0 +1,16 @@
+<<<<<<< SEARCH
+    @GetMapping("/fetch")
+    public String fetch(@RequestParam("url") String url) {
+        return restTemplate.getForObject(url, String.class);
+    }
+=======
+    @GetMapping("/fetch")
+    public String fetch(@RequestParam("url") String url) {
+        java.net.URI uri = java.net.URI.create(url);
+        String host = uri.getHost();
+        if (host == null || !allowedHosts.contains(host)) {
+            throw new IllegalArgumentException("Host not allowed");
+        }
+        return restTemplate.getForObject(uri, String.class);
+    }
+>>>>>>> REPLACE

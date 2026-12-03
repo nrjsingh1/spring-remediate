@@ -1,0 +1,24 @@
+<<<<<<< SEARCH
+import org.springframework.http.MediaType;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+class VetSearchPageResource {
+    @GetMapping(value = "/vets/search-page", produces = MediaType.TEXT_HTML_VALUE)
+    public String page(@RequestParam("q") String q) {
+        return "<h1>Results for " + q + "</h1>";
+    }
+}
+=======
+import org.springframework.http.MediaType;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.util.HtmlUtils;
+
+@RestController
+class VetSearchPageResource {
+    @GetMapping(value = "/vets/search-page", produces = MediaType.TEXT_HTML_VALUE)
+    public String page(@RequestParam("q") String q) {
+        return "<h1>Results for " + HtmlUtils.htmlEscape(q) + "</h1>";
+    }
+}
+>>>>>>> REPLACE

@@ -1,0 +1,21 @@
+{
+ "case": "A-cwe22-petclinic-ms-01",
+ "config": "D3",
+ "rep": 1,
+ "cwe": "CWE-22",
+ "vulnerable": [
+  {
+   "cwe": 22,
+   "start": 11,
+   "end": 14,
+   "method": "read",
+   "reason": "User input from the 'file' request parameter is directly used in BASE.resolve(file) and passed to Files.readString without validation, allowing path traversal attacks.",
+   "file": "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/DocumentResource.java"
+  }
+ ],
+ "fixed": [],
+ "calls": 10,
+ "cached_calls": 10,
+ "prompt_tokens": 22608,
+ "output_tokens": 101
+}

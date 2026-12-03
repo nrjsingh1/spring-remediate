@@ -1,0 +1,21 @@
+{
+ "case": "A-cwe502-petclinic-ms-02",
+ "config": "D2",
+ "rep": 0,
+ "cwe": "CWE-502",
+ "vulnerable": [
+  {
+   "cwe": 502,
+   "start": 14,
+   "end": 15,
+   "method": "load",
+   "reason": "Unsafe deserialization occurs when untrusted data from the 'data' request parameter is decoded and processed using an ObjectInputStream without validation.",
+   "file": "spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/PrefsLoadResource.java"
+  }
+ ],
+ "fixed": [],
+ "calls": 20,
+ "cached_calls": 17,
+ "prompt_tokens": 42599,
+ "output_tokens": 105
+}

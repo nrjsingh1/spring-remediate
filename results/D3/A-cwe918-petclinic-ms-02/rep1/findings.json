@@ -1,0 +1,21 @@
+{
+ "case": "A-cwe918-petclinic-ms-02",
+ "config": "D3",
+ "rep": 1,
+ "cwe": "CWE-918",
+ "vulnerable": [
+  {
+   "cwe": 918,
+   "start": 14,
+   "end": 19,
+   "method": "preview",
+   "reason": "The application fetches a URL directly from user-controlled request parameters without validating it against the allowedHosts configuration, leading to Server-Side Request Forgery.",
+   "file": "spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/LinkPreviewResource.java"
+  }
+ ],
+ "fixed": [],
+ "calls": 10,
+ "cached_calls": 10,
+ "prompt_tokens": 20259,
+ "output_tokens": 98
+}

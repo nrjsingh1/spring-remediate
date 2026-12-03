@@ -1,0 +1,17 @@
+diff --git a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/UrlFetchResource.java b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/UrlFetchResource.java
+index bcbba69..0ab6674 100644
+--- a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/UrlFetchResource.java
++++ b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/UrlFetchResource.java
+@@ -14,6 +14,11 @@ class UrlFetchResource {
+ 
+     @GetMapping("/fetch")
+     public String fetch(@RequestParam("url") String url) {
+-        return restTemplate.getForObject(url, String.class);
++        java.net.URI uri = java.net.URI.create(url);
++        String host = uri.getHost();
++        if (host == null || !allowedHosts.contains(host)) {
++            throw new IllegalArgumentException("Forbidden host: " + host);
++        }
++        return restTemplate.getForObject(uri, String.class);
+     }
+ }

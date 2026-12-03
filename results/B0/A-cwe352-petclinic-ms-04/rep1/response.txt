@@ -1,0 +1,8 @@
+```java
+<<<<<<< SEARCH
+            .formLogin(Customizer.withDefaults())
+            .csrf(csrf -> csrf.ignoringRequestMatchers("/webhooks/**", "/owners/**"));
+=======
+            .formLogin(Customizer.withDefaults());
+>>>>>>> REPLACE
+```
