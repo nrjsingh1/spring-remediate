@@ -25,7 +25,7 @@ def run_one(detect, cfg, case_dir, rep):
     fs = findings_for(detect, c["id"], rep); tps = [f for f in fs if hit(f, lab)]; fps = [f for f in fs if not hit(f, lab)][:MAX_FP]
     r = {"case": c["id"], "cwe": c["cwe"], "detect": detect, "repair": cfg["id"], "rep": rep, "findings": len(fs), "detected": bool(tps), "fixed": False, "fp_patches": 0, "fp_broke": 0, "fp_unapplied": 0}
     def attempt(f, tag):
-        with tempfile.TemporaryDirectory() as tmp:
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
             w = repair.build_tree(case_dir, c, tmp)
             c2 = {"weakness": WEAK[f["cwe"]], "cwe": f"CWE-{f['cwe']}"}; lab2 = {"file": f["file"], "start_line": f["start"], "end_line": f["end"], "method": f.get("method") or "(location given by the detector)"}
             prompt, _ = repair.build_prompt(cfg, c2, lab2, w)

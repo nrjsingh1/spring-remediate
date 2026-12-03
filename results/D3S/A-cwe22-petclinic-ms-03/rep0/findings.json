@@ -1,0 +1,21 @@
+{
+ "case": "A-cwe22-petclinic-ms-03",
+ "config": "D3S",
+ "rep": 0,
+ "cwe": "CWE-22",
+ "vulnerable": [
+  {
+   "cwe": 22,
+   "start": 14,
+   "end": 15,
+   "method": "download",
+   "reason": "The user-provided 'path' parameter is directly resolved against the base directory without validation, allowing path traversal attacks.",
+   "file": "spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/AttachmentResource.java"
+  }
+ ],
+ "fixed": [],
+ "calls": 8,
+ "cached_calls": 3,
+ "prompt_tokens": 16995,
+ "output_tokens": 88
+}

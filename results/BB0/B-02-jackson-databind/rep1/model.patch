@@ -1,0 +1,16 @@
+diff --git a/pom.xml b/pom.xml
+index 049b006..24c0616 100644
+--- a/pom.xml
++++ b/pom.xml
+@@ -31,6 +31,11 @@
+ 
+   <dependencies>
+     <!-- Spring and Spring Boot dependencies -->
++    <dependency>
++      <groupId>com.fasterxml.jackson.core</groupId>
++      <artifactId>jackson-databind</artifactId>
++      <version>2.18.11</version>
++    </dependency>
+     <dependency>
+       <groupId>org.springframework.boot</groupId>
+       <artifactId>spring-boot-starter-actuator</artifactId>

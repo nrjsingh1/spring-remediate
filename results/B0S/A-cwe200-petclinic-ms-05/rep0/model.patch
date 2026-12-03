@@ -1,0 +1,16 @@
+diff --git a/spring-petclinic-vets-service/src/main/resources/application.yml b/spring-petclinic-vets-service/src/main/resources/application.yml
+index 6dd75b7..375b367 100644
+--- a/spring-petclinic-vets-service/src/main/resources/application.yml
++++ b/spring-petclinic-vets-service/src/main/resources/application.yml
+@@ -7,10 +7,7 @@ management:
+   endpoints:
+     web:
+       exposure:
+-        include: health,info,env
+-  endpoint:
+-    env:
+-      show-values: ALWAYS
++        include: health,info
+   cache:
+     cache-names: vets
+   profiles:

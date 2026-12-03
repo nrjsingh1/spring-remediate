@@ -1,0 +1,23 @@
+{
+ "case": "A-cwe611-petclinic-ms-01",
+ "cwe": "CWE-611",
+ "detect": "D0",
+ "repair": "B0",
+ "rep": 0,
+ "findings": 1,
+ "detected": true,
+ "fixed": true,
+ "fp_patches": 0,
+ "fp_broke": 0,
+ "fp_unapplied": 0,
+ "tp_result": {
+  "build_ok": true,
+  "security_pass": true,
+  "functional_pass": true,
+  "tests_seen": [
+   "org.springframework.samples.petclinic.customers.web.PetResourceTest",
+   "org.springframework.samples.petclinic.customers.web.Xxe01FunctionalTest",
+   "org.springframework.samples.petclinic.customers.web.Xxe01SecurityTest"
+  ]
+ }
+}

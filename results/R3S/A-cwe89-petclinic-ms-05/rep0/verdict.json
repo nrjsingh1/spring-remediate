@@ -1,0 +1,44 @@
+{
+ "case": "A-cwe89-petclinic-ms-05",
+ "config": "R3S",
+ "rep": 0,
+ "cwe": "CWE-89",
+ "fix_scope": "multi_file",
+ "retrieved": [
+  {
+   "id": "guideline-00193",
+   "title": "Query Parameterization / Prepared Statement Examples",
+   "source": "OWASP Cheat Sheet Query_Parameterization",
+   "distance": 0.564
+  },
+  {
+   "id": "guideline-00234",
+   "title": "SQL Injection Prevention / SQL Injection in ORM Query Languages",
+   "source": "OWASP Cheat Sheet SQL_Injection_Prevention",
+   "distance": 0.612
+  },
+  {
+   "id": "guideline-00232",
+   "title": "SQL Injection Prevention / Basic SQL injection",
+   "source": "OWASP Cheat Sheet SQL_Injection_Prevention",
+   "distance": 0.618
+  }
+ ],
+ "tokens": {
+  "prompt": 2477,
+  "output": 176,
+  "thoughts": 1512
+ },
+ "edit_applied": true,
+ "edit_message": "1 edit block(s) applied",
+ "build_ok": true,
+ "security_pass": true,
+ "functional_pass": true,
+ "tests_seen": [
+  "org.springframework.samples.petclinic.customers.web.OwnerCityFunctionalTest",
+  "org.springframework.samples.petclinic.customers.web.OwnerCitySecurityTest",
+  "org.springframework.samples.petclinic.customers.web.PetResourceTest"
+ ],
+ "new_scanner_findings": [],
+ "fully_correct": true
+}

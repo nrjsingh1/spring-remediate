@@ -1,0 +1,21 @@
+{
+ "case": "A-cwe502-petclinic-ms-04",
+ "config": "D3S",
+ "rep": 0,
+ "cwe": "CWE-502",
+ "vulnerable": [
+  {
+   "cwe": 502,
+   "start": 13,
+   "end": 13,
+   "method": "",
+   "reason": "Untrusted data from the X-Prefs HTTP header is directly deserialized using ObjectInputStream without any class filtering or validation.",
+   "file": "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/SessionRestoreResource.java"
+  }
+ ],
+ "fixed": [],
+ "calls": 10,
+ "cached_calls": 8,
+ "prompt_tokens": 21756,
+ "output_tokens": 155
+}

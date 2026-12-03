@@ -1,0 +1,30 @@
+{
+ "case": "A-cwe918-petclinic-ms-02",
+ "config": "D3S",
+ "rep": 0,
+ "cwe": "CWE-918",
+ "vulnerable": [
+  {
+   "cwe": 918,
+   "start": 15,
+   "end": 19,
+   "method": "preview",
+   "reason": "The application fetches a user-provided URL without validating it against the allowedHosts list, leading to Server-Side Request Forgery (SSRF).",
+   "file": "spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/LinkPreviewResource.java"
+  }
+ ],
+ "fixed": [
+  {
+   "cwe": 918,
+   "start": 22,
+   "end": 24,
+   "method": "preview",
+   "reason": "URL.openStream() transparently follows HTTP redirects by default, allowing an attacker to bypass the host whitelist and perform SSRF if an allowed host returns a redirect to an internal or unintended ",
+   "file": "spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/LinkPreviewResource.java"
+  }
+ ],
+ "calls": 10,
+ "cached_calls": 8,
+ "prompt_tokens": 20259,
+ "output_tokens": 194
+}

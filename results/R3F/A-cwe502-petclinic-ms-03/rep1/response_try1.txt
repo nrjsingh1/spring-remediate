@@ -1,0 +1,31 @@
+<<<<<<< SEARCH
+import org.yaml.snakeyaml.LoaderOptions;
+import org.yaml.snakeyaml.Yaml;
+import org.yaml.snakeyaml.constructor.Constructor;
+import java.util.Map;
+
+@RestController
+class SettingsImportResource {
+    @PostMapping("/settings/import")
+    public String importSettings(@RequestBody String body) {
+        LoaderOptions options = new LoaderOptions();
+        options.setTagInspector(tag -> true);
+        Object data = new Yaml(new Constructor(Object.class, options)).load(body);
+        return data instanceof Map<?, ?> map ? String.valueOf(map.get("name")) : "unsupported";
+    }
+}
+=======
+import org.yaml.snakeyaml.LoaderOptions;
+import org.yaml.snakeyaml.Yaml;
+import org.yaml.snakeyaml.constructor.SafeConstructor;
+import java.util.Map;
+
+@RestController
+class SettingsImportResource {
+    @PostMapping("/settings/import")
+    public String importSettings(@RequestBody String body) {
+        Object data = new Yaml(new SafeConstructor(new LoaderOptions())).load(body);
+        return data instanceof Map<?, ?> map ? String.valueOf(map.get("name")) : "unsupported";
+    }
+}
+>>>>>>> REPLACE

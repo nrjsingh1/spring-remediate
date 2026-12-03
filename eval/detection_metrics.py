@@ -38,7 +38,7 @@ def agg(rows):
     return len({r["case"] for r in rows}), len(reps), m(P), m(R), m(F), m(T), m(FF)
 
 def main():
-    cfgs = [c for c in ("D0", "D1", "D2", "D3") if runs(c)]
+    cfgs = [c for c in ("D0", "D1", "D2", "D3", "D3S") if runs(c)]
     L = ["# Detection results (Track A)", "", "Mean over repeats (D0 has one run). Precision/recall/F1 are micro-averaged over cases. 'Type acc.' = share of labels found with the right CWE. 'Fixed-code findings' = mean findings per case on the fixed version.", ""]
     for title, ids in (("All 40 cases", None), ("Dev (12)", split["dev"]), ("Held-out (28)", split["heldout"])):
         L += [f"## {title}", "", "| Config | Cases | Repeats | Precision | Recall | F1 | Type acc. | Fixed-code findings | LLM calls | Prompt tokens |", "|---|---|---|---|---|---|---|---|---|---|"]

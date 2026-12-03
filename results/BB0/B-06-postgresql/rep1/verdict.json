@@ -1,0 +1,22 @@
+{
+ "case": "B-06-postgresql",
+ "config": "BB0",
+ "rep": 1,
+ "track": "B",
+ "fix_scope": "single_hunk",
+ "cwe": "dependency",
+ "tokens": {
+  "prompt": 5730,
+  "output": 153
+ },
+ "edit_applied": true,
+ "edit_message": "2 edit block(s) applied",
+ "build_ok": true,
+ "tests_pass": true,
+ "targets_total": 1,
+ "targets_removed": 1,
+ "new_high_critical": [
+  "CVE-2026-54291"
+ ],
+ "fully_correct": false
+}

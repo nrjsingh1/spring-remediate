@@ -1,0 +1,33 @@
+<<<<<<< SEARCH
+import org.springframework.web.client.RestTemplate;
+import java.util.List;
+
+@RestController
+=======
+import org.springframework.web.client.RestTemplate;
+import java.net.URI;
+import java.net.URISyntaxException;
+import java.util.List;
+
+@RestController
+>>>>>>> REPLACE
+<<<<<<< SEARCH
+    @GetMapping("/fetch")
+    public String fetch(@RequestParam("url") String url) {
+        return restTemplate.getForObject(url, String.class);
+    }
+=======
+    @GetMapping("/fetch")
+    public String fetch(@RequestParam("url") String url) {
+        URI uri;
+        try {
+            uri = new URI(url);
+        } catch (URISyntaxException e) {
+            throw new IllegalArgumentException("Invalid URL", e);
+        }
+        if (uri.getHost() == null || !allowedHosts.contains(uri.getHost())) {
+            throw new IllegalArgumentException("Host not allowed");
+        }
+        return restTemplate.getForObject(uri, String.class);
+    }
+>>>>>>> REPLACE

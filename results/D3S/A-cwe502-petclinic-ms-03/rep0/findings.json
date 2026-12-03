@@ -1,0 +1,21 @@
+{
+ "case": "A-cwe502-petclinic-ms-03",
+ "config": "D3S",
+ "rep": 0,
+ "cwe": "CWE-502",
+ "vulnerable": [
+  {
+   "cwe": 502,
+   "start": 14,
+   "end": 15,
+   "method": "importSettings",
+   "reason": "SnakeYAML is used to deserialize untrusted user input with a tag inspector that explicitly allows arbitrary types, leading to unsafe deserialization.",
+   "file": "spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/SettingsImportResource.java"
+  }
+ ],
+ "fixed": [],
+ "calls": 8,
+ "cached_calls": 6,
+ "prompt_tokens": 16747,
+ "output_tokens": 93
+}

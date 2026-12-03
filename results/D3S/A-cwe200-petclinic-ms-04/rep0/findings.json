@@ -1,0 +1,21 @@
+{
+ "case": "A-cwe200-petclinic-ms-04",
+ "config": "D3S",
+ "rep": 0,
+ "cwe": "CWE-200",
+ "vulnerable": [
+  {
+   "cwe": 200,
+   "start": 6,
+   "end": 9,
+   "method": "management.endpoint.health.show-details",
+   "reason": "Setting 'show-details: always' on the health endpoint exposes potentially sensitive internal system details to unauthenticated users.",
+   "file": "spring-petclinic-customers-service/src/main/resources/application.yml"
+  }
+ ],
+ "fixed": [],
+ "calls": 8,
+ "cached_calls": 6,
+ "prompt_tokens": 19260,
+ "output_tokens": 95
+}

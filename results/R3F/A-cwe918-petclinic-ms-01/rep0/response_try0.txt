@@ -1,0 +1,38 @@
+```java
+<<<<<<< SEARCH
+import java.util.List;
+
+@RestController
+class UrlFetchResource {
+    private final RestTemplate restTemplate = new RestTemplate();
+
+    @Value("${proxy.allowed-hosts:api.example.org}")
+    private List<String> allowedHosts;
+
+    @GetMapping("/fetch")
+    public String fetch(@RequestParam("url") String url) {
+        return restTemplate.getForObject(url, String.class);
+    }
+}
+=======
+import java.net.URI;
+import java.util.List;
+
+@RestController
+class UrlFetchResource {
+    private final RestTemplate restTemplate = new RestTemplate();
+
+    @Value("${proxy.allowed-hosts:api.example.org}")
+    private List<String> allowedHosts;
+
+    @GetMapping("/fetch")
+    public String fetch(@RequestParam("url") String url) {
+        URI uri = URI.create(url);
+        if (!allowedHosts.contains(uri.getHost())) {
+            throw new IllegalArgumentException("Host not allowed");
+        }
+        return restTemplate.getForObject(uri, String.class);
+    }
+}
+>>>>>>> REPLACE
+```

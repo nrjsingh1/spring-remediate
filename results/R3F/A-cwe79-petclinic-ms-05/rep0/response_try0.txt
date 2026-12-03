@@ -1,0 +1,20 @@
+<<<<<<< SEARCH
+import org.springframework.http.MediaType;
+import org.springframework.web.bind.annotation.*;
+=======
+import org.springframework.http.MediaType;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.util.UriUtils;
+import java.nio.charset.StandardCharsets;
+>>>>>>> REPLACE
+<<<<<<< SEARCH
+    @GetMapping(value = "/vets/link", produces = MediaType.TEXT_HTML_VALUE)
+    public String link(@RequestParam("name") String name) {
+        return "<a href=\"/vets?name=" + name + "\">filter</a>";
+    }
+=======
+    @GetMapping(value = "/vets/link", produces = MediaType.TEXT_HTML_VALUE)
+    public String link(@RequestParam("name") String name) {
+        return "<a href=\"/vets?name=" + UriUtils.encode(name, StandardCharsets.UTF_8) + "\">filter</a>";
+    }
+>>>>>>> REPLACE

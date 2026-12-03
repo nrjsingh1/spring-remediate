@@ -98,9 +98,9 @@ def scan_tree(cfg, rep, tree, module, scanner, meter):
     flagged = {c["file"] for c in scanner}
     for f in list_files(tree, module):
         rel = str(f.relative_to(tree)); text = f.read_text(errors="replace")
-        if cfg["id"] == "D1": found += audit(cfg, rep, rel, text, meter)
-        elif cfg["id"] == "D2": found += audit(cfg, rep, rel, text, meter, d2_material(text, cfg.get("k", 4)))
-        elif cfg["id"] == "D3":
+        if cfg.get("kind", cfg["id"]) == "D1": found += audit(cfg, rep, rel, text, meter)
+        elif cfg.get("kind", cfg["id"]) == "D2": found += audit(cfg, rep, rel, text, meter, d2_material(text, cfg.get("k", 4)))
+        elif cfg.get("kind", cfg["id"]) == "D3":
             if rel in flagged: found += confirm(cfg, rep, rel, text, [c for c in scanner if c["file"] == rel], meter)
             elif f.suffix in (".yml", ".yaml", ".properties") or WEB.search(text): found += audit(cfg, rep, rel, text, meter, d2_material(text, cfg.get("k", 4)))
     return found
@@ -108,9 +108,9 @@ def scan_tree(cfg, rep, tree, module, scanner, meter):
 def run_one(cfg, case_dir, rep):
     c = yaml.safe_load((case_dir / "case.yaml").read_text()); out_dir = ROOT / "results" / cfg["id"] / c["id"] / f"rep{rep}"
     if (out_dir / "findings.json").exists(): return json.loads((out_dir / "findings.json").read_text())
-    d0 = json.loads((ROOT / "results/d0" / f"{c['id']}.json").read_text()) if cfg["id"] == "D3" else {"vulnerable": [], "fixed": []}
+    d0 = json.loads((ROOT / "results/d0" / f"{c['id']}.json").read_text()) if cfg.get("kind", cfg["id"]) == "D3" else {"vulnerable": [], "fixed": []}
     m = Meter()
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         trees = build_trees(case_dir, c, tmp)
         res = {"case": c["id"], "config": cfg["id"], "rep": rep, "cwe": c["cwe"]}
         for ver in ("vulnerable", "fixed"): res[ver] = scan_tree(cfg, rep, trees[ver], c["module"], d0[ver], m)

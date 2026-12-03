@@ -1,0 +1,20 @@
+{
+ "case": "B-02-jackson-databind",
+ "config": "BB0",
+ "rep": 1,
+ "track": "B",
+ "fix_scope": "single_hunk",
+ "cwe": "dependency",
+ "tokens": {
+  "prompt": 5910,
+  "output": 156
+ },
+ "edit_applied": true,
+ "edit_message": "1 edit block(s) applied",
+ "build_ok": true,
+ "tests_pass": false,
+ "targets_total": 2,
+ "targets_removed": 0,
+ "new_high_critical": [],
+ "fully_correct": false
+}

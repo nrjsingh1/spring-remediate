@@ -106,7 +106,7 @@ def run_one(cfg, case_dir, rep):
     c = yaml.safe_load((case_dir / "case.yaml").read_text()); lab = json.loads((case_dir / "labels.json").read_text())["vulnerabilities"][0]
     out_dir = ROOT / "results" / cfg["id"] / c["id"] / f"rep{rep}"; out_dir.mkdir(parents=True, exist_ok=True)
     verdict = {"case": c["id"], "config": cfg["id"], "rep": rep, "cwe": c["cwe"], "fix_scope": c["fix_scope"]}
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         w = build_tree(case_dir, c, tmp)
         prompt, retrieved = build_prompt(cfg, c, lab, w); verdict["retrieved"] = retrieved
         (out_dir / "prompt.txt").write_text(prompt)
@@ -139,11 +139,11 @@ def run_loop(cfg, case_dir, rep):
     c = yaml.safe_load((case_dir / "case.yaml").read_text()); lab = json.loads((case_dir / "labels.json").read_text())["vulnerabilities"][0]
     out_dir = ROOT / "results" / cfg["id"] / c["id"] / f"rep{rep}"; out_dir.mkdir(parents=True, exist_ok=True)
     verdict = {"case": c["id"], "config": cfg["id"], "rep": rep, "cwe": c["cwe"], "fix_scope": c["fix_scope"], "attempts": []}
-    with tempfile.TemporaryDirectory() as tmp0:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp0:
         prompt0, retrieved = build_prompt(cfg, c, lab, build_tree(case_dir, c, tmp0)); verdict["retrieved"] = retrieved
     prompt = prompt0; pt = ot = 0
     for k in range(cfg["feedback"]):
-        with tempfile.TemporaryDirectory() as tmp:
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
             w = build_tree(case_dir, c, tmp)
             try: resp = llm.call(prompt, SYSTEM, cfg["model"], cfg["temperature"], rep, tag=f"{cfg['id']}/{c['id']}/rep{rep}/try{k}")
             except RuntimeError as e: verdict.update({"error": str(e), "fully_correct": False}); break

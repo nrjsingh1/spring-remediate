@@ -1,0 +1,18 @@
+<<<<<<< SEARCH
+import org.springframework.web.bind.annotation.*;
+import javax.xml.transform.OutputKeys;
+=======
+import org.springframework.web.bind.annotation.*;
+import javax.xml.XMLConstants;
+import javax.xml.transform.OutputKeys;
+>>>>>>> REPLACE
+<<<<<<< SEARCH
+            TransformerFactory factory = TransformerFactory.newInstance();
+            Transformer transformer = factory.newTransformer();
+=======
+            TransformerFactory factory = TransformerFactory.newInstance();
+            factory.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
+            factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_DTD, "");
+            factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_STYLESHEET, "");
+            Transformer transformer = factory.newTransformer();
+>>>>>>> REPLACE

@@ -1,0 +1,9 @@
+<<<<<<< SEARCH
+    public String link(@RequestParam("name") String name) {
+        return "<a href=\"/vets?name=" + name + "\">filter</a>";
+    }
+=======
+    public String link(@RequestParam("name") String name) {
+        return "<a href=\"/vets?name=" + java.net.URLEncoder.encode(name, java.nio.charset.StandardCharsets.UTF_8) + "\">filter</a>";
+    }
+>>>>>>> REPLACE

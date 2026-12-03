@@ -1,0 +1,15 @@
+{
+ "case": "B-01-snakeyaml",
+ "config": "BB0",
+ "rep": 0,
+ "track": "B",
+ "fix_scope": "single_hunk",
+ "cwe": "dependency",
+ "tokens": {
+  "prompt": 5624,
+  "output": 97
+ },
+ "edit_applied": false,
+ "edit_message": "SEARCH text occurs 2 times",
+ "fully_correct": false
+}

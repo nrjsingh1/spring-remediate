@@ -1,0 +1,17 @@
+<<<<<<< SEARCH
+    @GetMapping(value = "/by-city")
+    @SuppressWarnings("unchecked")
+    public List<Owner> findByCity(@RequestParam("city") String city) {
+        String query = String.format("SELECT * FROM owners WHERE city = '%s'", city);
+        return entityManager.createNativeQuery(query, Owner.class).getResultList();
+    }
+=======
+    @GetMapping(value = "/by-city")
+    @SuppressWarnings("unchecked")
+    public List<Owner> findByCity(@RequestParam("city") String city) {
+        String query = "SELECT * FROM owners WHERE city = :city";
+        return entityManager.createNativeQuery(query, Owner.class)
+                .setParameter("city", city)
+                .getResultList();
+    }
+>>>>>>> REPLACE

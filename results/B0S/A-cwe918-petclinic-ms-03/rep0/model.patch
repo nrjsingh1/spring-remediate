@@ -1,0 +1,17 @@
+diff --git a/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/WebhookTestResource.java b/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/WebhookTestResource.java
+index 42ccef1..d6202b1 100644
+--- a/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/WebhookTestResource.java
++++ b/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/WebhookTestResource.java
+@@ -16,7 +16,11 @@ class WebhookTestResource {
+ 
+     @PostMapping("/webhooks/test")
+     public String test(@RequestParam("target") String target) throws IOException, InterruptedException {
+-        HttpRequest request = HttpRequest.newBuilder(URI.create(target)).POST(HttpRequest.BodyPublishers.noBody()).build();
++        URI uri = URI.create(target);
++        if (uri.getHost() == null || !allowedHosts.contains(uri.getHost())) {
++            throw new IllegalArgumentException("Invalid target host");
++        }
++        HttpRequest request = HttpRequest.newBuilder(uri).POST(HttpRequest.BodyPublishers.noBody()).build();
+         return HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString()).body();
+     }
+ }

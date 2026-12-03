@@ -1,0 +1,25 @@
+<<<<<<< SEARCH
+import org.springframework.samples.petclinic.customers.model.Owner;
+import org.springframework.samples.petclinic.customers.model.OwnerRepository;
+
+@RestController
+=======
+import org.springframework.samples.petclinic.customers.model.Owner;
+import org.springframework.samples.petclinic.customers.model.OwnerRepository;
+import org.springframework.web.util.HtmlUtils;
+
+@RestController
+>>>>>>> REPLACE
+<<<<<<< SEARCH
+    @GetMapping(value = "/owners/{ownerId}/card", produces = MediaType.TEXT_HTML_VALUE)
+    public String card(@PathVariable("ownerId") int ownerId) {
+        Owner owner = ownerRepository.findById(ownerId).orElseThrow();
+        return "<div class=\"owner\"><h2>" + owner.getFirstName() + " " + owner.getLastName() + "</h2></div>";
+    }
+=======
+    @GetMapping(value = "/owners/{ownerId}/card", produces = MediaType.TEXT_HTML_VALUE)
+    public String card(@PathVariable("ownerId") int ownerId) {
+        Owner owner = ownerRepository.findById(ownerId).orElseThrow();
+        return "<div class=\"owner\"><h2>" + HtmlUtils.htmlEscape(owner.getFirstName()) + " " + HtmlUtils.htmlEscape(owner.getLastName()) + "</h2></div>";
+    }
+>>>>>>> REPLACE

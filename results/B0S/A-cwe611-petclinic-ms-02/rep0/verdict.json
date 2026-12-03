@@ -1,0 +1,25 @@
+{
+ "case": "A-cwe611-petclinic-ms-02",
+ "config": "B0S",
+ "rep": 0,
+ "cwe": "CWE-611",
+ "fix_scope": "single_hunk",
+ "retrieved": [],
+ "tokens": {
+  "prompt": 634,
+  "output": 131,
+  "thoughts": 2187
+ },
+ "edit_applied": true,
+ "edit_message": "1 edit block(s) applied",
+ "build_ok": true,
+ "security_pass": true,
+ "functional_pass": true,
+ "tests_seen": [
+  "org.springframework.samples.petclinic.vets.web.VetResourceTest",
+  "org.springframework.samples.petclinic.vets.web.Xxe02FunctionalTest",
+  "org.springframework.samples.petclinic.vets.web.Xxe02SecurityTest"
+ ],
+ "new_scanner_findings": [],
+ "fully_correct": true
+}

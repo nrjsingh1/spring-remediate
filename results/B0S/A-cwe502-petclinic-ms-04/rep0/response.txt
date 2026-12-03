@@ -1,0 +1,19 @@
+<<<<<<< SEARCH
+    @GetMapping("/session/restore")
+    public String restore(@RequestHeader("X-Prefs") String prefs) {
+        try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(Base64.getDecoder().decode(prefs)))) {
+            PetNote note = (PetNote) in.readObject();
+            return note.name;
+        } catch (IOException | ClassNotFoundException e) {
+=======
+    @GetMapping("/session/restore")
+    public String restore(@RequestHeader("X-Prefs") String prefs) {
+        try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(Base64.getDecoder().decode(prefs)))) {
+            in.setObjectInputFilter(info -> {
+                Class<?> c = info.serialClass();
+                return (c != null && c != PetNote.class && c != String.class) ? ObjectInputFilter.Status.REJECTED : ObjectInputFilter.Status.UNDECIDED;
+            });
+            PetNote note = (PetNote) in.readObject();
+            return note.name;
+        } catch (IOException | ClassNotFoundException e) {
+>>>>>>> REPLACE

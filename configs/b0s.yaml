@@ -1,0 +1,6 @@
+# B0: LLM sees the vulnerable file, the true location and the CWE name. No retrieval. (RQ2 baseline)
+id: B0S
+model: strong
+temperature: 0.5
+repeats: 1
+retrieval: none

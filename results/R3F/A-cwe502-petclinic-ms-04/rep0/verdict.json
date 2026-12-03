@@ -1,0 +1,60 @@
+{
+ "case": "A-cwe502-petclinic-ms-04",
+ "config": "R3F",
+ "rep": 0,
+ "cwe": "CWE-502",
+ "fix_scope": "single_hunk",
+ "attempts": [
+  {
+   "try": 0,
+   "edit_applied": true,
+   "build_ok": true,
+   "security_pass": true,
+   "functional_pass": true,
+   "fully_correct": true
+  }
+ ],
+ "retrieved": [
+  {
+   "id": "guideline-00120",
+   "title": "Deserialization / Java",
+   "source": "OWASP Cheat Sheet Deserialization",
+   "distance": 0.556
+  },
+  {
+   "id": "guideline-00116",
+   "title": "Deserialization / Java",
+   "source": "OWASP Cheat Sheet Deserialization",
+   "distance": 0.6
+  },
+  {
+   "id": "guideline-00117",
+   "title": "Deserialization / Java",
+   "source": "OWASP Cheat Sheet Deserialization",
+   "distance": 0.612
+  },
+  {
+   "id": "patch-00496",
+   "title": "VUL4J-77 modules/swagger-parser/src/main/java/io/swagger/parser/util/DeserializationUtils.java",
+   "source": "Vul4J VUL4J-77 (swagger-api/swagger-parser@4c6584306b)",
+   "distance": 0.554
+  },
+  {
+   "id": "patch-00497",
+   "title": "VUL4J-78 xstream/src/java/com/thoughtworks/xstream/XStream.java",
+   "source": "Vul4J VUL4J-78 (x-stream/xstream@f38a1da3ae)",
+   "distance": 0.619
+  }
+ ],
+ "edit_applied": true,
+ "edit_message": "1 edit block(s) applied",
+ "build_ok": true,
+ "security_pass": true,
+ "functional_pass": true,
+ "fully_correct": true,
+ "attempts_used": 1,
+ "tokens": {
+  "prompt": 2752,
+  "output": 303
+ }
+}

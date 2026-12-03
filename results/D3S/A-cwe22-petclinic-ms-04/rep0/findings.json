@@ -1,0 +1,21 @@
+{
+ "case": "A-cwe22-petclinic-ms-04",
+ "config": "D3S",
+ "rep": 0,
+ "cwe": "CWE-22",
+ "vulnerable": [
+  {
+   "cwe": 22,
+   "start": 14,
+   "end": 14,
+   "method": "save",
+   "reason": "The user-controlled 'file' parameter is passed directly to Path.resolve() without validation, allowing arbitrary file writes via path traversal or absolute paths.",
+   "file": "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/UploadResource.java"
+  }
+ ],
+ "fixed": [],
+ "calls": 10,
+ "cached_calls": 8,
+ "prompt_tokens": 22619,
+ "output_tokens": 97
+}

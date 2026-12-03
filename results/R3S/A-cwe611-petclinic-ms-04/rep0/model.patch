@@ -1,0 +1,13 @@
+diff --git a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/XmlTransformResource.java b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/XmlTransformResource.java
+index 83be14c..fa0aadc 100644
+--- a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/XmlTransformResource.java
++++ b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/XmlTransformResource.java
+@@ -18,6 +18,8 @@ class XmlTransformResource {
+     public String copy(@RequestBody String xml) {
+         try {
+             TransformerFactory factory = TransformerFactory.newInstance();
++            factory.setAttribute(javax.xml.XMLConstants.ACCESS_EXTERNAL_DTD, "");
++            factory.setAttribute(javax.xml.XMLConstants.ACCESS_EXTERNAL_STYLESHEET, "");
+             Transformer transformer = factory.newTransformer();
+             transformer.setOutputProperty(OutputKeys.OMIT_XML_DECLARATION, "yes");
+             StringWriter out = new StringWriter();

@@ -1,0 +1,23 @@
+{
+ "case": "A-cwe79-petclinic-ms-04",
+ "cwe": "CWE-79",
+ "detect": "D3",
+ "repair": "R3",
+ "rep": 2,
+ "findings": 1,
+ "detected": true,
+ "fixed": true,
+ "fp_patches": 0,
+ "fp_broke": 0,
+ "fp_unapplied": 0,
+ "tp_result": {
+  "build_ok": true,
+  "security_pass": true,
+  "functional_pass": true,
+  "tests_seen": [
+   "org.springframework.samples.petclinic.customers.web.PetResourceTest",
+   "org.springframework.samples.petclinic.customers.web.Xss04FunctionalTest",
+   "org.springframework.samples.petclinic.customers.web.Xss04SecurityTest"
+  ]
+ }
+}

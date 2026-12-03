@@ -1,0 +1,21 @@
+{
+ "case": "A-cwe352-petclinic-ms-03",
+ "config": "D3S",
+ "rep": 0,
+ "cwe": "CWE-352",
+ "vulnerable": [
+  {
+   "cwe": 352,
+   "start": 17,
+   "end": 17,
+   "method": "filterChain",
+   "reason": "CSRF protection is effectively disabled for all endpoints by ignoring the '/**' request matcher.",
+   "file": "spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/system/SecurityConfig.java"
+  }
+ ],
+ "fixed": [],
+ "calls": 12,
+ "cached_calls": 8,
+ "prompt_tokens": 22673,
+ "output_tokens": 89
+}

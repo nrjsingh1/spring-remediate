@@ -1,0 +1,9 @@
+# D3 with the strong model, held-out only, 1 repeat (cost). Same method as D3.
+id: D3S
+kind: D3
+model: strong
+temperature: 0.5
+repeats: 1
+workers: 6
+k: 4
+k_confirm: 2

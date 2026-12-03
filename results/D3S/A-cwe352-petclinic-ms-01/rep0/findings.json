@@ -1,0 +1,21 @@
+{
+ "case": "A-cwe352-petclinic-ms-01",
+ "config": "D3S",
+ "rep": 0,
+ "cwe": "CWE-352",
+ "vulnerable": [
+  {
+   "cwe": 352,
+   "start": 17,
+   "end": 17,
+   "method": "filterChain",
+   "reason": "CSRF protection is explicitly disabled in the Spring Security configuration.",
+   "file": "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/config/SecurityConfig.java"
+  }
+ ],
+ "fixed": [],
+ "calls": 10,
+ "cached_calls": 8,
+ "prompt_tokens": 22199,
+ "output_tokens": 81
+}

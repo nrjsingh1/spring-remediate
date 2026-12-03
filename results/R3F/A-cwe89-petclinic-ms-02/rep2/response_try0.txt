@@ -1,0 +1,15 @@
+```java
+<<<<<<< SEARCH
+    @GetMapping("/pets/search")
+    public List<String> searchPetNames(@RequestParam("name") String name) {
+        String sql = "SELECT name FROM pets WHERE name = '" + name + "'";
+        return jdbcTemplate.queryForList(sql, String.class);
+    }
+=======
+    @GetMapping("/pets/search")
+    public List<String> searchPetNames(@RequestParam("name") String name) {
+        String sql = "SELECT name FROM pets WHERE name = ?";
+        return jdbcTemplate.queryForList(sql, String.class, name);
+    }
+>>>>>>> REPLACE
+```

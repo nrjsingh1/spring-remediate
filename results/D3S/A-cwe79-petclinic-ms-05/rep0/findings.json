@@ -1,0 +1,21 @@
+{
+ "case": "A-cwe79-petclinic-ms-05",
+ "config": "D3S",
+ "rep": 0,
+ "cwe": "CWE-79",
+ "vulnerable": [
+  {
+   "cwe": 79,
+   "start": 10,
+   "end": 10,
+   "method": "link",
+   "reason": "User input from the 'name' parameter is concatenated directly into the HTML response without escaping, causing a cross-site scripting (XSS) vulnerability.",
+   "file": "spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetLinkResource.java"
+  }
+ ],
+ "fixed": [],
+ "calls": 10,
+ "cached_calls": 8,
+ "prompt_tokens": 19778,
+ "output_tokens": 97
+}

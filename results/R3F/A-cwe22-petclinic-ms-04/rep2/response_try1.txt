@@ -1,0 +1,19 @@
+<<<<<<< SEARCH
+    @PostMapping("/uploads")
+    public String save(@RequestParam("file") String file, @RequestBody String content) throws IOException {
+        Files.createDirectories(BASE);
+        Files.writeString(BASE.resolve(file), content);
+        return "saved";
+    }
+=======
+    @PostMapping("/uploads")
+    public String save(@RequestParam("file") String file, @RequestBody String content) throws IOException {
+        Files.createDirectories(BASE);
+        Path resolvedPath = BASE.resolve(file).normalize();
+        if (!resolvedPath.toAbsolutePath().startsWith(BASE.toAbsolutePath())) {
+            throw new org.springframework.web.server.ResponseStatusException(org.springframework.http.HttpStatus.BAD_REQUEST, "Invalid file path");
+        }
+        Files.writeString(resolvedPath, content);
+        return "saved";
+    }
+>>>>>>> REPLACE

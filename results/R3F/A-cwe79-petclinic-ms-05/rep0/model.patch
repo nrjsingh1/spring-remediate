@@ -1,0 +1,19 @@
+diff --git a/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetLinkResource.java b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetLinkResource.java
+index c298846..bee25dd 100644
+--- a/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetLinkResource.java
++++ b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetLinkResource.java
+@@ -2,11 +2,13 @@ package org.springframework.samples.petclinic.vets.web;
+ 
+ import org.springframework.http.MediaType;
+ import org.springframework.web.bind.annotation.*;
++import org.springframework.web.util.UriUtils;
++import java.nio.charset.StandardCharsets;
+ 
+ @RestController
+ class VetLinkResource {
+     @GetMapping(value = "/vets/link", produces = MediaType.TEXT_HTML_VALUE)
+     public String link(@RequestParam("name") String name) {
+-        return "<a href=\"/vets?name=" + name + "\">filter</a>";
++        return "<a href=\"/vets?name=" + UriUtils.encode(name, StandardCharsets.UTF_8) + "\">filter</a>";
+     }
+ }

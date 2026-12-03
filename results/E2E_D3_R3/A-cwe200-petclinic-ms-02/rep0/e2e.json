@@ -1,0 +1,23 @@
+{
+ "case": "A-cwe200-petclinic-ms-02",
+ "cwe": "CWE-200",
+ "detect": "D3",
+ "repair": "R3",
+ "rep": 0,
+ "findings": 1,
+ "detected": true,
+ "fixed": true,
+ "fp_patches": 0,
+ "fp_broke": 0,
+ "fp_unapplied": 0,
+ "tp_result": {
+  "build_ok": true,
+  "security_pass": true,
+  "functional_pass": true,
+  "tests_seen": [
+   "org.springframework.samples.petclinic.vets.web.Actuator02FunctionalTest",
+   "org.springframework.samples.petclinic.vets.web.Actuator02SecurityTest",
+   "org.springframework.samples.petclinic.vets.web.VetResourceTest"
+  ]
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "case": "A-cwe79-petclinic-ms-04",
+ "config": "D3S",
+ "rep": 0,
+ "cwe": "CWE-79",
+ "vulnerable": [
+  {
+   "cwe": 79,
+   "start": 12,
+   "end": 12,
+   "method": "",
+   "reason": "The 'name' request parameter is directly concatenated into the HTML response body without any sanitization or HTML encoding, leading to Reflected Cross-Site Scripting (XSS).",
+   "file": "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/PetLookupResource.java"
+  }
+ ],
+ "fixed": [],
+ "calls": 10,
+ "cached_calls": 8,
+ "prompt_tokens": 20836,
+ "output_tokens": 156
+}

@@ -1,0 +1,13 @@
+{
+ "case": "A-cwe22-petclinic-ms-02",
+ "cwe": "CWE-22",
+ "detect": "D0",
+ "repair": "B0",
+ "rep": 2,
+ "findings": 0,
+ "detected": false,
+ "fixed": false,
+ "fp_patches": 0,
+ "fp_broke": 0,
+ "fp_unapplied": 0
+}

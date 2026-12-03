@@ -1,0 +1,20 @@
+{
+ "case": "B-05-logback",
+ "config": "BB0",
+ "rep": 1,
+ "track": "B",
+ "fix_scope": "single_hunk",
+ "cwe": "dependency",
+ "tokens": {
+  "prompt": 5670,
+  "output": 312
+ },
+ "edit_applied": true,
+ "edit_message": "3 edit block(s) applied",
+ "build_ok": false,
+ "tests_pass": false,
+ "targets_total": 1,
+ "targets_removed": 0,
+ "new_high_critical": [],
+ "fully_correct": false
+}

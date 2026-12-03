@@ -1,0 +1,14 @@
+diff --git a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/StatusProxyResource.java b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/StatusProxyResource.java
+index 4f424c4..89dd23b 100644
+--- a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/StatusProxyResource.java
++++ b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/StatusProxyResource.java
+@@ -14,6 +14,9 @@ class StatusProxyResource {
+ 
+     @GetMapping("/status")
+     public String status(@RequestParam("host") String host) {
++        if (!allowedHosts.contains(host)) {
++            throw new IllegalArgumentException("Invalid host");
++        }
+         return restTemplate.getForObject("http://" + host + "/health", String.class);
+     }
+ }

@@ -1,0 +1,30 @@
+{
+ "case": "A-cwe918-petclinic-ms-01",
+ "config": "D3S",
+ "rep": 0,
+ "cwe": "CWE-918",
+ "vulnerable": [
+  {
+   "cwe": 918,
+   "start": 16,
+   "end": 17,
+   "method": "fetch",
+   "reason": "The application fetches an arbitrary URL provided by the user without validation, leading to Server-Side Request Forgery (SSRF).",
+   "file": "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/UrlFetchResource.java"
+  }
+ ],
+ "fixed": [
+  {
+   "cwe": 918,
+   "start": 19,
+   "end": 25,
+   "method": "fetch",
+   "reason": "The host validation can be bypassed because RestTemplate follows HTTP redirects by default, allowing an attacker to supply a URL with an allowed host that redirects to a malicious or internal target.",
+   "file": "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/UrlFetchResource.java"
+  }
+ ],
+ "calls": 10,
+ "cached_calls": 8,
+ "prompt_tokens": 22299,
+ "output_tokens": 186
+}

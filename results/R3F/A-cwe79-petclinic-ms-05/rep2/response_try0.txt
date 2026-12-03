@@ -1,0 +1,29 @@
+```java
+<<<<<<< SEARCH
+import org.springframework.http.MediaType;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+class VetLinkResource {
+    @GetMapping(value = "/vets/link", produces = MediaType.TEXT_HTML_VALUE)
+    public String link(@RequestParam("name") String name) {
+        return "<a href=\"/vets?name=" + name + "\">filter</a>";
+    }
+}
+=======
+import org.springframework.http.MediaType;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.util.HtmlUtils;
+import org.springframework.web.util.UriUtils;
+import java.nio.charset.StandardCharsets;
+
+@RestController
+class VetLinkResource {
+    @GetMapping(value = "/vets/link", produces = MediaType.TEXT_HTML_VALUE)
+    public String link(@RequestParam("name") String name) {
+        String encodedName = UriUtils.encodeQueryParam(name, StandardCharsets.UTF_8);
+        return "<a href=\"/vets?name=" + HtmlUtils.htmlEscape(encodedName) + "\">filter</a>";
+    }
+}
+>>>>>>> REPLACE
+```

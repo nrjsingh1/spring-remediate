@@ -1,0 +1,12 @@
+diff --git a/pom.xml b/pom.xml
+index 049b006..bf8fcec 100644
+--- a/pom.xml
++++ b/pom.xml
+@@ -65,6 +65,7 @@
+     <dependency>
+       <groupId>com.h2database</groupId>
+       <artifactId>h2</artifactId>
++      <version>2.2.220</version>
+       <scope>runtime</scope>
+     </dependency>
+     <dependency>

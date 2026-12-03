@@ -1,0 +1,22 @@
+diff --git a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/XmlTransformResource.java b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/XmlTransformResource.java
+index 83be14c..7e932cd 100644
+--- a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/XmlTransformResource.java
++++ b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/XmlTransformResource.java
+@@ -3,6 +3,7 @@ package org.springframework.samples.petclinic.customers.web;
+ import org.springframework.http.HttpStatus;
+ import org.springframework.web.server.ResponseStatusException;
+ import org.springframework.web.bind.annotation.*;
++import javax.xml.XMLConstants;
+ import javax.xml.transform.OutputKeys;
+ import javax.xml.transform.Transformer;
+ import javax.xml.transform.TransformerException;
+@@ -18,6 +19,9 @@ class XmlTransformResource {
+     public String copy(@RequestBody String xml) {
+         try {
+             TransformerFactory factory = TransformerFactory.newInstance();
++            factory.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
++            factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_DTD, "");
++            factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_STYLESHEET, "");
+             Transformer transformer = factory.newTransformer();
+             transformer.setOutputProperty(OutputKeys.OMIT_XML_DECLARATION, "yes");
+             StringWriter out = new StringWriter();

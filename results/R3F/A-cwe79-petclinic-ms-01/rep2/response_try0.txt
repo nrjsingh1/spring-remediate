@@ -1,0 +1,15 @@
+<<<<<<< SEARCH
+    @GetMapping(value = "/owners/{ownerId}/card", produces = MediaType.TEXT_HTML_VALUE)
+    public String card(@PathVariable("ownerId") int ownerId) {
+        Owner owner = ownerRepository.findById(ownerId).orElseThrow();
+        return "<div class=\"owner\"><h2>" + owner.getFirstName() + " " + owner.getLastName() + "</h2></div>";
+    }
+=======
+    @GetMapping(value = "/owners/{ownerId}/card", produces = MediaType.TEXT_HTML_VALUE)
+    public String card(@PathVariable("ownerId") int ownerId) {
+        Owner owner = ownerRepository.findById(ownerId).orElseThrow();
+        String firstName = org.springframework.web.util.HtmlUtils.htmlEscape(owner.getFirstName());
+        String lastName = org.springframework.web.util.HtmlUtils.htmlEscape(owner.getLastName());
+        return "<div class=\"owner\"><h2>" + firstName + " " + lastName + "</h2></div>";
+    }
+>>>>>>> REPLACE

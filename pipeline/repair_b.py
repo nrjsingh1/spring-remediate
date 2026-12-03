@@ -50,7 +50,7 @@ def run_one(cfg, case_dir, rep):
     c = yaml.safe_load((case_dir / "case.yaml").read_text()); out = ROOT / "results" / cfg["id"] / c["id"] / f"rep{rep}"; out.mkdir(parents=True, exist_ok=True)
     v = {"case": c["id"], "config": cfg["id"], "rep": rep, "track": "B", "fix_scope": "multi_file" if c["forces_code_change"] else "single_hunk", "cwe": "dependency"}
     pkgs = {p.rsplit(" ", 1)[0] for p in c["packages"]}
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         w = tree(tmp)
         if cfg["id"] == "B1":
             r = rule_based_edit(pkgs)
