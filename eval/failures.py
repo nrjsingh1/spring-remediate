@@ -10,10 +10,10 @@ def repair_category(v):
     if not v.get("functional_pass"): return "vulnerability removed but behaviour broken"
     return "fully correct"
 def main():
-    L = ["# Failure analysis (RQ5)", "", "## Repair (dev set; one category per run)", "", "| Category | " + " | ".join(["B0", "R1", "R2", "R3"]) + " |", "|---|---|---|---|"]
-    counts = {c: collections.Counter(repair_category(json.loads(p.read_text())) for p in (ROOT / "results" / c).glob("*/rep*/verdict.json")) for c in ["B0", "R1", "R2", "R3"] if (ROOT / "results" / c).exists()}
+    L = ["# Failure analysis (RQ5)", "", "## Repair (B0 to R3: all 40 cases x 3 repeats; R3F: held-out x 3; B0S, R3S: held-out x 1; one category per run)", "", "| Category | " + " | ".join(["B0", "R1", "R2", "R3", "R3F", "B0S", "R3S"]) + " |", "|---|" + "---|" * 7]
+    counts = {c: collections.Counter(repair_category(json.loads(p.read_text())) for p in (ROOT / "results" / c).glob("*/rep*/verdict.json")) for c in ["B0", "R1", "R2", "R3", "R3F", "B0S", "R3S"] if (ROOT / "results" / c).exists()}
     cats = ["fully correct", "vulnerability remains", "vulnerability removed but behaviour broken", "does not compile", "edit could not be applied (format/match)", "model call failed"]
-    for cat in cats: L.append(f"| {cat} | " + " | ".join(str(counts.get(c, {}).get(cat, 0)) for c in ["B0", "R1", "R2", "R3"]) + " |")
+    for cat in cats: L.append(f"| {cat} | " + " | ".join(str(counts.get(c, {}).get(cat, 0)) for c in ["B0", "R1", "R2", "R3", "R3F", "B0S", "R3S"]) + " |")
     L += ["", "Which cases fail most (any config):", ""]
     bad = collections.Counter()
     for c in counts:

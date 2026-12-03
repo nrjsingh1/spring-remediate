@@ -2,7 +2,7 @@
 
 Research code for "Automated Vulnerability Remediation in Spring Boot Microservices Using Retrieval-Augmented Generation" (Research Methods in Computing, Montclair State University, Fall 2026).
 
-Status (2026-12-02): benchmark built (Track A 40 cases, Track B 10 cases), pipelines written, dev-set results for D0, D1 (partial), B0, R1 to R3, B1. Held-out runs and the report are in progress. Numbers are only in `report/results_tables.md` (generated); do not trust any number elsewhere.
+Status (2026-12-03): all experiments finished (Track A 40 cases, Track B 10 cases; D0 to D3, D3S; B0, R1 to R3, R3+F, B0S, R3S; end to end; B1, BB0). Report: `report/experiment_report.md`. Numbers are only in `report/results_tables.md` (generated); do not trust any number elsewhere.
 
 ## Run (summary)
     scripts/fetch_base_apps.sh                         # pinned base apps

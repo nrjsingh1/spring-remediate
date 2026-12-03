@@ -5,12 +5,34 @@ def run(*a): return subprocess.run([sys.executable, "-m", *a], cwd=ROOT, capture
 out = ["# Results tables (generated; do not edit by hand)", ""]
 out.append(run("eval.detection_metrics"))
 for which in ("dev", "heldout"):
-    for cfg in ("B0", "R1", "R2", "R3", "R3F"):
+    for cfg in ("B0", "R1", "R2", "R3", "R3F", "B0S", "R3S"):
         if (ROOT / "results" / cfg).exists(): out.append(run("eval.repair_metrics", cfg, which))
     out.append(f"## Paired comparisons on {which}\n")
-    for a, b in (("B0", "R1"), ("B0", "R2"), ("B0", "R3"), ("R1", "R3"), ("R3", "R3F")):
-        if (ROOT / "results" / a).exists() and (ROOT / "results" / b).exists(): out.append("- " + run("eval.stats", a, b, which).strip())
+    for a, b in (("B0", "R1"), ("B0", "R2"), ("B0", "R3"), ("R1", "R3"), ("R3", "R3F"), ("B0", "R3F"), ("R1", "R3F"), ("B0", "B0S"), ("R3", "R3S"), ("B0S", "R3S"), ("R3F", "R3S")):
+        if (ROOT / "results" / a).exists() and (ROOT / "results" / b).exists():
+            r = run("eval.stats", a, b, which).strip()
+            if r: out.append("- " + r)
     out.append("")
 for p in sorted((ROOT / "results").glob("E2E_*/summary.md")): out.append(p.read_text())
+import json
+out.append("# Track B (10 dependency cases; B1 rule-based bump, 1 run; BB0 LLM edit of pom.xml, 3 repeats)\n")
+out.append("| Case | B1 fully correct | BB0 fully correct (mean of 3) | B1 note | BB0 main failure |\n|---|---|---|---|---|")
+def tb(cfg):
+    d = {}
+    for q in (ROOT / "results" / cfg).glob("*/rep*/verdict.json"): v = json.loads(q.read_text()); d.setdefault(v["case"], []).append(v)
+    return d
+b1, bb0 = tb("B1"), tb("BB0")
+def why(v):
+    if not v.get("edit_applied"): return "edit not applied"
+    if not v.get("build_ok"): return "build error"
+    if not v.get("tests_pass"): return "tests fail"
+    if v.get("new_high_critical"): return "new HIGH/CRITICAL CVE"
+    if v.get("targets_removed") != v.get("targets_total"): return "target CVE remains"
+    return ""
+for c in sorted(b1):
+    r1, rs = b1[c], bb0.get(c, []); fails = [why(v) for v in rs if not v["fully_correct"]]
+    note = "; ".join(sorted({why(v) for v in r1 if not v["fully_correct"]}))
+    out.append(f"| {c} | {sum(v['fully_correct'] for v in r1)}/{len(r1)} | {sum(v['fully_correct'] for v in rs)/max(1,len(rs)):.2f} | {note} | {', '.join(sorted(set(fails)))} |")
+out.append(f"\nMean over cases: B1 {sum(v['fully_correct'] for r in b1.values() for v in r)/sum(len(r) for r in b1.values()):.2f}, BB0 {sum(v['fully_correct'] for r in bb0.values() for v in r)/sum(len(r) for r in bb0.values()):.2f}\n")
 out.append(run("eval.failures"))
 (ROOT / "report").mkdir(exist_ok=True); (ROOT / "report/results_tables.md").write_text("\n".join(out)); print("wrote report/results_tables.md")
