@@ -64,7 +64,7 @@ td:first-child{font-family:var(--mono);font-size:12.5px;white-space:nowrap}
     <span><span class="sw b"></span>built (segments 1 to 4c)</span>
     <span><span class="sw t"></span>not built yet</span>
     <span><span class="sw l"></span>calls an LLM</span>
-    <span>Status as of 2026-11-18. No results exist yet.</span>
+    <span>Status as of 2026-12-03. All experiments are finished; results are in report/results_tables.md.</span>
   </div>
 </header>
 
@@ -75,13 +75,13 @@ td:first-child{font-family:var(--mono);font-size:12.5px;white-space:nowrap}
       <div class="box built"><b>Base apps <span class="tag b">1 of 2 pinned</span></b>
         <small>petclinic-microservices @ e8b747ab5227 builds in a pinned Docker image, 20 tests pass. VulnerableApp planned next.</small></div>
       <div class="arrow" style="text-align:center">↓ inject or collect weaknesses</div>
-      <div class="box"><b>Benchmark cases <span class="tag t">0 of 50</span></b>
+      <div class="box"><b>Benchmark cases <span class="tag b">50 of 50</span></b>
         <small><b style="display:inline">Track A:</b> 40 code-level cases, 5 for each of 8 CWE types (89, 22, 79, 918, 502, 611, 352, 200).<br><b style="display:inline">Track B:</b> 10 to 12 vulnerable-dependency cases (Spring4Shell, Log4Shell and so on).</small>
         <small>Each case holds: vulnerable app, descriptor, security test (fails before, passes after the fix), functional tests, reference patch (hidden from the model), detection labels.</small>
         <small>Split: about 30% dev set (for tuning), about 70% held-out set (final runs only). Freeze before tuning.</small></div>
     </div>
     <div>
-      <div class="box"><b>Knowledge base in ChromaDB <span class="tag t">not built</span></b>
+      <div class="box"><b>Knowledge base in ChromaDB <span class="tag b">built (499 chunks)</span></b>
         <small>OWASP Cheat Sheets, MITRE CWE entries, Spring Security and Boot docs, scanner rule descriptions, validated before/after patches tagged by CWE.</small>
         <small>Patches that belong to a benchmark case are excluded. Hybrid retrieval: filter by CWE, then rank by vector similarity.</small></div>
       <div class="box built" style="margin-top:10px"><b>Tooling <span class="tag b">partly built</span></b>
@@ -154,13 +154,13 @@ td:first-child{font-family:var(--mono);font-size:12.5px;white-space:nowrap}
   <h2>6. Schedule to Dec 16 (plan section 6, with where you are)</h2>
   <div class="scroll"><table>
     <tr><th>Week</th><th>Plan</th><th>Status</th></tr>
-    <tr><td>1 Oct 27 – Nov 1</td><td>Repo, Docker base, scanners, case format, first 5 cases, start harness</td><td>Partly: segments 1 to 4c done; 4d, 5, 6 open</td></tr>
-    <tr><td>2 Nov 2 – 8</td><td>15 cases, harness complete, B0 and D0 running</td><td>Not done</td></tr>
-    <tr><td>3 Nov 9 – 15</td><td>40 cases, ChromaDB, R1 to R3, freeze split</td><td>Not done</td></tr>
-    <tr class="now"><td>4 Nov 16 – 22</td><td>D1 to D3, scoring script, tune on dev set, end to end</td><td>Current week</td></tr>
-    <tr><td>5 Nov 23 – 29</td><td>Track B, 10 to 12 cases</td><td>Not started</td></tr>
-    <tr><td>6 Nov 30 – Dec 6</td><td>Final runs on held-out sets, 3 repeats</td><td>Not started</td></tr>
-    <tr><td>7 Dec 7 – 13</td><td>Statistics, failure analysis, README, demo</td><td>Not started</td></tr>
+    <tr><td>1 Oct 27 – Nov 1</td><td>Repo, Docker base, scanners, case format, first 5 cases, start harness</td><td>Done (late, finished by Dec 2)</td></tr>
+    <tr><td>2 Nov 2 – 8</td><td>15 cases, harness complete, B0 and D0 running</td><td>Done (late)</td></tr>
+    <tr><td>3 Nov 9 – 15</td><td>40 cases, ChromaDB, R1 to R3, freeze split</td><td>Done (late)</td></tr>
+    <tr><td>4 Nov 16 – 22</td><td>D1 to D3, scoring script, tune on dev set, end to end</td><td>Done (Dec 2 to 3)</td></tr>
+    <tr><td>5 Nov 23 – 29</td><td>Track B, 10 to 12 cases</td><td>Done (10 cases)</td></tr>
+    <tr><td>6 Nov 30 – Dec 6</td><td>Final runs on held-out sets, 3 repeats</td><td>Done Dec 3 (strong model 1 repeat)</td></tr>
+    <tr class="now"><td>7 Dec 7 – 13</td><td>Statistics, failure analysis, README, demo</td><td>Report written; demo not made</td></tr>
     <tr><td>Dec 14 – 16</td><td>Submit code, benchmark, experiment report</td><td>Due Dec 16</td></tr>
   </table></div>
 </section>
