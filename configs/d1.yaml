@@ -1,0 +1,6 @@
+# D1: LLM only, no retrieval, file by file
+id: D1
+model: cheap
+temperature: 0.5
+repeats: 3
+workers: 6

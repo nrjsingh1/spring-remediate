@@ -1,0 +1,8 @@
+# D3: Semgrep candidates confirmed by LLM with CWE-filtered retrieval, plus LLM sweep of unflagged web-facing files
+id: D3
+model: cheap
+temperature: 0.5
+repeats: 3
+workers: 6
+k: 4
+k_confirm: 2

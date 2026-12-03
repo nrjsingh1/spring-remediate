@@ -1,0 +1,7 @@
+# D2: LLM + retrieved guidelines (top 4 by similarity to the file), file by file
+id: D2
+model: cheap
+temperature: 0.5
+repeats: 3
+workers: 6
+k: 4

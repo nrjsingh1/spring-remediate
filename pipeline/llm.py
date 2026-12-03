@@ -18,16 +18,17 @@ def _env():
 def model_id(key):
     return yaml.safe_load((ROOT / "configs/models.yaml").read_text())[key]["id"]
 
-def call(prompt, system=None, model="cheap", temperature=0.5, repeat=0, max_tokens=8192, tag=""):
+def call(prompt, system=None, model="cheap", temperature=0.5, repeat=0, max_tokens=8192, tag="", json_mode=False):
     """Returns {"text", "usage", "model", "cached"}. Raises RuntimeError after repeated failures."""
     mid = model_id(model)
-    key = hashlib.sha256(json.dumps([mid, system, prompt, temperature, repeat, max_tokens]).encode()).hexdigest()
+    key = hashlib.sha256(json.dumps([mid, system, prompt, temperature, repeat, max_tokens] + ([True] if json_mode else [])).encode()).hexdigest()
     cf = CACHE / f"{key}.json"
     if cf.exists():
         d = json.loads(cf.read_text()); d["cached"] = True; return d
     secret = _env()["GEMINI_API_KEY" if model != "strong" else "STRONG_MODEL_API_KEY"]
     body = {"contents": [{"parts": [{"text": prompt}]}],
             "generationConfig": {"temperature": temperature, "maxOutputTokens": max_tokens}}
+    if json_mode: body["generationConfig"]["responseMimeType"] = "application/json"
     if system: body["systemInstruction"] = {"parts": [{"text": system}]}
     req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{mid}:generateContent",
                                  data=json.dumps(body).encode(), headers={"x-goog-api-key": secret, "Content-Type": "application/json"})
