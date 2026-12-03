@@ -1,0 +1,21 @@
+{
+ "case": "A-cwe611-petclinic-ms-05",
+ "config": "D1",
+ "rep": 1,
+ "cwe": "CWE-611",
+ "vulnerable": [
+  {
+   "cwe": 611,
+   "start": 19,
+   "end": 20,
+   "method": "parse",
+   "reason": "DocumentBuilderFactory is instantiated with default settings where external entity processing (XXE) is not explicitly disabled, allowing potential external entity injection.",
+   "file": "spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/XmlFormResource.java"
+  }
+ ],
+ "fixed": [],
+ "calls": 18,
+ "cached_calls": 16,
+ "prompt_tokens": 15188,
+ "output_tokens": 103
+}

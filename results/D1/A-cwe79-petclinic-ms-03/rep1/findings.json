@@ -1,0 +1,21 @@
+{
+ "case": "A-cwe79-petclinic-ms-03",
+ "config": "D1",
+ "rep": 1,
+ "cwe": "CWE-79",
+ "vulnerable": [
+  {
+   "cwe": 79,
+   "start": 10,
+   "end": 14,
+   "method": "report",
+   "reason": "Unsanitized user input from the 'description' request parameter is directly concatenated into an HTML string and returned with a text/html content type, resulting in a reflected Cross-Site Scripting (",
+   "file": "spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/VisitReportResource.java"
+  }
+ ],
+ "fixed": [],
+ "calls": 14,
+ "cached_calls": 12,
+ "prompt_tokens": 12614,
+ "output_tokens": 115
+}

@@ -1,0 +1,21 @@
+{
+ "case": "A-cwe79-petclinic-ms-01",
+ "config": "D1",
+ "rep": 0,
+ "cwe": "CWE-79",
+ "vulnerable": [
+  {
+   "cwe": 79,
+   "start": 16,
+   "end": 20,
+   "method": "card",
+   "reason": "Unescaped user-controlled database properties (owner first and last name) are concatenated directly into an HTML response string.",
+   "file": "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/OwnerCardResource.java"
+  }
+ ],
+ "fixed": [],
+ "calls": 34,
+ "cached_calls": 32,
+ "prompt_tokens": 31123,
+ "output_tokens": 115
+}

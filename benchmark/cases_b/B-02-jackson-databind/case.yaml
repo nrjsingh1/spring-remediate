@@ -1,0 +1,19 @@
+id: B-02-jackson-databind
+track: B
+base_app: petclinic-boot2
+packages:
+- com.fasterxml.jackson.core:jackson-databind 2.13.3
+module: .
+target_cves:
+- CVE-2022-42003
+- CVE-2022-42004
+forces_code_change: false
+note: override the Jackson BOM property
+scanner_findings:
+- 'com.fasterxml.jackson.core:jackson-databind 2.13.3: CVE-2022-42003 (HIGH) fixed in 2.12.7.1, 2.13.4.2'
+- 'com.fasterxml.jackson.core:jackson-databind 2.13.3: CVE-2022-42004 (HIGH) fixed in 2.12.7.1, 2.13.4'
+- 'com.fasterxml.jackson.core:jackson-databind 2.13.3: CVE-2026-54512 (HIGH) fixed in 2.18.8, 3.1.4, 2.21.4'
+- 'com.fasterxml.jackson.core:jackson-databind 2.13.3: CVE-2026-54513 (HIGH) fixed in 2.18.8, 2.21.4, 3.1.4'
+- 'com.fasterxml.jackson.core:jackson-databind 2.13.3: CVE-2026-91776 (HIGH) fixed in 2.18.11, 2.21.7, 2.22.3'
+- 'com.fasterxml.jackson.core:jackson-databind 2.13.3: CVE-2026-91777 (HIGH) fixed in 2.21.7, 2.18.11, 2.22.3'
+build_cmd: mvn test (online Maven; dependencies come from Maven Central)

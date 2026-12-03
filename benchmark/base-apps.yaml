@@ -11,3 +11,11 @@ apps:
     spring_boot: 4.0.1
     spring_cloud: 2025.1.0
     pinned_on: 2026-11-05
+  - name: petclinic-boot2
+    repo: https://github.com/spring-projects/spring-petclinic.git
+    commit: 6f9dbf5a9edc57f89ea3d1fb5f9e6cf4975d63bf   # 2022-08 last Boot 2.7.1 state before the Boot 3 upgrade; used for Track B (vulnerable dependencies)
+    license: Apache-2.0
+    build: maven
+    java: 17          # pom says 1.8; built with the JDK 17 image
+    spring_boot: 2.7.1
+    pinned_on: 2026-12-02

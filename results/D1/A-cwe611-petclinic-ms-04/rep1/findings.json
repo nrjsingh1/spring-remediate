@@ -1,0 +1,21 @@
+{
+ "case": "A-cwe611-petclinic-ms-04",
+ "config": "D1",
+ "rep": 1,
+ "cwe": "CWE-611",
+ "vulnerable": [
+  {
+   "cwe": 611,
+   "start": 20,
+   "end": 24,
+   "method": "copy",
+   "reason": "The TransformerFactory parses untrusted XML input without disabling external DTDs or external entities, leading to XML External Entity (XXE) processing.",
+   "file": "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/XmlTransformResource.java"
+  }
+ ],
+ "fixed": [],
+ "calls": 34,
+ "cached_calls": 32,
+ "prompt_tokens": 31380,
+ "output_tokens": 121
+}

@@ -1,0 +1,21 @@
+{
+ "case": "A-cwe352-petclinic-ms-05",
+ "config": "D1",
+ "rep": 1,
+ "cwe": "CWE-352",
+ "vulnerable": [
+  {
+   "cwe": 352,
+   "start": 18,
+   "end": 25,
+   "method": "filterChain",
+   "reason": "CSRF protection can be entirely disabled via configuration, leaving state-changing requests vulnerable to cross-site request forgery attacks.",
+   "file": "spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/system/SecurityConfig.java"
+  }
+ ],
+ "fixed": [],
+ "calls": 20,
+ "cached_calls": 17,
+ "prompt_tokens": 15932,
+ "output_tokens": 103
+}

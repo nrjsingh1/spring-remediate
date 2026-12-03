@@ -1,0 +1,12 @@
+{
+ "case": "A-cwe79-petclinic-ms-01",
+ "config": "D1",
+ "rep": 2,
+ "cwe": "CWE-79",
+ "vulnerable": [],
+ "fixed": [],
+ "calls": 34,
+ "cached_calls": 32,
+ "prompt_tokens": 31123,
+ "output_tokens": 34
+}

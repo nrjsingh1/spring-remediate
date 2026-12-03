@@ -1,0 +1,21 @@
+{
+ "case": "A-cwe918-petclinic-ms-04",
+ "config": "D1",
+ "rep": 0,
+ "cwe": "CWE-918",
+ "vulnerable": [
+  {
+   "cwe": 918,
+   "start": 15,
+   "end": 18,
+   "method": "status",
+   "reason": "The application makes an outbound HTTP request using a user-controlled 'host' parameter without validating it against the allowed hosts list, leading to Server-Side Request Forgery.",
+   "file": "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/StatusProxyResource.java"
+  }
+ ],
+ "fixed": [],
+ "calls": 34,
+ "cached_calls": 32,
+ "prompt_tokens": 31093,
+ "output_tokens": 126
+}

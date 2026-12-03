@@ -1,0 +1,21 @@
+{
+ "case": "A-cwe502-petclinic-ms-01",
+ "config": "D1",
+ "rep": 1,
+ "cwe": "CWE-502",
+ "vulnerable": [
+  {
+   "cwe": 502,
+   "start": 10,
+   "end": 18,
+   "method": "importNote",
+   "reason": "Unsafe deserialization occurs when untrusted request body data is passed directly into an ObjectInputStream.",
+   "file": "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/NoteImportResource.java"
+  }
+ ],
+ "fixed": [],
+ "calls": 36,
+ "cached_calls": 33,
+ "prompt_tokens": 31788,
+ "output_tokens": 114
+}

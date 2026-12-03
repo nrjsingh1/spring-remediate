@@ -1,0 +1,14 @@
+id: B-01-snakeyaml
+track: B
+base_app: petclinic-boot2
+packages:
+- org.yaml:snakeyaml 1.30
+module: .
+target_cves:
+- CVE-2022-25857
+forces_code_change: false
+note: override the Boot-managed version property
+scanner_findings:
+- 'org.yaml:snakeyaml 1.30: CVE-2022-1471 (HIGH) fixed in 2.0'
+- 'org.yaml:snakeyaml 1.30: CVE-2022-25857 (HIGH) fixed in 1.31'
+build_cmd: mvn test (online Maven; dependencies come from Maven Central)

@@ -1,0 +1,21 @@
+{
+ "case": "A-cwe200-petclinic-ms-03",
+ "config": "D1",
+ "rep": 1,
+ "cwe": "CWE-200",
+ "vulnerable": [
+  {
+   "cwe": 200,
+   "start": 6,
+   "end": 10,
+   "method": "management.endpoints.web.exposure.include",
+   "reason": "Exposing sensitive actuator endpoints like env, heapdump, and threaddump leads to information exposure of system internals.",
+   "file": "spring-petclinic-visits-service/src/main/resources/application.yml"
+  }
+ ],
+ "fixed": [],
+ "calls": 12,
+ "cached_calls": 5,
+ "prompt_tokens": 11636,
+ "output_tokens": 100
+}

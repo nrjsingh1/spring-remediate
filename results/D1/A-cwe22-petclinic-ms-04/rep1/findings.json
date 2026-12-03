@@ -1,0 +1,21 @@
+{
+ "case": "A-cwe22-petclinic-ms-04",
+ "config": "D1",
+ "rep": 1,
+ "cwe": "CWE-22",
+ "vulnerable": [
+  {
+   "cwe": 22,
+   "start": 11,
+   "end": 16,
+   "method": "save",
+   "reason": "User-controlled parameter 'file' is used directly in BASE.resolve(file) without sanitization, leading to a path traversal vulnerability.",
+   "file": "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/UploadResource.java"
+  }
+ ],
+ "fixed": [],
+ "calls": 34,
+ "cached_calls": 32,
+ "prompt_tokens": 30935,
+ "output_tokens": 119
+}

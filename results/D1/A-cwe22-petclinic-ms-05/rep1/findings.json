@@ -1,0 +1,21 @@
+{
+ "case": "A-cwe22-petclinic-ms-05",
+ "config": "D1",
+ "rep": 1,
+ "cwe": "CWE-22",
+ "vulnerable": [
+  {
+   "cwe": 22,
+   "start": 11,
+   "end": 14,
+   "method": "template",
+   "reason": "User-controlled request parameter 'name' is concatenated into a file path without proper validation, leading to potential path traversal.",
+   "file": "spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetTemplateResource.java"
+  }
+ ],
+ "fixed": [],
+ "calls": 18,
+ "cached_calls": 16,
+ "prompt_tokens": 14860,
+ "output_tokens": 99
+}

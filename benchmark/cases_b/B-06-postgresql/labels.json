@@ -1,0 +1,9 @@
+{
+ "case_id": "B-06-postgresql",
+ "packages": [
+  "org.postgresql:postgresql@42.3.6"
+ ],
+ "cves": [
+  "CVE-2022-31197"
+ ]
+}

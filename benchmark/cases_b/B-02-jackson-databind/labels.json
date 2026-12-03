@@ -1,0 +1,10 @@
+{
+ "case_id": "B-02-jackson-databind",
+ "packages": [
+  "com.fasterxml.jackson.core:jackson-databind@2.13.3"
+ ],
+ "cves": [
+  "CVE-2022-42003",
+  "CVE-2022-42004"
+ ]
+}

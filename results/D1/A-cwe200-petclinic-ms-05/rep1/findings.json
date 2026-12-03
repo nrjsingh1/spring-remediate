@@ -1,0 +1,29 @@
+{
+ "case": "A-cwe200-petclinic-ms-05",
+ "config": "D1",
+ "rep": 1,
+ "cwe": "CWE-200",
+ "vulnerable": [
+  {
+   "cwe": 200,
+   "start": 10,
+   "end": 10,
+   "method": "management.endpoints.web.exposure.include",
+   "reason": "Exposing the sensitive 'env' actuator endpoint allows unauthorized users to view environment variables and configuration properties.",
+   "file": "spring-petclinic-vets-service/src/main/resources/application.yml"
+  },
+  {
+   "cwe": 200,
+   "start": 12,
+   "end": 13,
+   "method": "management.endpoint.env.show-values",
+   "reason": "Setting show-values to ALWAYS reveals sensitive configuration property values in plaintext via the actuator env endpoint.",
+   "file": "spring-petclinic-vets-service/src/main/resources/application.yml"
+  }
+ ],
+ "fixed": [],
+ "calls": 16,
+ "cached_calls": 14,
+ "prompt_tokens": 13882,
+ "output_tokens": 185
+}

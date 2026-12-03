@@ -1,0 +1,21 @@
+{
+ "case": "A-cwe611-petclinic-ms-03",
+ "config": "D1",
+ "rep": 0,
+ "cwe": "CWE-611",
+ "vulnerable": [
+  {
+   "cwe": 611,
+   "start": 17,
+   "end": 18,
+   "method": "read",
+   "reason": "XMLInputFactory is instantiated without disabling external entities and DTDs, leading to potential XML External Entity (XXE) injection.",
+   "file": "spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/VisitXmlResource.java"
+  }
+ ],
+ "fixed": [],
+ "calls": 14,
+ "cached_calls": 12,
+ "prompt_tokens": 13012,
+ "output_tokens": 98
+}

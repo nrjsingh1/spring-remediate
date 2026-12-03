@@ -1,0 +1,12 @@
+{
+ "case_id": "B-09-spring-boot",
+ "packages": [
+  "org.springframework.boot:spring-boot@2.7.1",
+  "org.springframework.boot:spring-boot-actuator-autoconfigure@2.7.1",
+  "org.springframework.boot:spring-boot-autoconfigure@2.7.1"
+ ],
+ "cves": [
+  "CVE-2023-20873",
+  "CVE-2023-20883"
+ ]
+}

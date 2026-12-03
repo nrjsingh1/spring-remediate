@@ -1,0 +1,9 @@
+{
+ "case_id": "B-03-h2",
+ "packages": [
+  "com.h2database:h2@2.1.214"
+ ],
+ "cves": [
+  "CVE-2022-45868"
+ ]
+}

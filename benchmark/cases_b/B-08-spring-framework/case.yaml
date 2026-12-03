@@ -1,0 +1,33 @@
+id: B-08-spring-framework
+track: B
+base_app: petclinic-boot2
+packages:
+- org.springframework:spring-core 5.3.21
+- org.springframework:spring-expression 5.3.21
+- org.springframework:spring-web 5.3.21
+- org.springframework:spring-webmvc 5.3.21
+module: .
+target_cves:
+- CVE-2023-20860
+- CVE-2023-20863
+- CVE-2024-22243
+- CVE-2024-22259
+- CVE-2024-22262
+forces_code_change: false
+note: four packages, one property
+scanner_findings:
+- 'org.springframework:spring-core 5.3.21: CVE-2025-41249 (HIGH) fixed in 6.2.11'
+- 'org.springframework:spring-expression 5.3.21: CVE-2023-20863 (HIGH) fixed in 6.0.8, 5.3.27, 5.2.24.RELEASE'
+- 'org.springframework:spring-expression 5.3.21: CVE-2026-41849 (HIGH) fixed in no fixed version listed'
+- 'org.springframework:spring-expression 5.3.21: CVE-2026-41850 (HIGH) fixed in 7.0.8, 6.2.19'
+- 'org.springframework:spring-web 5.3.21: CVE-2016-1000027 (CRITICAL) fixed in 6.0.0'
+- 'org.springframework:spring-web 5.3.21: CVE-2024-22243 (HIGH) fixed in 6.1.4, 6.0.17, 5.3.32'
+- 'org.springframework:spring-web 5.3.21: CVE-2024-22259 (HIGH) fixed in 6.1.5, 6.0.18, 5.3.33'
+- 'org.springframework:spring-web 5.3.21: CVE-2024-22262 (HIGH) fixed in 5.3.34, 6.0.19, 6.1.6'
+- 'org.springframework:spring-webmvc 5.3.21: CVE-2023-20860 (CRITICAL) fixed in 6.0.7, 5.3.26'
+- 'org.springframework:spring-webmvc 5.3.21: CVE-2024-38816 (HIGH) fixed in 6.1.13'
+- 'org.springframework:spring-webmvc 5.3.21: CVE-2024-38819 (HIGH) fixed in 6.1.14'
+- 'org.springframework:spring-webmvc 5.3.21: CVE-2026-41842 (HIGH) fixed in 7.0.8, 6.2.19'
+- 'org.springframework:spring-webmvc 5.3.21: CVE-2026-41845 (HIGH) fixed in 7.0.8, 6.2.19'
+- 'org.springframework:spring-webmvc 5.3.21: CVE-2026-47884 (CRITICAL) fixed in 7.0.9'
+build_cmd: mvn test (online Maven; dependencies come from Maven Central)

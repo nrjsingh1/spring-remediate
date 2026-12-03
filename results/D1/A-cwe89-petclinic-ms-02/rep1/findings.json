@@ -1,0 +1,21 @@
+{
+ "case": "A-cwe89-petclinic-ms-02",
+ "config": "D1",
+ "rep": 1,
+ "cwe": "CWE-89",
+ "vulnerable": [
+  {
+   "cwe": 89,
+   "start": 21,
+   "end": 22,
+   "method": "searchPetNames",
+   "reason": "User-supplied input parameter 'name' is directly concatenated into the SQL query string, enabling SQL injection.",
+   "file": "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/PetSearchResource.java"
+  }
+ ],
+ "fixed": [],
+ "calls": 34,
+ "cached_calls": 32,
+ "prompt_tokens": 31064,
+ "output_tokens": 114
+}

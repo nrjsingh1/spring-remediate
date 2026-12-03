@@ -1,0 +1,9 @@
+{
+ "case_id": "B-10-mysql-connector",
+ "packages": [
+  "mysql:mysql-connector-java@8.0.29"
+ ],
+ "cves": [
+  "CVE-2023-22102"
+ ]
+}

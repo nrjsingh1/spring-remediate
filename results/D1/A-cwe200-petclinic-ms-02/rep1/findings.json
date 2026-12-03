@@ -1,0 +1,21 @@
+{
+ "case": "A-cwe200-petclinic-ms-02",
+ "config": "D1",
+ "rep": 1,
+ "cwe": "CWE-200",
+ "vulnerable": [
+  {
+   "cwe": 200,
+   "start": 1,
+   "end": 1,
+   "method": "management.endpoints.web.exposure.include",
+   "reason": "Exposing all actuator endpoints indiscriminately leads to severe information exposure of sensitive metrics, environment variables, and configuration details.",
+   "file": "spring-petclinic-vets-service/src/main/resources/application.properties"
+  }
+ ],
+ "fixed": [],
+ "calls": 18,
+ "cached_calls": 9,
+ "prompt_tokens": 14399,
+ "output_tokens": 105
+}

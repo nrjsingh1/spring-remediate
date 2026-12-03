@@ -1,0 +1,13 @@
+id: B-03-h2
+track: B
+base_app: petclinic-boot2
+packages:
+- com.h2database:h2 2.1.214
+module: .
+target_cves:
+- CVE-2022-45868
+forces_code_change: false
+note: override the Boot-managed version property
+scanner_findings:
+- 'com.h2database:h2 2.1.214: CVE-2022-45868 (HIGH) fixed in 2.2.220'
+build_cmd: mvn test (online Maven; dependencies come from Maven Central)

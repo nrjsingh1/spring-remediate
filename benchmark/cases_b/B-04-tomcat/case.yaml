@@ -1,0 +1,69 @@
+id: B-04-tomcat
+track: B
+base_app: petclinic-boot2
+packages:
+- org.apache.tomcat.embed:tomcat-embed-core 9.0.64
+module: .
+target_cves:
+- CVE-2022-42252
+- CVE-2022-45143
+- CVE-2023-24998
+- CVE-2023-46589
+- CVE-2024-34750
+- CVE-2024-38286
+- CVE-2024-50379
+- CVE-2024-56337
+- CVE-2025-24813
+- CVE-2025-48988
+- CVE-2025-48989
+- CVE-2025-52520
+- CVE-2025-53506
+- CVE-2025-55752
+- CVE-2026-24880
+- CVE-2026-34483
+- CVE-2026-34487
+- CVE-2026-41284
+- CVE-2026-41293
+- CVE-2026-42498
+- CVE-2026-43512
+- CVE-2026-43513
+- CVE-2026-43515
+- CVE-2026-53404
+- CVE-2026-55276
+- CVE-2026-55957
+- CVE-2026-65182
+- CVE-2026-65905
+- CVE-2026-68525
+forces_code_change: false
+note: 45 findings on one package; newest 9.0 release on Maven Central (9.0.107 still carries a later CVE)
+scanner_findings:
+- 'org.apache.tomcat.embed:tomcat-embed-core 9.0.64: CVE-2022-42252 (HIGH) fixed in 8.5.83, 9.0.68, 10.0.27, 10.1.1'
+- 'org.apache.tomcat.embed:tomcat-embed-core 9.0.64: CVE-2022-45143 (HIGH) fixed in 8.5.84, 9.0.69, 10.1.2'
+- 'org.apache.tomcat.embed:tomcat-embed-core 9.0.64: CVE-2023-24998 (HIGH) fixed in 10.1.5, 11.0.0-M5, 8.5.88, 9.0.71'
+- 'org.apache.tomcat.embed:tomcat-embed-core 9.0.64: CVE-2023-46589 (HIGH) fixed in 11.0.0-M11, 10.1.16, 9.0.83, 8.5.96'
+- 'org.apache.tomcat.embed:tomcat-embed-core 9.0.64: CVE-2024-34750 (HIGH) fixed in 11.0.0-M21, 10.1.25, 9.0.90'
+- 'org.apache.tomcat.embed:tomcat-embed-core 9.0.64: CVE-2024-38286 (HIGH) fixed in 11.0.0-M21, 10.1.25, 9.0.90'
+- 'org.apache.tomcat.embed:tomcat-embed-core 9.0.64: CVE-2024-50379 (HIGH) fixed in 11.0.2, 10.1.34, 9.0.98'
+- 'org.apache.tomcat.embed:tomcat-embed-core 9.0.64: CVE-2024-56337 (HIGH) fixed in 11.0.2, 10.1.34, 9.0.98'
+- 'org.apache.tomcat.embed:tomcat-embed-core 9.0.64: CVE-2025-24813 (CRITICAL) fixed in 11.0.3, 10.1.35, 9.0.99'
+- 'org.apache.tomcat.embed:tomcat-embed-core 9.0.64: CVE-2025-48988 (HIGH) fixed in 11.0.8, 10.1.42, 9.0.106'
+- 'org.apache.tomcat.embed:tomcat-embed-core 9.0.64: CVE-2025-48989 (HIGH) fixed in 11.0.10, 10.1.44, 9.0.108'
+- 'org.apache.tomcat.embed:tomcat-embed-core 9.0.64: CVE-2025-52520 (HIGH) fixed in 11.0.9, 10.1.43, 9.0.107'
+- 'org.apache.tomcat.embed:tomcat-embed-core 9.0.64: CVE-2025-53506 (HIGH) fixed in 9.0.107, 10.1.43, 11.0.9'
+- 'org.apache.tomcat.embed:tomcat-embed-core 9.0.64: CVE-2025-55752 (HIGH) fixed in 11.0.11, 10.1.45, 9.0.109'
+- 'org.apache.tomcat.embed:tomcat-embed-core 9.0.64: CVE-2026-24880 (HIGH) fixed in 9.0.116, 10.1.52, 11.0.20'
+- 'org.apache.tomcat.embed:tomcat-embed-core 9.0.64: CVE-2026-34483 (HIGH) fixed in 9.0.116, 10.1.54, 11.0.21'
+- 'org.apache.tomcat.embed:tomcat-embed-core 9.0.64: CVE-2026-34487 (HIGH) fixed in 9.0.117, 10.1.54, 11.0.21'
+- 'org.apache.tomcat.embed:tomcat-embed-core 9.0.64: CVE-2026-41284 (HIGH) fixed in 9.0.118, 10.1.55, 11.0.22'
+- 'org.apache.tomcat.embed:tomcat-embed-core 9.0.64: CVE-2026-41293 (CRITICAL) fixed in 9.0.118, 10.1.55, 11.0.22'
+- 'org.apache.tomcat.embed:tomcat-embed-core 9.0.64: CVE-2026-42498 (HIGH) fixed in 9.0.118, 10.1.55, 11.0.22'
+- 'org.apache.tomcat.embed:tomcat-embed-core 9.0.64: CVE-2026-43512 (CRITICAL) fixed in 9.0.118, 10.1.55, 11.0.22'
+- 'org.apache.tomcat.embed:tomcat-embed-core 9.0.64: CVE-2026-43513 (HIGH) fixed in 9.0.118, 10.1.55, 11.0.22'
+- 'org.apache.tomcat.embed:tomcat-embed-core 9.0.64: CVE-2026-43515 (CRITICAL) fixed in 9.0.118, 10.1.55, 11.0.22'
+- 'org.apache.tomcat.embed:tomcat-embed-core 9.0.64: CVE-2026-53404 (HIGH) fixed in 11.0.23, 10.1.56, 9.0.119'
+- 'org.apache.tomcat.embed:tomcat-embed-core 9.0.64: CVE-2026-55276 (CRITICAL) fixed in 11.0.23, 10.1.56, 9.0.119'
+- 'org.apache.tomcat.embed:tomcat-embed-core 9.0.64: CVE-2026-55957 (HIGH) fixed in 11.0.5, 10.1.37, 9.0.101'
+- 'org.apache.tomcat.embed:tomcat-embed-core 9.0.64: CVE-2026-65182 (CRITICAL) fixed in 11.0.25, 10.1.58, 9.0.121'
+- 'org.apache.tomcat.embed:tomcat-embed-core 9.0.64: CVE-2026-65905 (CRITICAL) fixed in 11.0.25, 10.1.58, 9.0.121'
+- 'org.apache.tomcat.embed:tomcat-embed-core 9.0.64: CVE-2026-68525 (CRITICAL) fixed in 11.0.25, 10.1.58, 9.0.121'
+build_cmd: mvn test (online Maven; dependencies come from Maven Central)

@@ -1,0 +1,30 @@
+{
+ "case": "A-cwe79-petclinic-ms-04",
+ "config": "D1",
+ "rep": 1,
+ "cwe": "CWE-79",
+ "vulnerable": [
+  {
+   "cwe": 79,
+   "start": 10,
+   "end": 13,
+   "method": "lookup",
+   "reason": "Unescaped user input 'name' is directly concatenated into an HTML response body, leading to Reflected Cross-Site Scripting (XSS).",
+   "file": "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/PetLookupResource.java"
+  }
+ ],
+ "fixed": [
+  {
+   "cwe": 79,
+   "start": 10,
+   "end": 13,
+   "method": "lookup",
+   "reason": "Unescaped user input 'name' is directly concatenated into an HTML response string, leading to Reflected Cross-Site Scripting (XSS).",
+   "file": "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/PetLookupResource.java"
+  }
+ ],
+ "calls": 34,
+ "cached_calls": 32,
+ "prompt_tokens": 30890,
+ "output_tokens": 208
+}

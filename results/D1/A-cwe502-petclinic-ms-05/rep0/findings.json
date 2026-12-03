@@ -1,0 +1,21 @@
+{
+ "case": "A-cwe502-petclinic-ms-05",
+ "config": "D1",
+ "rep": 0,
+ "cwe": "CWE-502",
+ "vulnerable": [
+  {
+   "cwe": 502,
+   "start": 13,
+   "end": 14,
+   "method": "upload",
+   "reason": "Unsafe deserialization occurs when instantiating an ObjectInputStream directly from untrusted multipart file input.",
+   "file": "spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/ImportFileResource.java"
+  }
+ ],
+ "fixed": [],
+ "calls": 20,
+ "cached_calls": 18,
+ "prompt_tokens": 15716,
+ "output_tokens": 98
+}

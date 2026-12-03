@@ -1,0 +1,16 @@
+{
+ "case_id": "B-08-spring-framework",
+ "packages": [
+  "org.springframework:spring-core@5.3.21",
+  "org.springframework:spring-expression@5.3.21",
+  "org.springframework:spring-web@5.3.21",
+  "org.springframework:spring-webmvc@5.3.21"
+ ],
+ "cves": [
+  "CVE-2023-20860",
+  "CVE-2023-20863",
+  "CVE-2024-22243",
+  "CVE-2024-22259",
+  "CVE-2024-22262"
+ ]
+}

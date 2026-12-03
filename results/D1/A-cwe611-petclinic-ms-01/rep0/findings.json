@@ -1,0 +1,21 @@
+{
+ "case": "A-cwe611-petclinic-ms-01",
+ "config": "D1",
+ "rep": 0,
+ "cwe": "CWE-611",
+ "vulnerable": [
+  {
+   "cwe": 611,
+   "start": 16,
+   "end": 25,
+   "method": "parse",
+   "reason": "DocumentBuilderFactory is instantiated without disabling external DTDs and external general entities, leading to XML External Entity (XXE) injection.",
+   "file": "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/NoteXmlResource.java"
+  }
+ ],
+ "fixed": [],
+ "calls": 34,
+ "cached_calls": 32,
+ "prompt_tokens": 31240,
+ "output_tokens": 119
+}

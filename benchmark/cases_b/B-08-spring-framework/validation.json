@@ -1,0 +1,23 @@
+{
+ "tests_pass": true,
+ "test_summary": [
+  "41",
+  "0",
+  "0",
+  "1"
+ ],
+ "targets_removed": 5,
+ "targets_still_present": [
+  "CVE-2016-1000027",
+  "CVE-2024-38816",
+  "CVE-2024-38819",
+  "CVE-2025-41249",
+  "CVE-2026-41842",
+  "CVE-2026-41845",
+  "CVE-2026-41849",
+  "CVE-2026-41850",
+  "CVE-2026-47884"
+ ],
+ "new_high_critical": [],
+ "valid": true
+}

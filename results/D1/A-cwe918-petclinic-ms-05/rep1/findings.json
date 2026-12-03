@@ -1,0 +1,21 @@
+{
+ "case": "A-cwe918-petclinic-ms-05",
+ "config": "D1",
+ "rep": 1,
+ "cwe": "CWE-918",
+ "vulnerable": [
+  {
+   "cwe": 918,
+   "start": 15,
+   "end": 18,
+   "method": "image",
+   "reason": "The application fetches a URL directly from a user-controlled request parameter without validating it against the allowed-hosts configuration.",
+   "file": "spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/ImageProxyResource.java"
+  }
+ ],
+ "fixed": [],
+ "calls": 18,
+ "cached_calls": 16,
+ "prompt_tokens": 15011,
+ "output_tokens": 99
+}

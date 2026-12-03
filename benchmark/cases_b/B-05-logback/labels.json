@@ -1,0 +1,10 @@
+{
+ "case_id": "B-05-logback",
+ "packages": [
+  "ch.qos.logback:logback-classic@1.2.11",
+  "ch.qos.logback:logback-core@1.2.11"
+ ],
+ "cves": [
+  "CVE-2023-6378"
+ ]
+}

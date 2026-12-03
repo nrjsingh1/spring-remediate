@@ -1,0 +1,20 @@
+id: B-09-spring-boot
+track: B
+base_app: petclinic-boot2
+packages:
+- org.springframework.boot:spring-boot 2.7.1
+- org.springframework.boot:spring-boot-actuator-autoconfigure 2.7.1
+- org.springframework.boot:spring-boot-autoconfigure 2.7.1
+module: .
+target_cves:
+- CVE-2023-20873
+- CVE-2023-20883
+forces_code_change: false
+note: parent upgrade to 2.7.18 plus tomcat and logback overrides (the 2.7.18 BOM brings tomcat 9.0.83 and logback 1.2.12, which carry newer CVEs); its BOM no longer manages mysql:mysql-connector-java, so
+  the dependency must move to com.mysql:mysql-connector-j (second edit forced)
+scanner_findings:
+- 'org.springframework.boot:spring-boot 2.7.1: CVE-2025-22235 (HIGH) fixed in 3.3.11, 3.4.5'
+- 'org.springframework.boot:spring-boot 2.7.1: CVE-2026-40973 (HIGH) fixed in 4.0.6, 3.5.14'
+- 'org.springframework.boot:spring-boot-actuator-autoconfigure 2.7.1: CVE-2023-20873 (CRITICAL) fixed in 3.0.6, 2.7.11, 2.6.15, 2.5.15'
+- 'org.springframework.boot:spring-boot-autoconfigure 2.7.1: CVE-2023-20883 (HIGH) fixed in 3.0.7, 2.7.12, 2.6.15, 2.5.15'
+build_cmd: mvn test (online Maven; dependencies come from Maven Central)

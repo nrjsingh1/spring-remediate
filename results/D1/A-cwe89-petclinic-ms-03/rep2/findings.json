@@ -1,0 +1,21 @@
+{
+ "case": "A-cwe89-petclinic-ms-03",
+ "config": "D1",
+ "rep": 2,
+ "cwe": "CWE-89",
+ "vulnerable": [
+  {
+   "cwe": 89,
+   "start": 18,
+   "end": 22,
+   "method": "search",
+   "reason": "The JPQL query is constructed using string concatenation with the user-supplied 'description' request parameter, leading to potential injection vulnerabilities.",
+   "file": "spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/VisitSearchResource.java"
+  }
+ ],
+ "fixed": [],
+ "calls": 14,
+ "cached_calls": 12,
+ "prompt_tokens": 12764,
+ "output_tokens": 97
+}

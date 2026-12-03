@@ -1,0 +1,4 @@
+# B1 (Track B baseline): rule-based bump, like Dependabot. Pins the smallest fixed version of the same major line for each flagged package (no LLM).
+id: B1
+repeats: 1
+workers: 1

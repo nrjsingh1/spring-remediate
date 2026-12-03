@@ -1,0 +1,15 @@
+id: B-05-logback
+track: B
+base_app: petclinic-boot2
+packages:
+- ch.qos.logback:logback-classic 1.2.11
+- ch.qos.logback:logback-core 1.2.11
+module: .
+target_cves:
+- CVE-2023-6378
+forces_code_change: false
+note: patch release in the 1.2 line
+scanner_findings:
+- 'ch.qos.logback:logback-classic 1.2.11: CVE-2023-6378 (HIGH) fixed in 1.3.12, 1.4.12, 1.2.13'
+- 'ch.qos.logback:logback-core 1.2.11: CVE-2023-6378 (HIGH) fixed in 1.3.12, 1.4.12, 1.2.13'
+build_cmd: mvn test (online Maven; dependencies come from Maven Central)

@@ -1,0 +1,21 @@
+{
+ "case": "A-cwe502-petclinic-ms-02",
+ "config": "D1",
+ "rep": 1,
+ "cwe": "CWE-502",
+ "vulnerable": [
+  {
+   "cwe": 502,
+   "start": 14,
+   "end": 15,
+   "method": "load",
+   "reason": "Unsafe deserialization of user-supplied data using Java's ObjectInputStream allows remote code execution.",
+   "file": "spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/PrefsLoadResource.java"
+  }
+ ],
+ "fixed": [],
+ "calls": 20,
+ "cached_calls": 17,
+ "prompt_tokens": 15903,
+ "output_tokens": 98
+}

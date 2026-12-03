@@ -1,0 +1,13 @@
+id: B-10-mysql-connector
+track: B
+base_app: petclinic-boot2
+packages:
+- mysql:mysql-connector-java 8.0.29
+module: .
+target_cves:
+- CVE-2023-22102
+forces_code_change: false
+note: 'the artifact was relocated: groupId, artifactId and version change together'
+scanner_findings:
+- 'mysql:mysql-connector-java 8.0.29: CVE-2023-22102 (HIGH) fixed in no fixed version listed'
+build_cmd: mvn test (online Maven; dependencies come from Maven Central)

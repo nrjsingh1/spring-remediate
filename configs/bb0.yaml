@@ -1,0 +1,6 @@
+# Track B B0: the LLM sees the scanner findings and pom.xml; no retrieval.
+id: BB0
+model: cheap
+temperature: 0.5
+repeats: 3
+workers: 1

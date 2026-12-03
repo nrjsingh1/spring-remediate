@@ -1,0 +1,15 @@
+id: B-06-postgresql
+track: B
+base_app: petclinic-boot2
+packages:
+- org.postgresql:postgresql 42.3.6
+module: .
+target_cves:
+- CVE-2022-31197
+forces_code_change: false
+note: some CVEs need a later 42.x; partial fix possible
+scanner_findings:
+- 'org.postgresql:postgresql 42.3.6: CVE-2022-31197 (HIGH) fixed in 42.2.26, 42.4.1, 42.3.7'
+- 'org.postgresql:postgresql 42.3.6: CVE-2024-1597 (CRITICAL) fixed in 42.2.28, 42.3.9, 42.4.4, 42.5.5, 42.6.1, 42.7.2'
+- 'org.postgresql:postgresql 42.3.6: CVE-2026-42198 (HIGH) fixed in 42.7.11'
+build_cmd: mvn test (online Maven; dependencies come from Maven Central)
