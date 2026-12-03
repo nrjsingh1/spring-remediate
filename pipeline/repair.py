@@ -5,6 +5,7 @@ Output: results/<config>/<case>/rep<k>/{prompt.txt,response.txt,model.patch,verd
 import json, os, pathlib, re, subprocess, sys, tempfile, yaml
 from concurrent.futures import ThreadPoolExecutor
 from pipeline import llm
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "scripts"))
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 COMMIT = {a["name"]: a["commit"] for a in yaml.safe_load((ROOT / "benchmark/base-apps.yaml").read_text())["apps"]}
@@ -94,6 +95,13 @@ def run_tests(w, case_dir, c):
     def ok(cls): return cls in per and per[cls] == (0, 0)
     return {"build_ok": compiled, "security_pass": ok(sec), "functional_pass": all(ok(f) for f in func), "tests_seen": sorted(per)}, out
 
+def new_scanner_findings(w, c, case_id):
+    """In-scope Semgrep findings in the patched module that were not in the vulnerable version (same rule + file). Informational: not part of fully_correct."""
+    import run_d0
+    before = json.loads((ROOT / "results/d0" / f"{case_id}.json").read_text())["vulnerable"] if (ROOT / "results/d0" / f"{case_id}.json").exists() else []
+    seen = {(x["rule"], x["file"]) for x in before}
+    return [x["rule"] for x in run_d0.scan(w, c["module"]) if (x["rule"], x["file"]) not in seen]
+
 def run_one(cfg, case_dir, rep):
     c = yaml.safe_load((case_dir / "case.yaml").read_text()); lab = json.loads((case_dir / "labels.json").read_text())["vulnerabilities"][0]
     out_dir = ROOT / "results" / cfg["id"] / c["id"] / f"rep{rep}"; out_dir.mkdir(parents=True, exist_ok=True)
@@ -113,7 +121,43 @@ def run_one(cfg, case_dir, rep):
             sh(["git", "add", "-A"], w); (out_dir / "model.patch").write_text(sh(["git", "diff", "--cached"], w).stdout)
             res, log = run_tests(w, case_dir, c); verdict.update(res)
             if not (res["security_pass"] and res["functional_pass"]): (out_dir / "test_output.log").write_text(log[-6000:])
+            if res["build_ok"]:
+                try: verdict["new_scanner_findings"] = new_scanner_findings(w, c, c["id"])
+                except Exception as e: verdict["new_scanner_findings"] = None; verdict["scanner_error"] = str(e)[:100]
         verdict["fully_correct"] = bool(ok and verdict.get("build_ok") and verdict.get("security_pass") and verdict.get("functional_pass"))
+    (out_dir / "verdict.json").write_text(json.dumps(verdict, indent=1) + "\n"); return verdict
+
+def failure_summary(ok, msg, res, log):
+    if not ok: return f"The edit could not be applied: {msg}."
+    errs = "\n".join(l for l in log.splitlines() if re.search(r"ERROR|FAIL|expected|Expected|Exception", l) and "ConfigServer" not in l)[-2500:]
+    if not res["build_ok"]: return "The project does not compile. Output:\n" + errs
+    if not res["security_pass"]: return "The vulnerability is still exploitable (the security test still fails). Output:\n" + errs
+    return "A functional test fails: the fix broke existing behaviour. Output:\n" + errs
+
+def run_loop(cfg, case_dir, rep):
+    """R3+F: build, test and scan feedback, up to cfg['feedback'] attempts in total. The final attempt decides the verdict."""
+    c = yaml.safe_load((case_dir / "case.yaml").read_text()); lab = json.loads((case_dir / "labels.json").read_text())["vulnerabilities"][0]
+    out_dir = ROOT / "results" / cfg["id"] / c["id"] / f"rep{rep}"; out_dir.mkdir(parents=True, exist_ok=True)
+    verdict = {"case": c["id"], "config": cfg["id"], "rep": rep, "cwe": c["cwe"], "fix_scope": c["fix_scope"], "attempts": []}
+    with tempfile.TemporaryDirectory() as tmp0:
+        prompt0, retrieved = build_prompt(cfg, c, lab, build_tree(case_dir, c, tmp0)); verdict["retrieved"] = retrieved
+    prompt = prompt0; pt = ot = 0
+    for k in range(cfg["feedback"]):
+        with tempfile.TemporaryDirectory() as tmp:
+            w = build_tree(case_dir, c, tmp)
+            try: resp = llm.call(prompt, SYSTEM, cfg["model"], cfg["temperature"], rep, tag=f"{cfg['id']}/{c['id']}/rep{rep}/try{k}")
+            except RuntimeError as e: verdict.update({"error": str(e), "fully_correct": False}); break
+            pt += resp["usage"].get("promptTokenCount") or 0; ot += resp["usage"].get("candidatesTokenCount") or 0
+            (out_dir / f"response_try{k}.txt").write_text(resp["text"])
+            ok, msg = apply_edits(w, lab["file"], resp["text"]); res, log = ({"build_ok": None, "security_pass": None, "functional_pass": None}, "")
+            if ok:
+                sh(["git", "add", "-A"], w); (out_dir / "model.patch").write_text(sh(["git", "diff", "--cached"], w).stdout); res, log = run_tests(w, case_dir, c)
+            full = bool(ok and res["build_ok"] and res["security_pass"] and res["functional_pass"])
+            verdict["attempts"].append({"try": k, "edit_applied": ok, "build_ok": res["build_ok"], "security_pass": res["security_pass"], "functional_pass": res["functional_pass"], "fully_correct": full})
+            verdict.update(edit_applied=ok, edit_message=msg, build_ok=res["build_ok"], security_pass=res["security_pass"], functional_pass=res["functional_pass"], fully_correct=full)
+            if full: break
+            prompt = prompt0 + f"\n\nYour previous reply was:\n{resp['text']}\n\nIt did not work. {failure_summary(ok, msg, res, log)}\n\nReply again with corrected edit blocks. SEARCH text must match the ORIGINAL file shown above."
+    verdict["attempts_used"] = len(verdict["attempts"]); verdict["tokens"] = {"prompt": pt, "output": ot}
     (out_dir / "verdict.json").write_text(json.dumps(verdict, indent=1) + "\n"); return verdict
 
 if __name__ == "__main__":
@@ -123,5 +167,5 @@ if __name__ == "__main__":
     ids = split["dev"] if which == "dev" else split["heldout"] if which == "heldout" else None
     dirs = [d for d in sorted((ROOT / "benchmark/cases").iterdir()) if d.is_dir() and (ids is None and (which == "all" or d.name == which) or ids and d.name in ids)]
     tasks = [(d, r) for d in dirs for r in range(reps)]
-    with ThreadPoolExecutor(3) as ex: vs = list(ex.map(lambda t: run_one(cfg, *t), tasks))
+    with ThreadPoolExecutor(3) as ex: vs = list(ex.map(lambda t: (run_loop if cfg.get('feedback') else run_one)(cfg, *t), tasks))
     for v in vs: print(v["case"].replace("-petclinic-ms", ""), v["rep"], "OK " if v["fully_correct"] else "no ", v.get("edit_message", v.get("error")), {k: v.get(k) for k in ("build_ok", "security_pass", "functional_pass")})

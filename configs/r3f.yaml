@@ -1,0 +1,9 @@
+# R3+F: R3 with build/test/scan feedback; up to 3 attempts in total (RQ4).
+id: R3F
+model: cheap
+temperature: 0.5
+repeats: 3
+retrieval: both
+k_guidelines: 3
+k_patches: 2
+feedback: 3

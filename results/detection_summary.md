@@ -7,7 +7,7 @@ Mean over repeats (D0 has one run). Precision/recall/F1 are micro-averaged over 
 | Config | Cases | Repeats | Precision | Recall | F1 | Type acc. | Fixed-code findings | LLM calls | Prompt tokens |
 |---|---|---|---|---|---|---|---|---|---|
 | D0 | 40 | 1 | 1.00 | 0.45 | 0.62 | 0.45 | 0.23 | - | - |
-| D1 | 15 | 3 | 1.00 | 1.00 | 1.00 | 1.00 | 0.02 | 894 | 780757 |
+| D1 | 39 | 3 | 1.00 | 0.98 | 0.99 | 0.98 | 0.04 | 2728 | 2419354 |
 
 ## Dev (12)
 
@@ -21,11 +21,11 @@ Mean over repeats (D0 has one run). Precision/recall/F1 are micro-averaged over 
 | Config | Cases | Repeats | Precision | Recall | F1 | Type acc. | Fixed-code findings | LLM calls | Prompt tokens |
 |---|---|---|---|---|---|---|---|---|---|
 | D0 | 28 | 1 | 1.00 | 0.43 | 0.60 | 0.43 | 0.14 | - | - |
-| D1 | 3 | 3 | 1.00 | 1.00 | 1.00 | 1.00 | 0.00 | 174 | 162349 |
+| D1 | 27 | 3 | 1.00 | 0.97 | 0.99 | 0.97 | 0.05 | 2008 | 1800946 |
 
 ## Recall by weakness type (all 40 cases)
 
 | Config | CWE-89 | CWE-22 | CWE-79 | CWE-918 | CWE-502 | CWE-611 | CWE-352 | CWE-200 |
 |---|---|---|---|---|---|---|---|---|
 | D0 | 1.00 | 0.00 | 0.40 | 0.00 | 0.80 | 1.00 | 0.00 | 0.40 |
-| D1 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+| D1 | 1.00 | 1.00 | 0.93 | 1.00 | 1.00 | 0.93 | 1.00 | 1.00 |

@@ -4,6 +4,7 @@
  "rep": 0,
  "cwe": "CWE-89",
  "fix_scope": "single_hunk",
+ "retrieved": [],
  "tokens": {
   "prompt": 484,
   "output": 181,
@@ -19,5 +20,6 @@
   "org.springframework.samples.petclinic.vets.web.VetSortFunctionalTest",
   "org.springframework.samples.petclinic.vets.web.VetSortSecurityTest"
  ],
+ "new_scanner_findings": [],
  "fully_correct": true
 }
