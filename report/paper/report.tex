@@ -188,7 +188,7 @@ D3 hybrid & 1.00 & 0.96 & 0.98 & 0.05 & 2.39 M\\
 D3S hybrid, strong & 1.00 & 1.00 & 1.00 & 0.14 & 0.57 M\\
 \bottomrule
 \end{tabular}
-\caption{Detection results. D0: 40 cases, one run; D1--D3: 40 cases, three repeats; D3S: 28 held-out cases, one run. Fixed-code: mean findings per case on the repaired version (false alarms). Tokens: prompt tokens.}\label{tab:detection}
+\caption{Detection results. D0: 40 cases, one run; D1--D3: 40 cases, three repeats; D3S: 28 held-out cases, one run. Fixed-code: mean findings per case on the repaired version (false alarms). Tokens: prompt tokens, including cached calls and scans of both the vulnerable and the repaired code.}\label{tab:detection}
 \end{table}
 Precision is 1.00 for every configuration under our primary policy, which counts alerts that hit the same label as one detection. Under the strict policy, which counts every further alert on an already-detected label as a false positive, precision is lower for the hybrids (Table~\ref{tab:prec}), because they report the same vulnerability more than once. In both cases precision is relative to our labels: no alert hit no label, but this is not independent evidence that the module is otherwise clean, and it is not comparable to a scan of an existing code base (Section~\ref{sec:threats}).
 \begin{table}[H]
