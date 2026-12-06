@@ -73,30 +73,31 @@ for c in order:
     r = per_case(c); vals = list(r.values()); stat[c] = (np.mean(vals), *boot_ci(vals), pass3(c), len(vals))
 
 # ---------- Figure 2: repair rate with CI ----------
-fig, a = plt.subplots(figsize=(6.0, 2.7)); y = np.arange(len(order))[::-1]
+SHORT = {"B0": "B0", "R1": "R1", "R2": "R2", "R3": "R3", "R3F": "R3+F", "B0S": "B0S", "R3S": "R3S"}
+fig, a = plt.subplots(figsize=(3.4, 2.5)); y = np.arange(len(order))[::-1]
 for yi, c in zip(y, order):
     m, lo, hi, p3, n = stat[c]
     a.plot([lo, hi], [yi, yi], color=CFG_COLOR[c], lw=1.6, solid_capstyle="butt")
     a.plot([m], [yi], "o", ms=6.5, mfc=CFG_COLOR[c] if c not in ("B0S", "R3S") else "white", mec=CFG_COLOR[c], mew=1.6, zorder=3)
-    a.text(1.035, yi, f"{m:.2f}", va="center", fontsize=7.5, color=INK)
-a.set_yticks(y); a.set_yticklabels([CFG_LABEL[c] for c in order]); a.set_xlim(0.45, 1.09); a.set_xlabel("Fully correct repairs, held-out (28 cases); bar = 95% bootstrap CI over cases")
+    a.text(1.03, yi, f"{m:.2f}", va="center", fontsize=6.5, color=INK)
+a.set_yticks(y); a.set_yticklabels([SHORT[c] for c in order], fontsize=7); a.set_xlim(0.45, 1.1); a.set_xlabel("Fully correct, held-out (28 cases); bar = 95% CI", fontsize=6.5); a.tick_params(axis="x", labelsize=6.5)
 a.xaxis.grid(True, color=GRID, lw=0.5); a.set_axisbelow(True); a.axhline(1.5, color=GRID, lw=0.8)
 a.legend(handles=[plt.Line2D([], [], marker="o", color=MUTED, mfc=MUTED, ls="", label="cheap model, 3 repeats"), plt.Line2D([], [], marker="o", color=MUTED, mfc="white", mew=1.4, ls="", label="strong model, 1 repeat")],
-         frameon=False, fontsize=7, loc="lower left")
+         frameon=False, fontsize=6, loc="lower left", borderaxespad=0.2)
 fig.tight_layout(); save(fig, "fig_repair")
 
 # ---------- Figure 3: paired differences vs B0 ----------
-pairs = [("R1", "R1 guidelines"), ("R2", "R2 real patches"), ("R3", "R3 both"), ("R3F", "R3+F both + feedback"), ("B0S", "B0S strong, no retrieval"), ("R3S", "R3S strong, both")]
-fig, a = plt.subplots(figsize=(6.0, 2.3)); y = np.arange(len(pairs))[::-1]
+pairs = [("R1", "R1"), ("R2", "R2"), ("R3", "R3"), ("R3F", "R3+F"), ("B0S", "B0S"), ("R3S", "R3S")]
+fig, a = plt.subplots(figsize=(3.4, 2.3)); y = np.arange(len(pairs))[::-1]
 for yi, (c, lab) in zip(y, pairs):
     r = compare("B0", c, "heldout"); d = -r["diff"]; lo, hi = -r["ci"][1], -r["ci"][0]
     sig = lo > 0 or hi < 0
     a.plot([lo, hi], [yi, yi], color=CFG_COLOR[c], lw=1.6); a.plot([d], [yi], "o", ms=6, color=CFG_COLOR[c], mfc=CFG_COLOR[c] if sig else "white", mew=1.5, zorder=3)
-    a.text(0.395, yi, f"{d:+.2f}  [{lo:+.2f}, {hi:+.2f}]   McNemar p = {r['p']:.2f}", va="center", fontsize=6.8, color=INK)
-a.axvline(0, color=MUTED, lw=0.8); a.set_yticks(y); a.set_yticklabels([l for _, l in pairs]); a.set_xlim(-0.2, 0.395)
-a.set_xticks([-0.2, -0.1, 0, 0.1, 0.2, 0.3]); a.set_xlabel("Gain in fully correct rate over B0 (no retrieval); bar = 95% bootstrap CI")
+    a.text(0.43, yi, f"{d:+.2f} [{lo:+.2f}, {hi:+.2f}]", va="center", fontsize=6.3, color=INK)
+a.axvline(0, color=MUTED, lw=0.8); a.set_yticks(y); a.set_yticklabels([l for _, l in pairs], fontsize=7); a.set_xlim(-0.2, 0.78)
+a.set_xticks([-0.2, 0, 0.2, 0.4]); a.tick_params(axis="x", labelsize=6.5); a.set_xlabel("Gain over B0 (held-out); bar = 95% CI", fontsize=6.5)
 a.xaxis.grid(True, color=GRID, lw=0.5); a.set_axisbelow(True)
-fig.text(0.01, -0.07, "Filled marker: CI excludes 0. All 28 held-out cases, paired by case.", fontsize=6.5, color=MUTED)
+fig.text(0.01, -0.06, "Filled marker: CI excludes 0.", fontsize=6, color=MUTED)
 fig.tight_layout(); save(fig, "fig_gain")
 
 # ---------- Figure 4: repair by weakness type ----------
@@ -109,11 +110,11 @@ def rate_by_cwe(cfg):
 cw = ["CWE-89", "CWE-22", "CWE-79", "CWE-918", "CWE-502", "CWE-611", "CWE-352", "CWE-200"]
 rows = {c: rate_by_cwe(c) for c in order}
 M = np.array([[rows[c].get(w, (np.nan, 0))[0] for w in cw] for c in order])
-fig, a = plt.subplots(figsize=(6.4, 2.6))
+fig, a = plt.subplots(figsize=(3.4, 2.3))
 im = a.imshow(M, cmap=matplotlib.colors.LinearSegmentedColormap.from_list("blue", ["#f1f6fc", BLUE]), vmin=0, vmax=1, aspect="auto")
-a.set_xticks(range(len(cw))); a.set_xticklabels(cw, fontsize=7); a.set_yticks(range(len(order))); a.set_yticklabels([CFG_LABEL[c] for c in order], fontsize=7)
+a.set_xticks(range(len(cw))); a.set_xticklabels([c.replace("CWE-", "") for c in cw], fontsize=6.5); a.set_xlabel("CWE number", fontsize=6.5); a.set_yticks(range(len(order))); a.set_yticklabels([SHORT[c] for c in order], fontsize=6.5)
 for i in range(M.shape[0]):
-    for j in range(M.shape[1]): a.text(j, i, f"{M[i, j]:.2f}", ha="center", va="center", fontsize=6.8, color="white" if M[i, j] > 0.85 else INK)
+    for j in range(M.shape[1]): a.text(j, i, f"{M[i, j]:.2f}", ha="center", va="center", fontsize=5.8, color="white" if M[i, j] > 0.85 else INK)
 for s in a.spines.values(): s.set_visible(False)
 a.tick_params(length=0); fig.tight_layout(); save(fig, "fig_repair_by_cwe")
 
@@ -127,17 +128,17 @@ for c in fcfg:
     cnt = collections.Counter(repair_category(json.loads(p.read_text())) for p in (ROOT / "results" / c).glob("*/rep*/verdict.json")
                               if json.loads(p.read_text())["case"] in HELD)
     counts[c] = cnt
-fig, a = plt.subplots(figsize=(6.4, 2.3)); y = np.arange(len(fcfg))[::-1]
+fig, a = plt.subplots(figsize=(3.4, 2.7)); y = np.arange(len(fcfg))[::-1]
 for yi, c in zip(y, fcfg):
     tot = sum(counts[c].values()); left = 0
     for cat, col in cats:
         w = counts[c].get(cat, 0) / tot
         if w > 0:
             a.barh(yi, w, left=left, color=col, height=0.55, edgecolor="white", linewidth=1.2)
-            if w >= 0.06: a.text(left + w / 2, yi, f"{w * 100:.0f}", ha="center", va="center", fontsize=6.5, color="white" if col in (BLUE, VIOLET) else INK)
+            if w >= 0.06: a.text(left + w / 2, yi, f"{w * 100:.0f}", ha="center", va="center", fontsize=6, color="white" if col in (BLUE, VIOLET) else INK)
         left += w
-a.set_yticks(y); a.set_yticklabels([CFG_LABEL[c] for c in fcfg]); a.set_xlim(0, 1); a.set_xlabel("Share of runs, held-out (percent printed in segment; 84 runs per configuration)")
-a.legend(handles=[Patch(color=col, label=short[cat]) for cat, col in cats], ncol=3, frameon=False, fontsize=6.8, loc="upper center", bbox_to_anchor=(0.45, 1.28))
+a.set_yticks(y); a.set_yticklabels(["B0", "R1", "R2", "R3", "R3+F"], fontsize=7); a.set_xlim(0, 1); a.set_xticks([0, 0.25, 0.5, 0.75, 1.0]); a.set_xticklabels(["0", "25", "50", "75", "100"], fontsize=6.5); a.set_xlabel("Share of runs (%), held-out, 84 runs each", fontsize=7)
+a.legend(handles=[Patch(color=col, label=short[cat]) for cat, col in cats], ncol=2, frameon=False, fontsize=6.3, loc="upper center", bbox_to_anchor=(0.42, -0.2), columnspacing=1.0, handlelength=1.2)
 fig.tight_layout(); save(fig, "fig_failures")
 
 # ---------- Figure 6: end to end ----------
