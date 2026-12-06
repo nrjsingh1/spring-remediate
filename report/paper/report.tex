@@ -115,7 +115,7 @@ Track B has 10 cases, each one library with HIGH or CRITICAL CVEs reported by Tr
 A detection is a \emph{hit} if it is in the labelled file and its lines overlap the label or it names the same method. Precision, recall and F1 are micro-averaged over cases and computed on the vulnerable version; findings on the repaired version are reported separately as false alarms.
 
 \subsection{Repair (stage 2)}
-The repair prompt gives the model a system role (``senior Java security engineer''), the weakness name and CWE, the file with line numbers, and the vulnerable line range (Appendix~\ref{app:prompts}). The model answers with SEARCH/REPLACE edit blocks. The harness applies the edits (tolerant of indentation), builds, and runs the tests in Docker. Configurations:
+The repair prompt gives the model a system role (``senior Java security engineer''), the weakness name and CWE, the file with line numbers, and the vulnerable line range (the exact templates are in the project repository). The model answers with SEARCH/REPLACE edit blocks. The harness applies the edits (tolerant of indentation), builds, and runs the tests in Docker. Configurations:
 \begin{itemize}
 \item \textbf{B0} no retrieval.
 \item \textbf{R1} B0 plus the top three guideline chunks.
@@ -143,12 +143,12 @@ The unit of analysis is the case, because repeats of the same case are not indep
 \begin{itemize}
 \item \textbf{Bootstrap confidence interval} \cite{efron1979bootstrap}. For configurations $A$ and $B$ we form the per-case difference $d_i = r_{B,i} - r_{A,i}$ and resample the $n$ cases with replacement 10,000 times, taking the mean each time. The 2.5th and 97.5th percentiles give a 95\% interval for the mean difference. The interval for a single configuration (Figure~\ref{fig:repair}) resamples its per-case rates the same way.
 \item \textbf{Exact McNemar test} \cite{mcnemar1947}. Each case is classed as solved if its success rate is at least 0.5. Let $b$ be the cases solved only by $A$ and $c$ those solved only by $B$. Under the null hypothesis that $A$ and $B$ are equally likely to win a discordant case, $b$ follows a Binomial$(b+c, 1/2)$ distribution; we report the two-sided exact $p$-value. The test uses only discordant cases, so it is conservative when most cases are solved by both or neither.
-\item \textbf{Multiple comparisons.} We report more than a dozen paired comparisons (Table~\ref{tab:pairs}, the Track B comparisons and Appendix~\ref{app:dev}) without correction. With a Bonferroni correction for 15 tests the threshold would be 0.0033, and no comparison would be called significant. We therefore treat all $p$-values as descriptive. The one comparison with $p<0.05$ (B0 vs.\ R3+F, $p=0.031$) should be read with this in mind.
+\item \textbf{Multiple comparisons.} We report more than a dozen paired comparisons (Table~\ref{tab:pairs}, the Track B comparisons and the development-set comparisons in Section~\ref{sec:rq2}) without correction. With a Bonferroni correction for 15 tests the threshold would be 0.0033, and no comparison would be called significant. We therefore treat all $p$-values as descriptive. The one comparison with $p<0.05$ (B0 vs.\ R3+F, $p=0.031$) should be read with this in mind.
 \item \textbf{Power.} The standard deviation of the per-case gain of R3 over B0 on the held-out set is 0.41. With a mean gain of 0.11, a paired $t$-test approximation gives about 113 cases for 80\% power at the 5\% level (about 200 for R1 vs.\ B0). The held-out set has 28. A non-significant result here is therefore \emph{inconclusive}, not evidence of no effect.
 \end{itemize}
-Development and held-out cases were separated before any tuning. We report held-out results except where stated; development results are in Appendix~\ref{app:dev}.
+Development and held-out cases were separated before any tuning. We report held-out results except where stated; development results are reported next to them in Section~\ref{sec:results}.
 
-\section{Results}
+\section{Results}\label{sec:results}
 \subsection{RQ1: Detection}
 \begin{figure*}[!t]
 \centering\includegraphics[width=\linewidth]{fig_detection.pdf}
@@ -172,7 +172,26 @@ D3S hybrid, strong & 1.00 & 1.00 & 1.00 & 0.14 & 0.57 M\\
 \end{table}
 Precision is 1.00 for every configuration, but this should not be read as a real-world precision: the application is otherwise clean, so there was almost nothing to flag wrongly (Section~\ref{sec:threats}).
 
-\subsection{RQ2: Repair from the true location}
+The development and held-out sets give the same ordering of configurations (Table~\ref{tab:detsplit}). D1 reaches recall 1.00 on the 12 development cases and 0.98 on the 28 held-out cases; D2 and D3 reach 0.94 and 0.96. Findings on the repaired code are higher on held-out for D2 (0.11 against 0.00 on development) and D3 (0.07 against 0.00), and lower for D0 (0.14 against 0.42).
+\begin{table}[H]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccccc}
+\toprule
+& \multicolumn{3}{c}{Development (12)} & \multicolumn{3}{c}{Held-out (28)}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Config & Recall & F1 & Fixed-code & Recall & F1 & Fixed-code\\
+\midrule
+D0 & 0.50 & 0.67 & 0.42 & 0.43 & 0.60 & 0.14\\
+D1 & 1.00 & 1.00 & 0.03 & 0.98 & 0.99 & 0.05\\
+D2 & 0.94 & 0.97 & 0.00 & 0.96 & 0.98 & 0.11\\
+D3 & 0.94 & 0.97 & 0.00 & 0.96 & 0.98 & 0.07\\
+D3S & -- & -- & -- & 1.00 & 1.00 & 0.14\\
+\bottomrule
+\end{tabular}
+\caption{Detection by split. Fixed-code: mean findings per case on the repaired version. Precision is 1.00 throughout.}\label{tab:detsplit}
+\end{table}
+
+\subsection{RQ2: Repair from the true location}\label{sec:rq2}
 \begin{figure}[H]
 \centering\includegraphics[width=\linewidth]{fig_repair.pdf}
 \caption{Fully correct repair rate on the 28 held-out cases. Marker: mean over cases; bar: 95\% bootstrap interval over cases. Filled: cheap model, three repeats. Hollow: strong model, one repeat.}\label{fig:repair}
@@ -194,7 +213,23 @@ R3S strong, both & 0.93 & 0.93 & 0.93 & 28\\
 \end{tabular}
 \caption{Repair results on the 28 held-out cases (cheap model: three repeats; strong model: one repeat, so pass@1 = pass@3).}\label{tab:repair}
 \end{table}
-Retrieval moves the cheap model's rate from 0.74 (B0) to 0.80--0.85 (R1--R3) (Table~\ref{tab:repair}, Figure~\ref{fig:repair}). The intervals overlap heavily. The paired differences (Figure~\ref{fig:gain}, Table~\ref{tab:pairs}) are +0.08 for guidelines, +0.06 for patches and +0.11 for both; every 95\% interval includes zero and no McNemar test reaches $p<0.3$. The direction favours retrieval, but this study cannot show a retrieval effect. A development-set run had the same shape (B0 0.86, R1 0.94, R2 0.75, R3 0.92; Appendix~\ref{app:dev}).
+Retrieval moves the cheap model's rate from 0.74 (B0) to 0.80--0.85 (R1--R3) (Table~\ref{tab:repair}, Figure~\ref{fig:repair}). The intervals overlap heavily. The paired differences (Figure~\ref{fig:gain}, Table~\ref{tab:pairs}) are +0.08 for guidelines, +0.06 for patches and +0.11 for both; every 95\% interval includes zero and no McNemar test reaches $p<0.3$. The direction favours retrieval, but this study cannot show a retrieval effect. The development set (12 cases) has the same shape but is noisier, and R2 is lowest there (Table~\ref{tab:dev}).
+
+\begin{table}[H]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccc}
+\toprule
+Config & Fully correct & pass@1 & pass@3 & Runs\\
+\midrule
+B0 & 0.86 & 0.92 & 0.92 & 36\\
+R1 & 0.94 & 0.92 & 1.00 & 36\\
+R2 & 0.75 & 0.75 & 0.75 & 36\\
+R3 & 0.92 & 0.83 & 1.00 & 36\\
+\bottomrule
+\end{tabular}
+\caption{Repair results on the 12 development cases (three repeats). R3+F and the strong-model runs were run on held-out cases only.}\label{tab:dev}
+\end{table}
+On the development set the paired gains over B0 are $+0.08$ for R1 (95\% CI $[-0.08,+0.31]$, $p=0.5$), $-0.11$ for R2 ($[-0.28,0.00]$, $p=1.0$) and $+0.06$ for R3 ($[-0.17,+0.31]$, $p=1.0$); R3 against R1 is $-0.03$ ($[-0.11,+0.06]$, $p=1.0$). None is significant.
 
 \begin{figure}[H]
 \centering\includegraphics[width=\linewidth]{fig_gain.pdf}
@@ -222,7 +257,12 @@ R3+F $\rightarrow$ R3S & $-0.02$ & $[-0.07,0.00]$ & 1 & 0 & 1.000\\
 \caption{Paired comparisons on the 28 held-out cases. ``Only first/second'': cases solved by one configuration only (solved = success rate $\ge 0.5$). Gain is second minus first.}\label{tab:pairs}
 \end{table*}
 
-\paragraph{By weakness type.} Retrieval's apparent benefit concentrates in a few types (Figure~\ref{fig:cwe} in Appendix~\ref{app:cwe}). For unsafe deserialization (\cwe{502}), B0 solves 0.33 of runs and R1 solves all of them; for CSRF (\cwe{352}), B0 reaches 0.67 and R1 1.00. Real patches alone (R2) do not help \cwe{502} (0.33) and were worse than B0 on the development set (0.75 against 0.86). One path-traversal case (\cwe{22}, case 04) is failed by every configuration except R3+F, which fixes it in two of three runs. One SSRF case (\cwe{918}, case 04) is failed by every configuration, including R3+F and the strong model.
+\paragraph{By weakness type.} Retrieval's apparent benefit concentrates in a few types (Figure~\ref{fig:cwe}). For unsafe deserialization (\cwe{502}), B0 solves 0.33 of runs and R1 solves all of them; for CSRF (\cwe{352}), B0 reaches 0.67 and R1 1.00. Real patches alone (R2) do not help \cwe{502} (0.33) and were worse than B0 on the development set (0.75 against 0.86). One path-traversal case (\cwe{22}, case 04) is failed by every configuration except R3+F, which fixes it in two of three runs. One SSRF case (\cwe{918}, case 04) is failed by every configuration, including R3+F and the strong model.
+
+\begin{figure}[H]
+\centering\includegraphics[width=\linewidth]{fig_repair_by_cwe.pdf}
+\caption{Fully correct rate by weakness type, held-out (three or four cases per type; each cell is the mean over its cases and repeats, so a cell mixes few runs).}\label{fig:cwe}
+\end{figure}
 
 
 \subsection{RQ3: End to end}
@@ -231,6 +271,23 @@ R3+F $\rightarrow$ R3S & $-0.02$ & $[-0.07,0.00]$ & 1 & 0 & 1.000\\
 \caption{End-to-end pipelines on all 40 cases with three repeats: share detected, and share fixed end to end.}\label{fig:e2e}
 \end{figure}
 Detecting with the hybrid D3 and repairing with R3 fixes 0.81 of the vulnerabilities end to end (detected 0.96; fixed given detected 0.84). Detecting with Semgrep and repairing with B0 fixes 0.34 (detected 0.45; fixed given detected 0.76). On the held-out cases the figures are 0.82 and 0.36. The gap is almost entirely a detection gap: given a detection, the two repair stages fix a similar share. No pipeline produced a false-alarm finding on the vulnerable code, so we could not test whether patches for false alarms break tests.
+
+\begin{table}[H]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llccc}
+\toprule
+Pipeline & Set & Detected & Fixed & Fixed$\mid$det.\\
+\midrule
+D3 $\rightarrow$ R3 & all (120 runs) & 0.96 & 0.81 & 0.84\\
+ & development & 0.94 & 0.78 & 0.82\\
+ & held-out & 0.96 & 0.82 & 0.85\\
+D0 $\rightarrow$ B0 & all (120 runs) & 0.45 & 0.34 & 0.76\\
+ & development & 0.50 & 0.31 & 0.61\\
+ & held-out & 0.43 & 0.36 & 0.83\\
+\bottomrule
+\end{tabular}
+\caption{End to end, by split. Fixed: fixed end to end; Fixed$\mid$det.: fixed given detected.}\label{tab:e2esplit}
+\end{table}
 
 \subsection{RQ4: Feedback loop and model strength}
 Giving the model the build or test error and up to three attempts (R3+F) raises the held-out rate from 0.85 to 0.95 (Table~\ref{tab:repair}). Over B0 the gain is $+0.21$ (95\% CI $[+0.08,+0.37]$, McNemar $p=0.031$; all six discordant cases favour R3+F). R3+F has no build failures and no unapplied edits, the two failure types the error text targets (Figure~\ref{fig:fail}). Part of the gain is simply extra attempts: three independent tries of R3 (pass@3) reach 0.89, so we attribute about $0.06$ of the $0.10$ rise over R3 to feedback rather than extra sampling, with large uncertainty. The feedback also uses the same tests that decide the verdict, so R3+F is an upper bound for settings where such tests exist (Section~\ref{sec:threats}).
@@ -249,7 +306,22 @@ The rule-based bump fixes 7 of 10 cases (0.70). Its failures are Jackson (the bu
 \centering\includegraphics[width=\linewidth]{fig_failures.pdf}
 \caption{Outcome of every repair run on the held-out cases, by configuration (84 runs each).}\label{fig:fail}
 \end{figure}
-\paragraph{Repair.} Without retrieval the dominant failure is a fix that removes the vulnerability but breaks behaviour (14\% of B0 runs: six in \cwe{502}, three each in \cwe{352} and \cwe{918}). Guidelines (R1) and both sources (R3) cut that to 4\% (3 of 84 runs each). R2 does not (8 of 84 runs) and we did not test why; one possible reason is that the retrieved fixes come from other code bases. R3's unapplied edits (three of 84) are runs in which the model's SEARCH text did not match the file; we did not inspect each. The cases that fail most often across all configurations are an SSRF case whose fix breaks behaviour (\cwe{918}-04) and a path traversal case whose fix leaves the vulnerability (\cwe{22}-04).
+\begin{table}[H]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccccc}
+\toprule
+Outcome (held-out runs) & B0 & R1 & R2 & R3 & R3+F\\
+\midrule
+Fully correct & 62 & 69 & 67 & 71 & 80\\
+Vulnerability remains & 6 & 6 & 3 & 3 & 1\\
+Removed, but behaviour broken & 12 & 3 & 8 & 3 & 3\\
+Does not compile & 3 & 6 & 6 & 4 & 0\\
+Edit could not be applied & 1 & 0 & 0 & 3 & 0\\
+\bottomrule
+\end{tabular}
+\caption{Number of runs in each outcome (84 held-out runs per configuration, one category per run).}\label{tab:outcomes}
+\end{table}
+\paragraph{Repair.} Table~\ref{tab:outcomes} gives the counts. Without retrieval the dominant failure is a fix that removes the vulnerability but breaks behaviour (14\% of B0 runs: six in \cwe{502}, three each in \cwe{352} and \cwe{918}). Guidelines (R1) and both sources (R3) cut that to 4\% (3 of 84 runs each). R2 does not (8 of 84 runs) and we did not test why; one possible reason is that the retrieved fixes come from other code bases. R3's unapplied edits (three of 84) are runs in which the model's SEARCH text did not match the file; we did not inspect each. The cases that fail most often across all configurations are an SSRF case whose fix breaks behaviour (\cwe{918}-04) and a path traversal case whose fix leaves the vulnerability (\cwe{22}-04).
 \paragraph{Detection.} Semgrep finds none of the path traversal, SSRF or CSRF cases and 40\% of the XSS and actuator cases; scanner coverage for these types is thin (we saw this when mapping rules to weakness types). The LLM configurations miss few cases: D2 and D3 miss some \cwe{352} and \cwe{200} cases, where the vulnerability is the absence of a protection rather than a dangerous call, and D1 misses a few XSS and XXE cases. No configuration produced a false alarm on the vulnerable version; findings on the repaired version are reported separately (Table~\ref{tab:detection}).
 
 \FloatBarrier
@@ -278,7 +350,7 @@ Future work, in order of value: (1) a larger and independently written benchmark
 The author directed the work and chose the research questions, scope and design. The code, benchmark cases and the first drafts of the analysis were produced with an AI coding assistant (Claude Code) under the author's direction, and the experiments themselves use Google Gemini models as the systems under study. The author reviewed the results and this report. This statement should be checked against the course policy before submission.
 
 \section*{Availability}
-Code, benchmark, configurations and stored results: \url{https://github.com/nrjsingh1/spring-remediate} (private until grades are final). The report's numbers are generated by \code{scripts/make\_report\_tables.py} and its figures by \code{report/make\_figures.py} from stored run results. The model response cache is kept locally; with it, every reported run replays without API calls.
+Code, benchmark, configurations and stored results: \url{https://github.com/nrjsingh1/spring-remediate} (private until grades are final). The report's numbers are generated by \code{scripts/make\_report\_tables.py} and its figures by \code{report/make\_figures.py} from stored run results. The exact prompt templates are in \code{pipeline/repair.py}, \code{pipeline/detect.py} and \code{pipeline/repair\_b.py}, and the prompt of every run is stored with its results. The model response cache is kept locally; with it, every reported run replays without API calls.
 
 \begin{thebibliography}{99}\small\raggedright
 \bibitem{pearce2023zeroshot} H.~Pearce, B.~Tan, B.~Ahmad, R.~Karri, B.~Dolan-Gavitt. Examining zero-shot vulnerability repair with large language models. \emph{IEEE Symposium on Security and Privacy (SP)}, 2023. doi:10.1109/SP46215.2023.10179420.
@@ -302,88 +374,5 @@ Code, benchmark, configurations and stored results: \url{https://github.com/nrjs
 \bibitem{trivy} Trivy vulnerability scanner. \url{https://github.com/aquasecurity/trivy}.
 \bibitem{chroma} Chroma (open-source embedding database). \url{https://www.trychroma.com}.
 \end{thebibliography}
-
-\appendix
-\section{Development-set results}\label{app:dev}
-\begin{table}[H]
-\centering\footnotesize\setlength{\tabcolsep}{3pt}
-\begin{tabular}{lcccc}
-\toprule
-Config & Fully correct & pass@1 & pass@3 & Runs\\
-\midrule
-B0 & 0.86 & 0.92 & 0.92 & 36\\
-R1 & 0.94 & 0.92 & 1.00 & 36\\
-R2 & 0.75 & 0.75 & 0.75 & 36\\
-R3 & 0.92 & 0.83 & 1.00 & 36\\
-\bottomrule
-\end{tabular}
-\caption{Repair results on the 12 development cases (three repeats). R3+F and the strong-model runs were run on held-out cases only.}
-\end{table}
-Paired comparisons on the development set (12 cases): B0 vs.\ R1 gain $+0.08$, CI $[-0.08,+0.31]$, $p=0.5$; B0 vs.\ R2 $-0.11$, CI $[-0.28,0.00]$, $p=1.0$; B0 vs.\ R3 $+0.06$, CI $[-0.17,+0.31]$, $p=1.0$; R1 vs.\ R3 $-0.03$, CI $[-0.11,+0.06]$, $p=1.0$. None is significant. Development detection (12 cases): D0 recall 0.50, D1 1.00, D2 0.94, D3 0.94. Development end to end: D3 then R3 detected 0.94, fixed 0.78; D0 then B0 detected 0.50, fixed 0.31.
-
-\section{Detection details by split}
-\begin{table}[H]
-\centering\footnotesize\setlength{\tabcolsep}{3pt}
-\begin{tabular}{lcccccc}
-\toprule
-& \multicolumn{3}{c}{Development (12)} & \multicolumn{3}{c}{Held-out (28)}\\
-\cmidrule(lr){2-4}\cmidrule(lr){5-7}
-Config & Recall & F1 & Fixed-code & Recall & F1 & Fixed-code\\
-\midrule
-D0 & 0.50 & 0.67 & 0.42 & 0.43 & 0.60 & 0.14\\
-D1 & 1.00 & 1.00 & 0.03 & 0.98 & 0.99 & 0.05\\
-D2 & 0.94 & 0.97 & 0.00 & 0.96 & 0.98 & 0.11\\
-D3 & 0.94 & 0.97 & 0.00 & 0.96 & 0.98 & 0.07\\
-D3S & -- & -- & -- & 1.00 & 1.00 & 0.14\\
-\bottomrule
-\end{tabular}
-\caption{Detection by split. ``Fixed-code'': mean findings per case on the repaired version. Precision is 1.00 throughout.}
-\end{table}
-
-\section{End-to-end results by split}
-\begin{table}[H]
-\centering\footnotesize\setlength{\tabcolsep}{3pt}
-\begin{tabular}{llccc}
-\toprule
-Pipeline & Set & Detected & Fixed & Fixed$\mid$det.\\
-\midrule
-D3 $\rightarrow$ R3 & all (120 runs) & 0.96 & 0.81 & 0.84\\
- & development & 0.94 & 0.78 & 0.82\\
- & held-out & 0.96 & 0.82 & 0.85\\
-D0 $\rightarrow$ B0 & all (120 runs) & 0.45 & 0.34 & 0.76\\
- & development & 0.50 & 0.31 & 0.61\\
- & held-out & 0.43 & 0.36 & 0.83\\
-\bottomrule
-\end{tabular}
-\caption{End to end. Fixed: fixed end to end; Fixed$\mid$det.: fixed given detected.}
-\end{table}
-
-\section{Repair outcome counts}
-\begin{table}[H]
-\centering\footnotesize\setlength{\tabcolsep}{3pt}
-\begin{tabular}{lccccc}
-\toprule
-Outcome (held-out runs) & B0 & R1 & R2 & R3 & R3+F\\
-\midrule
-Fully correct & 62 & 69 & 67 & 71 & 80\\
-Vulnerability remains & 6 & 6 & 3 & 3 & 1\\
-Removed, but behaviour broken & 12 & 3 & 8 & 3 & 3\\
-Does not compile & 3 & 6 & 6 & 4 & 0\\
-Edit could not be applied & 1 & 0 & 0 & 3 & 0\\
-\bottomrule
-\end{tabular}
-\caption{Outcome of each of the 84 held-out runs per configuration (one category per run).}
-\end{table}
-
-\section{Repair by weakness type}\label{app:cwe}
-\begin{figure}[H]
-\centering\includegraphics[width=\linewidth]{fig_repair_by_cwe.pdf}
-\caption{Fully correct rate by weakness type, held-out (three or four cases per type; each cell is the mean over its cases and repeats, so a cell mixes few runs).}\label{fig:cwe}
-\end{figure}
-
-\section{Prompt templates}\label{app:prompts}
-\paragraph{System prompt (repair, Track A).} \emph{``You are a senior Java security engineer fixing a vulnerability in a Spring Boot 4 (Java 17) microservice. Be precise and minimal.''}
-\paragraph{User prompt (B0).} \emph{``Vulnerability: <weakness> (<CWE>). File: <path>. Vulnerable lines: <start> to <end> (method/area: <method>). File content (the line numbers and the | separator on the left are not part of the file): <numbered file>. Fix the vulnerability.''} followed by the edit-block format: one or more blocks of the form \code{<<<<<<< SEARCH} (exact lines to replace), \code{=======}, replacement lines, \code{>>>>>>> REPLACE}, and nothing else. R1--R3 add the retrieved chunks before the instruction; R3+F adds the failure output of the previous attempt.
-\paragraph{User prompt (Track B).} \emph{``A dependency scanner (Trivy) reports vulnerable libraries in this Spring Boot 2.7 application (Maven, built with JDK 17): <findings>. File: pom.xml <numbered file>. Fix the vulnerable dependencies so that these CVEs are no longer reported, without breaking the build or the tests. Prefer the smallest safe change.''} BR1 inserts the retrieved documentation before the instruction.
 
 \end{document}
