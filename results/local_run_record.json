@@ -1,0 +1,18 @@
+{
+ "run": "pre-registered local open-weights model run (B0L, R1L, R2L, R3L), held-out 28 cases x 3 repeats, plus 2 B0L dev pilot runs",
+ "preregistration_commit": "1e6d28b (2026-12-06 12:06:15 EST)",
+ "model_tag": "qwen2.5-coder:7b",
+ "ollama_model_id": "dae161e27b0e",
+ "weights_blob_digest": "sha256:60e05f2100071479f596b964f89f510f057ce397ea22f2833a0cfe029bfc2463",
+ "weights_bytes": 4683074048,
+ "config_digest": "sha256:d9bb33f2786931fea42f50936a2424818aa2f14500638af2f01861eb2c8fb446",
+ "manifest_file_sha256": "4aaba1ee422af93aad53ecbdfc8a159770cf254a9950b7a4304cf9ee3555ef31",
+ "manifest_written": "2026-12-06 12:06:21 EST (pull finished; before the first model call at 12:06:32; not re-pulled afterwards)",
+ "recorded": "2026-12-06 after the run, from the installed model's manifest (deviation: the plan said the digest would be recorded with the results)",
+ "ollama_version": "0.40.18",
+ "hardware": "Apple M4 Pro, 24 GB RAM",
+ "runner_wall_clock_EST": {"start": "12:06:59", "end": "12:36:02", "source": "date stamps written by the runner shell"},
+ "model_calls": {"count": 314, "first_completed": "2026-12-06T12:06:32", "last_completed": "2026-12-06T12:35:44", "source": "results/llm_log.jsonl (completion times)", "note": "336 held-out records + 2 pilots come from 314 unique calls; identical SQL-injection prompts reuse one cached response (12 in R2L, 12 in R3L)"},
+ "summed_model_call_seconds_heldout": {"B0L": 305.0, "R1L": 450.1, "R2L": 372.8, "R3L": 437.7},
+ "mean_prompt_tokens_over_84_heldout_runs": {"B0L": 508.0, "R1L": 1240.5, "R2L": 1032.0, "R3L": 1746.5}
+}

@@ -27,3 +27,8 @@ The main repair comparison (RQ2) was inconclusive: with the hosted cheap model t
 
 ## Power (stated honestly)
 Unknown in advance. If the baseline falls to about 0.3 to 0.5 and retrieval adds 0.25 or more, 28 cases may be enough; if the effect is about 0.1, it will not be. The run can end inconclusive.
+
+## Deviations (added after the run, 2026-12-06)
+- **Model digest:** not written into the result records during the run. It was recorded afterwards from the installed model's manifest (`results/local_run_record.json`). The manifest was written at 12:06:21, before the first model call (12:06:32), and the model was not pulled again, so it identifies the weights used.
+- **Runtime:** reported in the paper (about 29 minutes wall-clock, from the runner's start and end stamps) and in `results/local_run_record.json`.
+- No other deviation: prompts, settings, cases, repeats and the analysis are as planned.
