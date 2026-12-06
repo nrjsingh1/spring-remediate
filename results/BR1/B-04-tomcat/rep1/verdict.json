@@ -1,0 +1,20 @@
+{
+ "case": "B-04-tomcat",
+ "config": "BR1",
+ "rep": 1,
+ "track": "B",
+ "fix_scope": "single_hunk",
+ "cwe": "dependency",
+ "tokens": {
+  "prompt": 8813,
+  "output": 192
+ },
+ "edit_applied": true,
+ "edit_message": "2 edit block(s) applied",
+ "build_ok": false,
+ "tests_pass": false,
+ "targets_total": 29,
+ "targets_removed": 0,
+ "new_high_critical": [],
+ "fully_correct": false
+}

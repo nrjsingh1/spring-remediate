@@ -1,0 +1,13 @@
+<<<<<<< SEARCH
+  <properties>
+
+    <!-- Generic properties -->
+    <java.version>1.8</java.version>
+=======
+  <properties>
+
+    <!-- Generic properties -->
+    <java.version>17</java.version>
+    <thymeleaf.version>3.1.5.RELEASE</thymeleaf.version>
+    <thymeleaf-extras-springsecurity5.version>3.1.2.RELEASE</thymeleaf-extras-springsecurity5.version>
+>>>>>>> REPLACE

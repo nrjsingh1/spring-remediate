@@ -1,0 +1,20 @@
+{
+ "case": "B-08-spring-framework",
+ "config": "BR1",
+ "rep": 1,
+ "track": "B",
+ "fix_scope": "single_hunk",
+ "cwe": "dependency",
+ "tokens": {
+  "prompt": 7111,
+  "output": 321
+ },
+ "edit_applied": true,
+ "edit_message": "3 edit block(s) applied",
+ "build_ok": false,
+ "tests_pass": false,
+ "targets_total": 5,
+ "targets_removed": 0,
+ "new_high_critical": [],
+ "fully_correct": false
+}

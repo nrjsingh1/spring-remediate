@@ -239,22 +239,26 @@ Mean over repeats (D0 has one run). Precision/recall/F1 are micro-averaged over 
 | dev | 36 | 0.94 | 0.78 | 0.82 | 0 | 0 |
 | held-out | 84 | 0.96 | 0.82 | 0.85 | 0 | 0 |
 
-# Track B (10 dependency cases; B1 rule-based bump, 1 run; BB0 LLM edit of pom.xml, 3 repeats)
+# Track B (10 dependency cases; B1 rule-based bump, 1 run; BB0 LLM edit of pom.xml, BR1 the same plus retrieved dependency guidance; 3 repeats each)
 
-| Case | B1 fully correct | BB0 fully correct (mean of 3) | B1 note | BB0 main failure |
-|---|---|---|---|---|
-| B-01-snakeyaml | 1/1 | 0.67 |  | edit not applied |
-| B-02-jackson-databind | 0/1 | 0.00 | tests fail | build error, tests fail |
-| B-03-h2 | 1/1 | 1.00 |  |  |
-| B-04-tomcat | 1/1 | 0.00 |  | build error |
-| B-05-logback | 1/1 | 0.33 |  | build error |
-| B-06-postgresql | 0/1 | 0.00 | new HIGH/CRITICAL CVE | new HIGH/CRITICAL CVE |
-| B-07-thymeleaf | 1/1 | 0.67 |  | build error |
-| B-08-spring-framework | 1/1 | 0.00 |  | build error |
-| B-09-spring-boot | 1/1 | 0.00 |  | build error |
-| B-10-mysql-connector | 0/1 | 0.00 | edit not applied | build error |
+| Case | B1 fully correct | BB0 (mean of 3) | BR1 (mean of 3) | B1 note | BB0 main failure | BR1 main failure |
+|---|---|---|---|---|---|---|
+| B-01-snakeyaml | 1/1 | 0.67 | 1.00 |  | edit not applied |  |
+| B-02-jackson-databind | 0/1 | 0.00 | 0.00 | tests fail | build error, tests fail | edit not applied, tests fail |
+| B-03-h2 | 1/1 | 1.00 | 1.00 |  |  |  |
+| B-04-tomcat | 1/1 | 0.00 | 0.00 |  | build error | build error |
+| B-05-logback | 1/1 | 0.33 | 1.00 |  | build error |  |
+| B-06-postgresql | 0/1 | 0.00 | 1.00 | new HIGH/CRITICAL CVE | new HIGH/CRITICAL CVE |  |
+| B-07-thymeleaf | 1/1 | 0.67 | 1.00 |  | build error |  |
+| B-08-spring-framework | 1/1 | 0.00 | 0.00 |  | build error | build error |
+| B-09-spring-boot | 1/1 | 0.00 | 0.00 |  | build error | build error |
+| B-10-mysql-connector | 0/1 | 0.00 | 0.00 | edit not applied | build error | build error |
 
-Mean over cases: B1 0.70, BB0 0.27
+Mean over cases: B1 0.70, BB0 0.27, BR1 0.50
+
+- BB0 vs BR1 on all: 10 cases | mean BB0 0.27, BR1 0.50 | diff -0.23, 95% CI [-0.47, -0.03] | discordant: only BB0 0, only BR1 2, McNemar exact p = 0.500
+- B1 vs BR1 on all: 10 cases | mean B1 0.70, BR1 0.50 | diff +0.20, 95% CI [-0.20, +0.60] | discordant: only B1 3, only BR1 1, McNemar exact p = 0.625
+- B1 vs BB0 on all: 10 cases | mean B1 0.70, BB0 0.27 | diff +0.43, 95% CI [+0.17, +0.70] | discordant: only B1 4, only BB0 0, McNemar exact p = 0.125
 
 # Failure analysis (RQ5)
 

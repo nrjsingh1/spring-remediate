@@ -1,0 +1,20 @@
+{
+ "case": "B-03-h2",
+ "config": "BR1",
+ "rep": 0,
+ "track": "B",
+ "fix_scope": "single_hunk",
+ "cwe": "dependency",
+ "tokens": {
+  "prompt": 7008,
+  "output": 130
+ },
+ "edit_applied": true,
+ "edit_message": "1 edit block(s) applied",
+ "build_ok": true,
+ "tests_pass": true,
+ "targets_total": 1,
+ "targets_removed": 1,
+ "new_high_critical": [],
+ "fully_correct": true
+}

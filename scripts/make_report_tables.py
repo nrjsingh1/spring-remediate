@@ -15,13 +15,13 @@ for which in ("dev", "heldout"):
     out.append("")
 for p in sorted((ROOT / "results").glob("E2E_*/summary.md")): out.append(p.read_text())
 import json
-out.append("# Track B (10 dependency cases; B1 rule-based bump, 1 run; BB0 LLM edit of pom.xml, 3 repeats)\n")
-out.append("| Case | B1 fully correct | BB0 fully correct (mean of 3) | B1 note | BB0 main failure |\n|---|---|---|---|---|")
+out.append("# Track B (10 dependency cases; B1 rule-based bump, 1 run; BB0 LLM edit of pom.xml, BR1 the same plus retrieved dependency guidance; 3 repeats each)\n")
+out.append("| Case | B1 fully correct | BB0 (mean of 3) | BR1 (mean of 3) | B1 note | BB0 main failure | BR1 main failure |\n|---|---|---|---|---|---|---|")
 def tb(cfg):
     d = {}
     for q in (ROOT / "results" / cfg).glob("*/rep*/verdict.json"): v = json.loads(q.read_text()); d.setdefault(v["case"], []).append(v)
     return d
-b1, bb0 = tb("B1"), tb("BB0")
+b1, bb0, br1 = tb("B1"), tb("BB0"), tb("BR1")
 def why(v):
     if not v.get("edit_applied"): return "edit not applied"
     if not v.get("build_ok"): return "build error"
@@ -32,7 +32,11 @@ def why(v):
 for c in sorted(b1):
     r1, rs = b1[c], bb0.get(c, []); fails = [why(v) for v in rs if not v["fully_correct"]]
     note = "; ".join(sorted({why(v) for v in r1 if not v["fully_correct"]}))
-    out.append(f"| {c} | {sum(v['fully_correct'] for v in r1)}/{len(r1)} | {sum(v['fully_correct'] for v in rs)/max(1,len(rs)):.2f} | {note} | {', '.join(sorted(set(fails)))} |")
-out.append(f"\nMean over cases: B1 {sum(v['fully_correct'] for r in b1.values() for v in r)/sum(len(r) for r in b1.values()):.2f}, BB0 {sum(v['fully_correct'] for r in bb0.values() for v in r)/sum(len(r) for r in bb0.values()):.2f}\n")
+    rr = br1.get(c, []); f2 = [why(v) for v in rr if not v["fully_correct"]]
+    out.append(f"| {c} | {sum(v['fully_correct'] for v in r1)}/{len(r1)} | {sum(v['fully_correct'] for v in rs)/max(1,len(rs)):.2f} | {sum(v['fully_correct'] for v in rr)/max(1,len(rr)):.2f} | {note} | {', '.join(sorted(set(fails)))} | {', '.join(sorted(set(f2)))} |")
+out.append(f"\nMean over cases: B1 {sum(v['fully_correct'] for r in b1.values() for v in r)/sum(len(r) for r in b1.values()):.2f}, BB0 {sum(v['fully_correct'] for r in bb0.values() for v in r)/sum(len(r) for r in bb0.values()):.2f}, BR1 {sum(v['fully_correct'] for r in br1.values() for v in r)/max(1,sum(len(r) for r in br1.values())):.2f}\n")
+for a_, b_ in (("BB0", "BR1"), ("B1", "BR1"), ("B1", "BB0")):
+    out.append("- " + run("eval.stats", a_, b_, "all").strip())
+out.append("")
 out.append(run("eval.failures"))
 (ROOT / "report").mkdir(exist_ok=True); (ROOT / "report/results_tables.md").write_text("\n".join(out)); print("wrote report/results_tables.md")

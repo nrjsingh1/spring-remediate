@@ -1,0 +1,34 @@
+<<<<<<< SEARCH
+  <properties>
+
+    <!-- Generic properties -->
+    <java.version>1.8</java.version>
+=======
+  <properties>
+
+    <!-- Generic properties -->
+    <java.version>17</java.version>
+    <jackson.version>2.13.4.2</jackson.version>
+>>>>>>> REPLACE
+<<<<<<< SEARCH
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-devtools</artifactId>
+      <optional>true</optional>
+    </dependency>
+  </dependencies>
+=======
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-devtools</artifactId>
+      <optional>true</optional>
+    </dependency>
+
+    <!-- Security fix for jackson-databind CVEs -->
+    <dependency>
+      <groupId>com.fasterxml.jackson.core</groupId>
+      <artifactId>jackson-databind</artifactId>
+      <version>${jackson.version}</version>
+    </dependency>
+  </dependencies>
+>>>>>>> REPLACE

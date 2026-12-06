@@ -1,0 +1,20 @@
+{
+ "case": "B-06-postgresql",
+ "config": "BR1",
+ "rep": 2,
+ "track": "B",
+ "fix_scope": "single_hunk",
+ "cwe": "dependency",
+ "tokens": {
+  "prompt": 6837,
+  "output": 152
+ },
+ "edit_applied": true,
+ "edit_message": "2 edit block(s) applied",
+ "build_ok": true,
+ "tests_pass": true,
+ "targets_total": 1,
+ "targets_removed": 1,
+ "new_high_critical": [],
+ "fully_correct": true
+}

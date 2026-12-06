@@ -1,0 +1,30 @@
+diff --git a/pom.xml b/pom.xml
+index 049b006..4b3461b 100644
+--- a/pom.xml
++++ b/pom.xml
+@@ -15,7 +15,7 @@
+   <properties>
+ 
+     <!-- Generic properties -->
+-    <java.version>1.8</java.version>
++    <java.version>17</java.version>
+     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+ 
+@@ -29,6 +29,16 @@
+ 
+   </properties>
+ 
++  <dependencyManagement>
++    <dependencies>
++      <dependency>
++        <groupId>org.yaml</groupId>
++        <artifactId>snakeyaml</artifactId>
++        <version>2.0</version>
++      </dependency>
++    </dependencies>
++  </dependencyManagement>
++
+   <dependencies>
+     <!-- Spring and Spring Boot dependencies -->
+     <dependency>

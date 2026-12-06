@@ -1,0 +1,15 @@
+{
+ "case": "B-02-jackson-databind",
+ "config": "BR1",
+ "rep": 2,
+ "track": "B",
+ "fix_scope": "single_hunk",
+ "cwe": "dependency",
+ "tokens": {
+  "prompt": 7305,
+  "output": 254
+ },
+ "edit_applied": false,
+ "edit_message": "SEARCH text occurs 0 times",
+ "fully_correct": false
+}

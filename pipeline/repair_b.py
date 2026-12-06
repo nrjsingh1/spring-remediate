@@ -33,15 +33,24 @@ def rule_based_edit(pkgs):
     block = f"  <dependencyManagement>\n    <dependencies>\n{deps}    </dependencies>\n  </dependencyManagement>\n\n  <dependencies>\n"
     return [("pom.xml", "  <dependencies>\n", block)], picks
 
-def prompt_b(c, pom):
+def reference(c, k):
+    """Top-k dependency-guidance chunks (Track B knowledge base) for this case's scanner findings."""
+    import chromadb
+    col = chromadb.PersistentClient(path=str(ROOT / "kb/index")).get_collection("dependency_guidelines")
+    q = "Fix vulnerable Maven dependencies in a Spring Boot 2.7 pom.xml: " + "; ".join(c["scanner_findings"])[:1500]
+    r = col.query(query_texts=[q], n_results=k)
+    return "\n\n".join(f"[{m['title']}]\n{d}" for m, d in zip(r["metadatas"][0], r["documents"][0]))
+
+def prompt_b(c, pom, ref=None):
     findings = "\n".join(f"- {s}" for s in c["scanner_findings"])
+    refblock = f"\nReference material (documentation on managing dependency versions; use it if it applies):\n{ref}\n" if ref else ""
     numbered = "\n".join(f"{i:4d} | {l}" for i, l in enumerate(pom.splitlines(), 1))
     return f"""A dependency scanner (Trivy) reports vulnerable libraries in this Spring Boot 2.7 application (Maven, built with JDK 17):
 {findings}
 
 File: pom.xml (the line numbers and the | separator are not part of the file)
 {numbered}
-
+{refblock}
 Fix the vulnerable dependencies so that these CVEs are no longer reported, without breaking the build or the tests. Prefer the smallest safe change.
 
 {FORMAT.replace('Edit only this file.', 'Edit only pom.xml.')}"""
@@ -59,7 +68,7 @@ def run_one(cfg, case_dir, rep):
             for _, old, new in edits: s = s.replace(old, new, 1)
             (w / "pom.xml").write_text(s); v.update(edit_applied=True, edit_message=f"pinned {picks}")
         else:
-            prompt = prompt_b(c, (w / "pom.xml").read_text()); (out / "prompt.txt").write_text(prompt)
+            prompt = prompt_b(c, (w / "pom.xml").read_text(), reference(c, cfg.get("k", 3)) if cfg.get("retrieval") == "guidelines" else None); (out / "prompt.txt").write_text(prompt)
             try: resp = llm.call(prompt, SYSTEM, cfg["model"], cfg["temperature"], rep, tag=f"{cfg['id']}/{c['id']}/rep{rep}")
             except RuntimeError as e: v.update(error=str(e), fully_correct=False); (out / "verdict.json").write_text(json.dumps(v, indent=1)); return v
             (out / "response.txt").write_text(resp["text"]); v["tokens"] = {"prompt": resp["usage"].get("promptTokenCount"), "output": resp["usage"].get("candidatesTokenCount")}

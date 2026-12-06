@@ -10,7 +10,7 @@ I built a benchmark of 40 injected code-level vulnerabilities (8 weakness types,
 - **RQ3, end to end (40 cases, 3 repeats).** Detect with D3 then repair with R3: 0.81 fixed end to end. Detect with Semgrep then repair without retrieval: 0.34. Detection is the bottleneck for the scanner pipeline. No false-alarm patch was produced, so the cost of acting on false alarms was not tested.
 - **RQ4, feedback loop.** Giving the model the build or test error and up to 3 attempts (R3+F) raised the held-out rate to 0.95. This beats no retrieval (0.74, McNemar p = 0.031). Part of the gain is extra attempts: R3 with 3 independent tries (pass@3) reaches 0.89.
 - **Model strength.** The strong model (gemini-3.1-pro-preview, 1 repeat) reached 0.93 with and without retrieval, against 0.74 and 0.85 for the cheap model. With the strong model retrieval made no difference at all.
-- **Track B (dependency CVEs, 10 cases).** A rule-based version bump fixes 7 of 10 (0.70). An LLM editing `pom.xml` fixes 0.27 on average, mostly because it jumps the Spring Boot parent version and breaks the build.
+- **Track B (dependency CVEs, 10 cases).** A rule-based version bump fixes 7 of 10 (0.70). An LLM editing `pom.xml` fixes 0.27 on average, mostly because it jumps the Spring Boot parent version and breaks the build. Adding retrieved Spring Boot and Maven documentation on managing dependency versions raises this to 0.50 (5 cases improve, none gets worse; McNemar p = 0.5), still below the rule-based tool.
 
 Honest limits: one author, one app, injected cases, ceiling effects, small samples, and an oracle that changed once after the first development run (Section 6).
 
@@ -26,8 +26,8 @@ RQ1 detection (scanner vs LLM vs LLM+retrieval vs hybrid). RQ2 repair from the t
 
 ## 4. Method
 - Detection: D0 Semgrep only; D1 LLM only, per file; D2 LLM plus retrieved guidelines; D3 Semgrep candidates confirmed by the LLM with CWE-filtered retrieval, plus an LLM sweep of unflagged web-facing files.
-- Repair: B0 no retrieval; R1 guidelines; R2 real fix diffs; R3 both; R3+F feedback loop (3 attempts, build and test output fed back). Track B: B1 rule-based bump (smallest fixed version in the same major line), BB0 LLM edit of `pom.xml`.
-- Knowledge base: 499 chunks in ChromaDB (14 OWASP cheat sheets, MITRE CWE entries, Spring Security CSRF and Boot actuator docs, 26 real fixes from Vul4J). Hybrid retrieval: filter by weakness type, then similarity to the vulnerable code. No benchmark case is in the knowledge base. Sources and licenses are in `ATTRIBUTION.md`.
+- Repair: B0 no retrieval; R1 guidelines; R2 real fix diffs; R3 both; R3+F feedback loop (3 attempts, build and test output fed back). Track B: B1 rule-based bump (smallest fixed version in the same major line), BB0 LLM edit of `pom.xml`, BR1 the same with retrieved dependency guidance (top 3 chunks).
+- Knowledge base: 499 chunks in ChromaDB (14 OWASP cheat sheets, MITRE CWE entries, Spring Security CSRF and Boot actuator docs, 26 real fixes from Vul4J). Hybrid retrieval: filter by weakness type, then similarity to the vulnerable code. No benchmark case is in the knowledge base. Track B has its own small collection of 41 chunks (Spring Boot 2.7.18 reference docs on build systems and customizing dependency versions, and the Apache Maven dependency-mechanism guide; `kb/ingest_b.py`). Sources and licenses are in `ATTRIBUTION.md`.
 - Models: cheap `gemini-3.5-flash-lite` for all main runs, strong `gemini-3.1-pro-preview` for the held-out strong runs (D3S, B0S, R3S). Temperature 0.5; 3 repeats for the cheap model, 1 repeat for the strong model to save cost. All calls are cached and logged (`results/llm_log.jsonl`).
 - Statistics: paired bootstrap 95% CI of the difference in per-case success rate (resampling cases) and exact McNemar test on per-case outcomes (success rate of at least 0.5). With 28 cases the tests have little power; I report the discordant counts as well.
 
@@ -75,20 +75,20 @@ R3+F reaches 0.95 fully correct (pass@1 0.93). R3 vs R3+F: diff 0.11, CI [-0.21,
 B0 vs B0S: diff 0.19, CI [-0.33, -0.07], p = 0.062 (5 cases only the strong model fixes, none the other way). B0S and R3S are identical on every case. The cheap model with a feedback loop (0.95) matches the strong model without one (0.93). One repeat per case limits what can be said.
 
 ### 5.6 Track B (10 dependency cases)
-| Case | B1 rule-based | BB0 LLM (mean of 3) | Main BB0 failure |
-|---|---|---|---|
-| snakeyaml | 1/1 | 0.67 | edit not applied |
-| jackson-databind | 0/1 | 0.00 | build error, tests fail |
-| h2 | 1/1 | 1.00 | |
-| tomcat | 1/1 | 0.00 | build error |
-| logback | 1/1 | 0.33 | build error |
-| postgresql | 0/1 | 0.00 | new HIGH/CRITICAL CVE |
-| thymeleaf | 1/1 | 0.67 | build error |
-| spring-framework | 1/1 | 0.00 | build error |
-| spring-boot | 1/1 | 0.00 | build error |
-| mysql-connector | 0/1 | 0.00 | build error |
+| Case | B1 rule-based | BB0 LLM (mean of 3) | BR1 LLM + retrieval (mean of 3) | Main BR1 failure |
+|---|---|---|---|---|
+| snakeyaml | 1/1 | 0.67 | 1.00 | |
+| jackson-databind | 0/1 | 0.00 | 0.00 | edit not applied, tests fail |
+| h2 | 1/1 | 1.00 | 1.00 | |
+| tomcat | 1/1 | 0.00 | 0.00 | build error |
+| logback | 1/1 | 0.33 | 1.00 | |
+| postgresql | 0/1 | 0.00 | 1.00 | |
+| thymeleaf | 1/1 | 0.67 | 1.00 | |
+| spring-framework | 1/1 | 0.00 | 0.00 | build error |
+| spring-boot | 1/1 | 0.00 | 0.00 | build error |
+| mysql-connector | 0/1 | 0.00 | 0.00 | build error |
 
-B1 fixes 0.70, BB0 0.27. B1's three failures are a jump that breaks the tests (jackson), a fixed version that carries a new HIGH CVE (postgresql), and no fixed version in the same major line (mysql-connector). In the BB0 cases I inspected (tomcat, spring-boot, mysql-connector), the model bumped the Spring Boot parent version (to 2.7.18 or 3.4.5) or renamed the connector artifact, after which Maven reports a missing managed dependency version. No retrieval configuration was run on Track B.
+B1 fixes 0.70, BB0 0.27, BR1 0.50. BB0 vs BR1: diff 0.23, CI [-0.47, -0.03], 2 cases only BR1 fixes and none only BB0, McNemar p = 0.500. B1 vs BR1: diff 0.20, CI [-0.20, +0.60], p = 0.625. B1 vs BB0: diff 0.43, CI [+0.17, +0.70], p = 0.125. B1's three failures are a jump that breaks the tests (jackson), a fixed version that carries a new HIGH CVE (postgresql), and no fixed version in the same major line (mysql-connector). The four BR1 cases that still fail (tomcat, spring-framework, spring-boot, mysql-connector) fail with the same build error as BB0: the model bumps the Spring Boot parent version (to 2.7.18 or 3.4.5) or renames the connector artifact, after which Maven reports a missing managed version for `mysql-connector-java`. I inspected these four BR1 patches and three BB0 patches. In tomcat the model did add the correct `tomcat.version` property, which the retrieved documentation describes, but also changed the parent. So retrieval taught the model the right mechanism in some cases but did not stop it from also making the unsafe change. The retrieval gain on Track B is on the cases where the model's first idea was already close (snakeyaml, logback, postgresql, thymeleaf); with only 10 cases it is suggestive, not significant. B1 is a stronger method than either LLM variant here, and BR1's gain over B1 on postgresql (3 of 3 vs a new HIGH CVE for B1) shows the LLM can choose a better version than the fixed rule.
 
 ### 5.7 RQ5 Failure analysis
 Fully correct and failure categories per run (one category per failing run):
@@ -110,7 +110,7 @@ Fully correct and failure categories per run (one category per failing run):
 - The oracle changed once after I saw the first development results: security tests now assert effects rather than status codes (15 tests rewritten), and the edit-matching harness was made tolerant of indentation. Both are disclosed in `benchmark/CASE_FORMAT.md`. The held-out split was frozen before this change but the held-out cases use the same final tests.
 - The scanner re-check (new findings after the fix) is informational and was recorded for only part of the runs (the field was added after the first development runs; R3+F runs do not record it). Where recorded, 3 of the 93 fully correct B0 runs and 3 of 103 for R1 had a new finding.
 - The real-fix knowledge base is thin: no real fix for CWE-89, one each for CWE-352 and CWE-200. R2 and R3 are therefore weaker tests of "real patches" for those types.
-- Track B: none of the 10 cases forces a Java code change; every fix is a `pom.xml` edit, and Maven Central must be reachable during verification. There is no retrieval configuration for Track B.
+- Track B: none of the 10 cases forces a Java code change; every fix is a `pom.xml` edit, and Maven Central must be reachable during verification. Track B retrieval (BR1) uses general build documentation, not advisories or release notes, and only one configuration; there is no real-patch variant. I chose that knowledge base after seeing the BB0 failures (the parent-version problem), so BR1 is tuned to a known failure and is not a blind test.
 - The strong model ran once per case and the cost cap, not a power calculation, set that size.
 - LLM output varies and model versions change; all calls are cached, so the reported runs can be replayed, but a fresh run may differ.
 - AI assistance: Claude Code wrote most of the harness and the benchmark cases under my direction. This report reports measured results only; the interpretation is mine. Disclose per the course policy.

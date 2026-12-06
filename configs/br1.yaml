@@ -1,0 +1,8 @@
+# Track B BR1: BB0 plus retrieved dependency-management guidance (Spring Boot and Maven docs, collection dependency_guidelines), top 3 chunks.
+id: BR1
+model: cheap
+temperature: 0.5
+repeats: 3
+workers: 1
+retrieval: guidelines
+k: 3

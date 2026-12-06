@@ -1,0 +1,37 @@
+diff --git a/pom.xml b/pom.xml
+index 049b006..223fd03 100644
+--- a/pom.xml
++++ b/pom.xml
+@@ -8,14 +8,14 @@
+   <parent>
+     <groupId>org.springframework.boot</groupId>
+     <artifactId>spring-boot-starter-parent</artifactId>
+-    <version>2.7.1</version>
++    <version>3.4.3</version>
+   </parent>
+   <name>petclinic</name>
+ 
+   <properties>
+ 
+     <!-- Generic properties -->
+-    <java.version>1.8</java.version>
++    <java.version>17</java.version>
+     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+ 
+@@ -80,12 +80,13 @@
+ 
+     <!-- caching -->
+     <dependency>
+-      <groupId>javax.cache</groupId>
+-      <artifactId>cache-api</artifactId>
++      <groupId>jakarta.cache</groupId>
++      <artifactId>jakarta.cache-api</artifactId>
+     </dependency>
+     <dependency>
+       <groupId>org.ehcache</groupId>
+       <artifactId>ehcache</artifactId>
++      <classifier>jakarta</classifier>
+     </dependency>
+ 
+     <!-- webjars -->

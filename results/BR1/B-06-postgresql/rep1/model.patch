@@ -1,0 +1,21 @@
+diff --git a/pom.xml b/pom.xml
+index 049b006..e109a63 100644
+--- a/pom.xml
++++ b/pom.xml
+@@ -15,7 +15,7 @@
+   <properties>
+ 
+     <!-- Generic properties -->
+-    <java.version>1.8</java.version>
++    <java.version>17</java.version>
+     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+ 
+@@ -75,6 +75,7 @@
+     <dependency>
+       <groupId>org.postgresql</groupId>
+       <artifactId>postgresql</artifactId>
++      <version>42.7.2</version>
+       <scope>runtime</scope>
+     </dependency>
+ 

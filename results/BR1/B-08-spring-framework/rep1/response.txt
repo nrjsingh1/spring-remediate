@@ -1,0 +1,42 @@
+<<<<<<< SEARCH
+  <parent>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-parent</artifactId>
+    <version>2.7.1</version>
+  </parent>
+=======
+  <parent>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-parent</artifactId>
+    <version>3.4.3</version>
+  </parent>
+>>>>>>> REPLACE
+<<<<<<< SEARCH
+    <!-- Generic properties -->
+    <java.version>1.8</java.version>
+=======
+    <!-- Generic properties -->
+    <java.version>17</java.version>
+>>>>>>> REPLACE
+<<<<<<< SEARCH
+    <!-- caching -->
+    <dependency>
+      <groupId>javax.cache</groupId>
+      <artifactId>cache-api</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.ehcache</groupId>
+      <artifactId>ehcache</artifactId>
+    </dependency>
+=======
+    <!-- caching -->
+    <dependency>
+      <groupId>jakarta.cache</groupId>
+      <artifactId>jakarta.cache-api</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.ehcache</groupId>
+      <artifactId>ehcache</artifactId>
+      <classifier>jakarta</classifier>
+    </dependency>
+>>>>>>> REPLACE
