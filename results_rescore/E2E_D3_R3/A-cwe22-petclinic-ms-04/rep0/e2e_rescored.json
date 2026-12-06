@@ -1,0 +1,26 @@
+{
+ "kind": "E2E",
+ "config": "D3->R3",
+ "case": "A-cwe22-petclinic-ms-04",
+ "rep": 0,
+ "old": {
+  "detected": true,
+  "fixed": false
+ },
+ "new": {
+  "detected": true,
+  "fixed": true,
+  "edit_applied": true,
+  "edit_message": "1 edit block(s) applied",
+  "build_ok": true,
+  "security_pass": true,
+  "functional_pass": true,
+  "tests_seen": [
+   "org.springframework.samples.petclinic.customers.web.PathTraversal04FunctionalTest",
+   "org.springframework.samples.petclinic.customers.web.PathTraversal04SecurityTest",
+   "org.springframework.samples.petclinic.customers.web.PetResourceTest"
+  ],
+  "fully_correct": true,
+  "seconds": 8.4
+ }
+}

@@ -25,6 +25,7 @@ def call(prompt, system=None, model="cheap", temperature=0.5, repeat=0, max_toke
     cf = CACHE / f"{key}.json"
     if cf.exists():
         d = json.loads(cf.read_text()); d["cached"] = True; return d
+    if os.environ.get("SR_NO_API"): raise RuntimeError("cache miss and SR_NO_API is set: no API call made")   # replay-only mode (used by pipeline/rescore.py)
     secret = _env()["GEMINI_API_KEY" if model != "strong" else "STRONG_MODEL_API_KEY"]
     body = {"contents": [{"parts": [{"text": prompt}]}],
             "generationConfig": {"temperature": temperature, "maxOutputTokens": max_tokens}}

@@ -1,25 +1,27 @@
 """Assemble every results table into report/results_tables.md (run after any experiment). Usage: uv run python scripts/make_report_tables.py"""
 import pathlib, subprocess, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+import os as _os
+RES = ROOT / _os.environ.get("SR_RESULTS", "results")   # results folder; SR_RESULTS=results_v2 reads the corrected verdicts
 def run(*a): return subprocess.run([sys.executable, "-m", *a], cwd=ROOT, capture_output=True, text=True).stdout
 out = ["# Results tables (generated; do not edit by hand)", ""]
 out.append(run("eval.detection_metrics"))
 for which in ("dev", "heldout"):
     for cfg in ("B0", "R1", "R2", "R3", "R3F", "B0S", "R3S"):
-        if (ROOT / "results" / cfg).exists(): out.append(run("eval.repair_metrics", cfg, which))
+        if (RES / cfg).exists(): out.append(run("eval.repair_metrics", cfg, which))
     out.append(f"## Paired comparisons on {which}\n")
     for a, b in (("B0", "R1"), ("B0", "R2"), ("B0", "R3"), ("R1", "R3"), ("R3", "R3F"), ("B0", "R3F"), ("R1", "R3F"), ("B0", "B0S"), ("R3", "R3S"), ("B0S", "R3S"), ("R3F", "R3S")):
-        if (ROOT / "results" / a).exists() and (ROOT / "results" / b).exists():
+        if (RES / a).exists() and (RES / b).exists():
             r = run("eval.stats", a, b, which).strip()
             if r: out.append("- " + r)
     out.append("")
-for p in sorted((ROOT / "results").glob("E2E_*/summary.md")): out.append(p.read_text())
+for p in sorted(RES.glob("E2E_*/summary.md")): out.append(p.read_text())
 import json
 out.append("# Track B (10 dependency cases; B1 rule-based bump, 1 run; BB0 LLM edit of pom.xml, BR1 the same plus retrieved dependency guidance; 3 repeats each)\n")
 out.append("| Case | B1 fully correct | BB0 (mean of 3) | BR1 (mean of 3) | B1 note | BB0 main failure | BR1 main failure |\n|---|---|---|---|---|---|---|")
 def tb(cfg):
     d = {}
-    for q in (ROOT / "results" / cfg).glob("*/rep*/verdict.json"): v = json.loads(q.read_text()); d.setdefault(v["case"], []).append(v)
+    for q in (RES / cfg).glob("*/rep*/verdict.json"): v = json.loads(q.read_text()); d.setdefault(v["case"], []).append(v)
     return d
 b1, bb0, br1 = tb("B1"), tb("BB0"), tb("BR1")
 def why(v):

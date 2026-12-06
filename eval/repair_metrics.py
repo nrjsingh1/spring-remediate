@@ -2,9 +2,11 @@
 Fully correct rate = mean over repeats and cases; pass@1 = rep0 only; pass@3 = any of the repeats."""
 import json, pathlib, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+import os as _os
+RES = ROOT / _os.environ.get("SR_RESULTS", "results")   # results folder; SR_RESULTS=results_v2 reads the corrected verdicts
 cfg = sys.argv[1]; which = sys.argv[2] if len(sys.argv) > 2 else "all"
 split = json.loads((ROOT / "benchmark/split.json").read_text())
-vs = [json.loads(p.read_text()) for p in sorted((ROOT / "results" / cfg).glob("*/rep*/verdict.json"))]
+vs = [json.loads(p.read_text()) for p in sorted((RES / cfg).glob("*/rep*/verdict.json"))]
 if which in ("dev", "heldout"): vs = [v for v in vs if v["case"] in split[which]]
 def rate(rows): return sum(v["fully_correct"] for v in rows) / len(rows) if rows else float("nan")
 def group(rows):
@@ -19,4 +21,4 @@ def row(name, rows):
     L.append(f"| {name} | {n} | {r} | {m:.2f} | {p1:.2f} | {p3:.2f} | {na} | {bf} | {sf} | {ff} |")
 row("all", vs)
 for cwe in sorted({v["cwe"] for v in vs}): row(cwe, [v for v in vs if v["cwe"] == cwe])
-out = "\n".join(L); (ROOT / "results" / cfg / f"summary_{which}.md").write_text(out + "\n"); print(out)
+out = "\n".join(L); (RES / cfg / f"summary_{which}.md").write_text(out + "\n"); print(out)

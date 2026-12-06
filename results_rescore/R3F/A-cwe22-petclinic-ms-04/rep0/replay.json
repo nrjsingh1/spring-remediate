@@ -1,0 +1,59 @@
+{
+ "kind": "R3F-replay",
+ "config": "R3F",
+ "case": "A-cwe22-petclinic-ms-04",
+ "rep": 0,
+ "old": {
+  "attempts_used": 3,
+  "fully_correct": false,
+  "attempts": [
+   {
+    "try": 0,
+    "edit_applied": true,
+    "build_ok": true,
+    "security_pass": false,
+    "functional_pass": true,
+    "fully_correct": false
+   },
+   {
+    "try": 1,
+    "edit_applied": true,
+    "build_ok": true,
+    "security_pass": false,
+    "functional_pass": false,
+    "fully_correct": false
+   },
+   {
+    "try": 2,
+    "edit_applied": true,
+    "build_ok": true,
+    "security_pass": false,
+    "functional_pass": true,
+    "fully_correct": false
+   }
+  ]
+ },
+ "new": {
+  "attempts_replayed": 1,
+  "fully_correct": true,
+  "success_at_try": 0,
+  "attempts": [
+   {
+    "edit_applied": true,
+    "edit_message": "1 edit block(s) applied",
+    "build_ok": true,
+    "security_pass": true,
+    "functional_pass": true,
+    "tests_seen": [
+     "org.springframework.samples.petclinic.customers.web.PathTraversal04FunctionalTest",
+     "org.springframework.samples.petclinic.customers.web.PathTraversal04SecurityTest",
+     "org.springframework.samples.petclinic.customers.web.PetResourceTest"
+    ],
+    "fully_correct": true,
+    "seconds": 8.1,
+    "try": 0
+   }
+  ]
+ },
+ "note": "attempts after the first were generated from feedback produced under the OLD test; this is a rescoring of a historical episode, not a fresh experiment"
+}

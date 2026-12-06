@@ -7,20 +7,22 @@ from concurrent.futures import ThreadPoolExecutor
 from pipeline import llm, repair
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+import os as _os
+RES = ROOT / _os.environ.get("SR_RESULTS", "results")   # results folder; SR_RESULTS=results_v2 reads the corrected verdicts
 WEAK = {89: "SQL injection", 22: "Path traversal", 79: "Cross-site scripting", 918: "Server-side request forgery", 502: "Unsafe deserialization", 611: "XML external entity", 352: "CSRF protection disabled", 200: "Information exposure (actuator/configuration)"}
 MAX_FP = 4   # at most this many false-alarm patches per case and repeat (cost guard)
 
 def findings_for(detect, case, rep):
     if detect == "D0":
-        d = json.loads((ROOT / "results/d0" / f"{case}.json").read_text())
+        d = json.loads((RES / "d0" / f"{case}.json").read_text())
         return [{"file": x["file"], "start": x["start"], "end": x["end"], "cwe": x["cwe"][0], "method": ""} for x in d["vulnerable"]]
-    return json.loads((ROOT / "results" / detect / case / f"rep{rep}" / "findings.json").read_text())["vulnerable"]
+    return json.loads((RES / detect / case / f"rep{rep}" / "findings.json").read_text())["vulnerable"]
 
 def hit(f, lab): return f["file"] == lab["file"] and ((f["start"] <= lab["end_line"] and f["end"] >= lab["start_line"]) or (f.get("method") and f["method"].lower() == lab["method"].lower()))
 
 def run_one(detect, cfg, case_dir, rep):
     c = yaml.safe_load((case_dir / "case.yaml").read_text()); lab = json.loads((case_dir / "labels.json").read_text())["vulnerabilities"][0]
-    out = ROOT / "results" / f"E2E_{detect}_{cfg['id']}" / c["id"] / f"rep{rep}"; out.mkdir(parents=True, exist_ok=True)
+    out = RES / f"E2E_{detect}_{cfg['id']}" / c["id"] / f"rep{rep}"; out.mkdir(parents=True, exist_ok=True)
     if (out / "e2e.json").exists(): return json.loads((out / "e2e.json").read_text())
     fs = findings_for(detect, c["id"], rep); tps = [f for f in fs if hit(f, lab)]; fps = [f for f in fs if not hit(f, lab)][:MAX_FP]
     r = {"case": c["id"], "cwe": c["cwe"], "detect": detect, "repair": cfg["id"], "rep": rep, "findings": len(fs), "detected": bool(tps), "fixed": False, "fp_patches": 0, "fp_broke": 0, "fp_unapplied": 0}
@@ -43,14 +45,14 @@ def run_one(detect, cfg, case_dir, rep):
     (out / "e2e.json").write_text(json.dumps(r, indent=1) + "\n"); return r
 
 def summary(detect, rid):
-    rows = [json.loads(p.read_text()) for p in sorted((ROOT / "results" / f"E2E_{detect}_{rid}").glob("*/rep*/e2e.json"))]
+    rows = [json.loads(p.read_text()) for p in sorted((RES / f"E2E_{detect}_{rid}").glob("*/rep*/e2e.json"))]
     split = json.loads((ROOT / "benchmark/split.json").read_text()); L = [f"# End to end: {detect} then {rid}", "", "| Set | Runs | Detected | Fixed end to end | Fixed given detected | False-alarm patches | ...that broke tests |", "|---|---|---|---|---|---|---|"]
     for name, ids in (("all", None), ("dev", split["dev"]), ("held-out", split["heldout"])):
         rs = [r for r in rows if ids is None or r["case"] in ids]
         if not rs: continue
         det = sum(r["detected"] for r in rs); fx = sum(r["fixed"] for r in rs)
         L.append(f"| {name} | {len(rs)} | {det/len(rs):.2f} | {fx/len(rs):.2f} | {fx/det if det else 0:.2f} | {sum(r['fp_patches'] for r in rs)} | {sum(r['fp_broke'] for r in rs)} |")
-    out = "\n".join(L) + "\n"; (ROOT / "results" / f"E2E_{detect}_{rid}" / "summary.md").write_text(out); print(out)
+    out = "\n".join(L) + "\n"; (RES / f"E2E_{detect}_{rid}" / "summary.md").write_text(out); print(out)
 
 if __name__ == "__main__":
     if sys.argv[1] == "--summary": summary(sys.argv[2], sys.argv[3]); sys.exit()

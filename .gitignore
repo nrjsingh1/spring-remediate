@@ -38,3 +38,4 @@ results/llm_cache/
 
 # Large downloaded sources (re-fetch: see ATTRIBUTION.md)
 kb/sources/cwe/
+results_v2/

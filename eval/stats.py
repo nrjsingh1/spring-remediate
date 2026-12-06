@@ -3,10 +3,12 @@ Per case: mean of fully_correct over the repeats. Reports (1) paired bootstrap 9
 (2) exact McNemar test on the binary per-case outcome (success rate >= 0.5), (3) the discordant counts. With few cases the test has little power."""
 import json, math, pathlib, random, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+import os as _os
+RES = ROOT / _os.environ.get("SR_RESULTS", "results")   # results folder; SR_RESULTS=results_v2 reads the corrected verdicts
 
 def case_rates(cfg, which):
     split = json.loads((ROOT / "benchmark/split.json").read_text()); by = {}
-    for p in (ROOT / "results" / cfg).glob("*/rep*/verdict.json"):
+    for p in (RES / cfg).glob("*/rep*/verdict.json"):
         v = json.loads(p.read_text())
         if which != "all" and v["case"] not in split[which]: continue
         by.setdefault(v["case"], []).append(bool(v["fully_correct"]))

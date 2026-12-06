@@ -4,6 +4,8 @@ Extra findings (not hits) are false positives. Findings in the fixed version are
 Writes results/detection_summary.md."""
 import json, pathlib, statistics
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+import os as _os
+RES = ROOT / _os.environ.get("SR_RESULTS", "results")   # results folder; SR_RESULTS=results_v2 reads the corrected verdicts
 split = json.loads((ROOT / "benchmark/split.json").read_text())
 
 def score_run(r):
@@ -17,14 +19,14 @@ def score_run(r):
             "fixed_findings": len(r["fixed"]), "calls": r.get("calls", 0), "pt": r.get("prompt_tokens", 0), "ot": r.get("output_tokens", 0)}
 
 def d0_runs():
-    for f in sorted((ROOT / "results/d0").glob("A-*.json")):
+    for f in sorted((RES / "d0").glob("A-*.json")):
         d = json.loads(f.read_text())
         conv = lambda L: [{"file": x["file"], "start": x["start"], "end": x["end"], "cwe": x["cwe"][0], "method": ""} for x in L]
         yield {"case": d["case"], "cwe": d["cwe"], "rep": 0, "vulnerable": conv(d["vulnerable"]), "fixed": conv(d["fixed"])}
 
 def runs(cfg):
     if cfg == "D0": return list(d0_runs())
-    return [json.loads(p.read_text()) for p in sorted((ROOT / "results" / cfg).glob("*/rep*/findings.json"))]
+    return [json.loads(p.read_text()) for p in sorted((RES / cfg).glob("*/rep*/findings.json"))]
 
 def agg(rows):
     """micro precision/recall/F1 per repeat, then mean over repeats"""
@@ -54,6 +56,6 @@ def main():
         for n in (89, 22, 79, 918, 502, 611, 352, 200):
             sub = [r for r in rows if r["cwe"] == f"CWE-{n}"]; cells.append(f"{agg(sub)[3]:.2f}")
         L.append(f"| {c} | " + " | ".join(cells) + " |")
-    out = "\n".join(L) + "\n"; (ROOT / "results/detection_summary.md").write_text(out); print(out)
+    out = "\n".join(L) + "\n"; (RES / "detection_summary.md").write_text(out); print(out)
 
 if __name__ == "__main__": main()

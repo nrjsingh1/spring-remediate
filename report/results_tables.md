@@ -115,9 +115,9 @@ Mean over repeats (D0 has one run). Precision/recall/F1 are micro-averaged over 
 
 | Group | Cases | Runs | Fully correct (mean) | pass@1 | pass@3 | Edit not applied | Build fail | Security fail | Functional fail |
 |---|---|---|---|---|---|---|---|---|---|
-| all | 28 | 84 | 0.74 | 0.75 | 0.75 | 1 | 3 | 6 | 12 |
+| all | 28 | 84 | 0.77 | 0.79 | 0.79 | 1 | 3 | 3 | 12 |
 | CWE-200 | 3 | 9 | 1.00 | 1.00 | 1.00 | 0 | 0 | 0 | 0 |
-| CWE-22 | 3 | 9 | 0.67 | 0.67 | 0.67 | 0 | 0 | 3 | 0 |
+| CWE-22 | 3 | 9 | 1.00 | 1.00 | 1.00 | 0 | 0 | 0 | 0 |
 | CWE-352 | 3 | 9 | 0.67 | 0.67 | 0.67 | 0 | 0 | 0 | 3 |
 | CWE-502 | 3 | 9 | 0.33 | 0.33 | 0.33 | 0 | 0 | 0 | 6 |
 | CWE-611 | 4 | 12 | 1.00 | 1.00 | 1.00 | 0 | 0 | 0 | 0 |
@@ -129,9 +129,9 @@ Mean over repeats (D0 has one run). Precision/recall/F1 are micro-averaged over 
 
 | Group | Cases | Runs | Fully correct (mean) | pass@1 | pass@3 | Edit not applied | Build fail | Security fail | Functional fail |
 |---|---|---|---|---|---|---|---|---|---|
-| all | 28 | 84 | 0.82 | 0.82 | 0.86 | 0 | 6 | 6 | 3 |
+| all | 28 | 84 | 0.86 | 0.86 | 0.89 | 0 | 6 | 3 | 3 |
 | CWE-200 | 3 | 9 | 1.00 | 1.00 | 1.00 | 0 | 0 | 0 | 0 |
-| CWE-22 | 3 | 9 | 0.67 | 0.67 | 0.67 | 0 | 0 | 3 | 0 |
+| CWE-22 | 3 | 9 | 1.00 | 1.00 | 1.00 | 0 | 0 | 0 | 0 |
 | CWE-352 | 3 | 9 | 1.00 | 1.00 | 1.00 | 0 | 0 | 0 | 0 |
 | CWE-502 | 3 | 9 | 1.00 | 1.00 | 1.00 | 0 | 0 | 0 | 0 |
 | CWE-611 | 4 | 12 | 0.58 | 0.50 | 0.75 | 0 | 5 | 0 | 0 |
@@ -143,9 +143,9 @@ Mean over repeats (D0 has one run). Precision/recall/F1 are micro-averaged over 
 
 | Group | Cases | Runs | Fully correct (mean) | pass@1 | pass@3 | Edit not applied | Build fail | Security fail | Functional fail |
 |---|---|---|---|---|---|---|---|---|---|
-| all | 28 | 84 | 0.80 | 0.79 | 0.82 | 0 | 6 | 3 | 8 |
+| all | 28 | 84 | 0.83 | 0.82 | 0.86 | 0 | 6 | 0 | 8 |
 | CWE-200 | 3 | 9 | 1.00 | 1.00 | 1.00 | 0 | 0 | 0 | 0 |
-| CWE-22 | 3 | 9 | 0.67 | 0.67 | 0.67 | 0 | 0 | 3 | 0 |
+| CWE-22 | 3 | 9 | 1.00 | 1.00 | 1.00 | 0 | 0 | 0 | 0 |
 | CWE-352 | 3 | 9 | 0.89 | 0.67 | 1.00 | 0 | 1 | 0 | 0 |
 | CWE-502 | 3 | 9 | 0.33 | 0.33 | 0.33 | 0 | 1 | 0 | 5 |
 | CWE-611 | 4 | 12 | 0.92 | 1.00 | 1.00 | 0 | 1 | 0 | 0 |
@@ -157,9 +157,9 @@ Mean over repeats (D0 has one run). Precision/recall/F1 are micro-averaged over 
 
 | Group | Cases | Runs | Fully correct (mean) | pass@1 | pass@3 | Edit not applied | Build fail | Security fail | Functional fail |
 |---|---|---|---|---|---|---|---|---|---|
-| all | 28 | 84 | 0.85 | 0.86 | 0.89 | 3 | 4 | 3 | 3 |
+| all | 28 | 84 | 0.88 | 0.89 | 0.93 | 3 | 4 | 0 | 3 |
 | CWE-200 | 3 | 9 | 1.00 | 1.00 | 1.00 | 0 | 0 | 0 | 0 |
-| CWE-22 | 3 | 9 | 0.67 | 0.67 | 0.67 | 0 | 0 | 3 | 0 |
+| CWE-22 | 3 | 9 | 1.00 | 1.00 | 1.00 | 0 | 0 | 0 | 0 |
 | CWE-352 | 3 | 9 | 1.00 | 1.00 | 1.00 | 0 | 0 | 0 | 0 |
 | CWE-502 | 3 | 9 | 0.44 | 0.67 | 0.67 | 2 | 3 | 0 | 0 |
 | CWE-611 | 4 | 12 | 0.92 | 0.75 | 1.00 | 1 | 0 | 0 | 0 |
@@ -171,9 +171,9 @@ Mean over repeats (D0 has one run). Precision/recall/F1 are micro-averaged over 
 
 | Group | Cases | Runs | Fully correct (mean) | pass@1 | pass@3 | Edit not applied | Build fail | Security fail | Functional fail |
 |---|---|---|---|---|---|---|---|---|---|
-| all | 28 | 84 | 0.95 | 0.93 | 0.96 | 0 | 0 | 1 | 3 |
+| all | 28 | 84 | 0.96 | 0.96 | 0.96 | 0 | 0 | 0 | 3 |
 | CWE-200 | 3 | 9 | 1.00 | 1.00 | 1.00 | 0 | 0 | 0 | 0 |
-| CWE-22 | 3 | 9 | 0.89 | 0.67 | 1.00 | 0 | 0 | 1 | 0 |
+| CWE-22 | 3 | 9 | 1.00 | 1.00 | 1.00 | 0 | 0 | 0 | 0 |
 | CWE-352 | 3 | 9 | 1.00 | 1.00 | 1.00 | 0 | 0 | 0 | 0 |
 | CWE-502 | 3 | 9 | 1.00 | 1.00 | 1.00 | 0 | 0 | 0 | 0 |
 | CWE-611 | 4 | 12 | 1.00 | 1.00 | 1.00 | 0 | 0 | 0 | 0 |
@@ -185,9 +185,9 @@ Mean over repeats (D0 has one run). Precision/recall/F1 are micro-averaged over 
 
 | Group | Cases | Runs | Fully correct (mean) | pass@1 | pass@3 | Edit not applied | Build fail | Security fail | Functional fail |
 |---|---|---|---|---|---|---|---|---|---|
-| all | 28 | 28 | 0.93 | 0.93 | 0.93 | 0 | 0 | 1 | 1 |
+| all | 28 | 28 | 0.96 | 0.96 | 0.96 | 0 | 0 | 0 | 1 |
 | CWE-200 | 3 | 3 | 1.00 | 1.00 | 1.00 | 0 | 0 | 0 | 0 |
-| CWE-22 | 3 | 3 | 0.67 | 0.67 | 0.67 | 0 | 0 | 1 | 0 |
+| CWE-22 | 3 | 3 | 1.00 | 1.00 | 1.00 | 0 | 0 | 0 | 0 |
 | CWE-352 | 3 | 3 | 1.00 | 1.00 | 1.00 | 0 | 0 | 0 | 0 |
 | CWE-502 | 3 | 3 | 1.00 | 1.00 | 1.00 | 0 | 0 | 0 | 0 |
 | CWE-611 | 4 | 4 | 1.00 | 1.00 | 1.00 | 0 | 0 | 0 | 0 |
@@ -199,9 +199,9 @@ Mean over repeats (D0 has one run). Precision/recall/F1 are micro-averaged over 
 
 | Group | Cases | Runs | Fully correct (mean) | pass@1 | pass@3 | Edit not applied | Build fail | Security fail | Functional fail |
 |---|---|---|---|---|---|---|---|---|---|
-| all | 28 | 28 | 0.93 | 0.93 | 0.93 | 0 | 0 | 1 | 1 |
+| all | 28 | 28 | 0.96 | 0.96 | 0.96 | 0 | 0 | 0 | 1 |
 | CWE-200 | 3 | 3 | 1.00 | 1.00 | 1.00 | 0 | 0 | 0 | 0 |
-| CWE-22 | 3 | 3 | 0.67 | 0.67 | 0.67 | 0 | 0 | 1 | 0 |
+| CWE-22 | 3 | 3 | 1.00 | 1.00 | 1.00 | 0 | 0 | 0 | 0 |
 | CWE-352 | 3 | 3 | 1.00 | 1.00 | 1.00 | 0 | 0 | 0 | 0 |
 | CWE-502 | 3 | 3 | 1.00 | 1.00 | 1.00 | 0 | 0 | 0 | 0 |
 | CWE-611 | 4 | 4 | 1.00 | 1.00 | 1.00 | 0 | 0 | 0 | 0 |
@@ -211,17 +211,17 @@ Mean over repeats (D0 has one run). Precision/recall/F1 are micro-averaged over 
 
 ## Paired comparisons on heldout
 
-- B0 vs R1 on heldout: 28 cases | mean B0 0.74, R1 0.82 | diff -0.08, 95% CI [-0.24, +0.07] | discordant: only B0 2, only R1 4, McNemar exact p = 0.688
-- B0 vs R2 on heldout: 28 cases | mean B0 0.74, R2 0.80 | diff -0.06, 95% CI [-0.18, +0.04] | discordant: only B0 0, only R2 2, McNemar exact p = 0.500
-- B0 vs R3 on heldout: 28 cases | mean B0 0.74, R3 0.85 | diff -0.11, 95% CI [-0.26, +0.04] | discordant: only B0 1, only R3 4, McNemar exact p = 0.375
-- R1 vs R3 on heldout: 28 cases | mean R1 0.82, R3 0.85 | diff -0.02, 95% CI [-0.17, +0.11] | discordant: only R1 2, only R3 3, McNemar exact p = 1.000
-- R3 vs R3F on heldout: 28 cases | mean R3 0.85, R3F 0.95 | diff -0.11, 95% CI [-0.21, -0.02] | discordant: only R3 0, only R3F 3, McNemar exact p = 0.250
-- B0 vs R3F on heldout: 28 cases | mean B0 0.74, R3F 0.95 | diff -0.21, 95% CI [-0.37, -0.08] | discordant: only B0 0, only R3F 6, McNemar exact p = 0.031
-- R1 vs R3F on heldout: 28 cases | mean R1 0.82, R3F 0.95 | diff -0.13, 95% CI [-0.25, -0.04] | discordant: only R1 0, only R3F 4, McNemar exact p = 0.125
-- B0 vs B0S on heldout: 28 cases | mean B0 0.74, B0S 0.93 | diff -0.19, 95% CI [-0.33, -0.07] | discordant: only B0 0, only B0S 5, McNemar exact p = 0.062
-- R3 vs R3S on heldout: 28 cases | mean R3 0.85, R3S 0.93 | diff -0.08, 95% CI [-0.18, -0.01] | discordant: only R3 0, only R3S 2, McNemar exact p = 0.500
-- B0S vs R3S on heldout: 28 cases | mean B0S 0.93, R3S 0.93 | diff +0.00, 95% CI [+0.00, +0.00] | discordant: only B0S 0, only R3S 0, McNemar exact p = 1.000
-- R3F vs R3S on heldout: 28 cases | mean R3F 0.95, R3S 0.93 | diff +0.02, 95% CI [+0.00, +0.07] | discordant: only R3F 1, only R3S 0, McNemar exact p = 1.000
+- B0 vs R1 on heldout: 28 cases | mean B0 0.77, R1 0.86 | diff -0.08, 95% CI [-0.24, +0.07] | discordant: only B0 2, only R1 4, McNemar exact p = 0.688
+- B0 vs R2 on heldout: 28 cases | mean B0 0.77, R2 0.83 | diff -0.06, 95% CI [-0.18, +0.04] | discordant: only B0 0, only R2 2, McNemar exact p = 0.500
+- B0 vs R3 on heldout: 28 cases | mean B0 0.77, R3 0.88 | diff -0.11, 95% CI [-0.26, +0.04] | discordant: only B0 1, only R3 4, McNemar exact p = 0.375
+- R1 vs R3 on heldout: 28 cases | mean R1 0.86, R3 0.88 | diff -0.02, 95% CI [-0.17, +0.11] | discordant: only R1 2, only R3 3, McNemar exact p = 1.000
+- R3 vs R3F on heldout: 28 cases | mean R3 0.88, R3F 0.96 | diff -0.08, 95% CI [-0.18, -0.01] | discordant: only R3 0, only R3F 2, McNemar exact p = 0.500
+- B0 vs R3F on heldout: 28 cases | mean B0 0.77, R3F 0.96 | diff -0.19, 95% CI [-0.33, -0.07] | discordant: only B0 0, only R3F 5, McNemar exact p = 0.062
+- R1 vs R3F on heldout: 28 cases | mean R1 0.86, R3F 0.96 | diff -0.11, 95% CI [-0.23, -0.01] | discordant: only R1 0, only R3F 3, McNemar exact p = 0.250
+- B0 vs B0S on heldout: 28 cases | mean B0 0.77, B0S 0.96 | diff -0.19, 95% CI [-0.33, -0.07] | discordant: only B0 0, only B0S 5, McNemar exact p = 0.062
+- R3 vs R3S on heldout: 28 cases | mean R3 0.88, R3S 0.96 | diff -0.08, 95% CI [-0.18, -0.01] | discordant: only R3 0, only R3S 2, McNemar exact p = 0.500
+- B0S vs R3S on heldout: 28 cases | mean B0S 0.96, R3S 0.96 | diff +0.00, 95% CI [+0.00, +0.00] | discordant: only B0S 0, only R3S 0, McNemar exact p = 1.000
+- R3F vs R3S on heldout: 28 cases | mean R3F 0.96, R3S 0.96 | diff +0.00, 95% CI [+0.00, +0.00] | discordant: only R3F 0, only R3S 0, McNemar exact p = 1.000
 
 # End to end: D0 then B0
 
@@ -235,9 +235,9 @@ Mean over repeats (D0 has one run). Precision/recall/F1 are micro-averaged over 
 
 | Set | Runs | Detected | Fixed end to end | Fixed given detected | False-alarm patches | ...that broke tests |
 |---|---|---|---|---|---|---|
-| all | 120 | 0.96 | 0.81 | 0.84 | 0 | 0 |
+| all | 120 | 0.96 | 0.83 | 0.87 | 0 | 0 |
 | dev | 36 | 0.94 | 0.78 | 0.82 | 0 | 0 |
-| held-out | 84 | 0.96 | 0.82 | 0.85 | 0 | 0 |
+| held-out | 84 | 0.96 | 0.86 | 0.89 | 0 | 0 |
 
 # Track B (10 dependency cases; B1 rule-based bump, 1 run; BB0 LLM edit of pom.xml, BR1 the same plus retrieved dependency guidance; 3 repeats each)
 
@@ -266,8 +266,8 @@ Mean over cases: B1 0.70, BB0 0.27, BR1 0.50
 
 | Category | B0 | R1 | R2 | R3 | R3F | B0S | R3S |
 |---|---|---|---|---|---|---|---|
-| fully correct | 93 | 103 | 94 | 104 | 80 | 26 | 26 |
-| vulnerability remains | 6 | 7 | 7 | 3 | 1 | 1 | 1 |
+| fully correct | 96 | 106 | 97 | 107 | 81 | 27 | 27 |
+| vulnerability remains | 3 | 4 | 4 | 0 | 0 | 0 | 0 |
 | vulnerability removed but behaviour broken | 15 | 3 | 13 | 3 | 3 | 1 | 1 |
 | does not compile | 5 | 7 | 6 | 5 | 0 | 0 | 0 |
 | edit could not be applied (format/match) | 1 | 0 | 0 | 5 | 0 | 0 | 0 |
@@ -276,7 +276,6 @@ Mean over cases: B1 0.70, BB0 0.27, BR1 0.50
 Which cases fail most (any config):
 
 - A-cwe918-petclinic-ms-04: vulnerability removed but behaviour broken (17 runs)
-- A-cwe22-petclinic-ms-04: vulnerability remains (15 runs)
 - A-cwe89-petclinic-ms-01: does not compile (8 runs)
 - A-cwe502-petclinic-ms-01: vulnerability removed but behaviour broken (6 runs)
 - A-cwe79-petclinic-ms-01: vulnerability remains (6 runs)
@@ -285,4 +284,5 @@ Which cases fail most (any config):
 - A-cwe352-petclinic-ms-05: vulnerability remains (4 runs)
 - A-cwe352-petclinic-ms-04: vulnerability removed but behaviour broken (3 runs)
 - A-cwe611-petclinic-ms-02: does not compile (3 runs)
+- A-cwe502-petclinic-ms-02: vulnerability removed but behaviour broken (3 runs)
 

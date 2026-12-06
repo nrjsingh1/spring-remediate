@@ -10,6 +10,8 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+import os as _os
+RES = ROOT / _os.environ.get("SR_RESULTS", "results")   # results folder; SR_RESULTS=results_v2 reads the corrected verdicts
 sys.path.insert(0, str(ROOT))
 from eval.stats import case_rates, compare           # noqa: E402
 from eval.failures import repair_category            # noqa: E402
@@ -63,7 +65,7 @@ def boot_ci(vals, n=10000, seed=1):
     rng = np.random.default_rng(seed); v = np.array(vals); bs = rng.choice(v, (n, len(v))).mean(1); return np.percentile(bs, [2.5, 97.5])
 def pass3(cfg):
     by = collections.defaultdict(list)
-    for p in (ROOT / "results" / cfg).glob("*/rep*/verdict.json"):
+    for p in (RES / cfg).glob("*/rep*/verdict.json"):
         v = json.loads(p.read_text())
         if v["case"] in HELD: by[v["case"]].append(bool(v["fully_correct"]))
     return np.mean([any(x) for x in by.values()])
@@ -103,7 +105,7 @@ fig.tight_layout(); save(fig, "fig_gain")
 # ---------- Figure 4: repair by weakness type ----------
 def rate_by_cwe(cfg):
     d = collections.defaultdict(list)
-    for p in (ROOT / "results" / cfg).glob("*/rep*/verdict.json"):
+    for p in (RES / cfg).glob("*/rep*/verdict.json"):
         v = json.loads(p.read_text())
         if v["case"] in HELD: d[v["cwe"]].append(bool(v["fully_correct"]))
     return {k: (np.mean(x), len(x)) for k, x in d.items()}
@@ -125,7 +127,7 @@ short = {"fully correct": "Fully correct", "vulnerability remains": "Vulnerabili
 fcfg = ["B0", "R1", "R2", "R3", "R3F"]
 counts = {}
 for c in fcfg:
-    cnt = collections.Counter(repair_category(json.loads(p.read_text())) for p in (ROOT / "results" / c).glob("*/rep*/verdict.json")
+    cnt = collections.Counter(repair_category(json.loads(p.read_text())) for p in (RES / c).glob("*/rep*/verdict.json")
                               if json.loads(p.read_text())["case"] in HELD)
     counts[c] = cnt
 fig, a = plt.subplots(figsize=(3.4, 2.7)); y = np.arange(len(fcfg))[::-1]
@@ -143,7 +145,7 @@ fig.tight_layout(); save(fig, "fig_failures")
 
 # ---------- Figure 6: end to end ----------
 def e2e(name):
-    t = (ROOT / "results" / name / "summary.md").read_text(); r = [l for l in t.splitlines() if l.startswith("| all")][0]
+    t = (RES / name / "summary.md").read_text(); r = [l for l in t.splitlines() if l.startswith("| all")][0]
     c = [x.strip() for x in r.strip("|").split("|")]; return float(c[2]), float(c[3]), float(c[4])
 pipes = [("D3 then R3\n(hybrid, retrieval)", e2e("E2E_D3_R3"), BLUE), ("D0 then B0\n(Semgrep, none)", e2e("E2E_D0_B0"), GRAY)]
 fig, a = plt.subplots(figsize=(3.3, 2.4)); w = 0.32; x = np.arange(2)
@@ -159,7 +161,7 @@ fig.tight_layout(); save(fig, "fig_endtoend")
 # ---------- Figure 7: Track B ----------
 def rate_b(cfg):
     d = collections.defaultdict(list)
-    for p in (ROOT / "results" / cfg).glob("*/rep*/verdict.json"): v = json.loads(p.read_text()); d[v["case"]].append(bool(v["fully_correct"]))
+    for p in (RES / cfg).glob("*/rep*/verdict.json"): v = json.loads(p.read_text()); d[v["case"]].append(bool(v["fully_correct"]))
     return {k: np.mean(x) for k, x in d.items()}
 tb = {c: rate_b(c) for c in ("B1", "BB0", "BR1")}; cases = sorted(tb["B1"])
 M = np.array([[tb[c][k] for c in ("B1", "BB0", "BR1")] for k in cases])
