@@ -2,7 +2,7 @@
 
 Research code for "Automated Vulnerability Remediation in Spring Boot Microservices Using Retrieval-Augmented Generation" (Research Methods in Computing, Montclair State University, Fall 2026).
 
-Status (2026-12-03): all experiments finished (Track A 40 cases, Track B 10 cases; D0 to D3, D3S; B0, R1 to R3, R3+F, B0S, R3S; end to end; B1, BB0). Report: `report/experiment_report.md`. Numbers are only in `report/results_tables.md` (generated); do not trust any number elsewhere.
+Status (2026-12-06): all experiments finished and re-scored after two audits (Track A 40 cases, Track B 10 cases; D0 to D3, D3S; B0, R1 to R3, R3+F, B0S, R3S; end to end including D3 then B0; B1, BB0, BR1). Paper: `report/Research_Report_Neeraj_Singh.pdf` (source `report/paper/report.tex`). The older `report/experiment_report.md` is an early draft with pre-correction numbers (historical). Numbers are in `report/results_tables.md`, generated from the corrected scoring by `scripts/rebuild_corrected_report.sh`; original-scoring tables are kept in `report/results_tables_original_v1.md`.
 
 ## Run (summary)
     scripts/fetch_base_apps.sh                         # pinned base apps
@@ -12,7 +12,7 @@ Status (2026-12-03): all experiments finished (Track A 40 cases, Track B 10 case
     uv run python -m pipeline.detect configs/d3.yaml all     # detection D1 d1, D2 d2, D3 d3 (D0: scripts/run_d0.py)
     uv run python -m pipeline.endtoend D3 configs/r3.yaml all
     uv run python -m pipeline.repair_b configs/b1.yaml all   # Track B
-    uv run python scripts/make_report_tables.py        # all tables
+    scripts/rebuild_corrected_report.sh [--pdf]       # corrected tables, figures, retry baseline, matrix (no API/Docker); SR_RESULTS=results_v2
 
 ## Layout
 - `docker/`: pinned JDK and Maven image that builds and tests every case.

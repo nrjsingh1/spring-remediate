@@ -59,6 +59,8 @@ Mean over repeats (D0 has one run). Precision/recall/F1 are micro-averaged over 
 | CWE-89 | 1 | 3 | 1.00 | 1.00 | 1.00 | 0 | 0 | 0 | 0 |
 | CWE-918 | 1 | 3 | 1.00 | 1.00 | 1.00 | 0 | 0 | 0 | 0 |
 
+pass@1 = first repeat; pass@3 = any of three repeats, n.e. (not evaluated) when fewer than three repeats exist. For R3F each repeat is one feedback episode of up to three attempts, so its pass@3 is any of three episodes.
+
 # R1 on dev
 
 | Group | Cases | Runs | Fully correct (mean) | pass@1 | pass@3 | Edit not applied | Build fail | Security fail | Functional fail |
@@ -72,6 +74,8 @@ Mean over repeats (D0 has one run). Precision/recall/F1 are micro-averaged over 
 | CWE-79 | 1 | 3 | 1.00 | 1.00 | 1.00 | 0 | 0 | 0 | 0 |
 | CWE-89 | 1 | 3 | 1.00 | 1.00 | 1.00 | 0 | 0 | 0 | 0 |
 | CWE-918 | 1 | 3 | 1.00 | 1.00 | 1.00 | 0 | 0 | 0 | 0 |
+
+pass@1 = first repeat; pass@3 = any of three repeats, n.e. (not evaluated) when fewer than three repeats exist. For R3F each repeat is one feedback episode of up to three attempts, so its pass@3 is any of three episodes.
 
 # R2 on dev
 
@@ -87,6 +91,8 @@ Mean over repeats (D0 has one run). Precision/recall/F1 are micro-averaged over 
 | CWE-89 | 1 | 3 | 1.00 | 1.00 | 1.00 | 0 | 0 | 0 | 0 |
 | CWE-918 | 1 | 3 | 1.00 | 1.00 | 1.00 | 0 | 0 | 0 | 0 |
 
+pass@1 = first repeat; pass@3 = any of three repeats, n.e. (not evaluated) when fewer than three repeats exist. For R3F each repeat is one feedback episode of up to three attempts, so its pass@3 is any of three episodes.
+
 # R3 on dev
 
 | Group | Cases | Runs | Fully correct (mean) | pass@1 | pass@3 | Edit not applied | Build fail | Security fail | Functional fail |
@@ -100,6 +106,8 @@ Mean over repeats (D0 has one run). Precision/recall/F1 are micro-averaged over 
 | CWE-79 | 1 | 3 | 1.00 | 1.00 | 1.00 | 0 | 0 | 0 | 0 |
 | CWE-89 | 1 | 3 | 1.00 | 1.00 | 1.00 | 0 | 0 | 0 | 0 |
 | CWE-918 | 1 | 3 | 0.67 | 0.00 | 1.00 | 0 | 1 | 0 | 0 |
+
+pass@1 = first repeat; pass@3 = any of three repeats, n.e. (not evaluated) when fewer than three repeats exist. For R3F each repeat is one feedback episode of up to three attempts, so its pass@3 is any of three episodes.
 
 
 
@@ -125,6 +133,8 @@ Mean over repeats (D0 has one run). Precision/recall/F1 are micro-averaged over 
 | CWE-89 | 4 | 12 | 0.75 | 0.75 | 0.75 | 0 | 3 | 0 | 0 |
 | CWE-918 | 4 | 12 | 0.75 | 0.75 | 0.75 | 0 | 0 | 0 | 3 |
 
+pass@1 = first repeat; pass@3 = any of three repeats, n.e. (not evaluated) when fewer than three repeats exist. For R3F each repeat is one feedback episode of up to three attempts, so its pass@3 is any of three episodes.
+
 # R1 on heldout
 
 | Group | Cases | Runs | Fully correct (mean) | pass@1 | pass@3 | Edit not applied | Build fail | Security fail | Functional fail |
@@ -138,6 +148,8 @@ Mean over repeats (D0 has one run). Precision/recall/F1 are micro-averaged over 
 | CWE-79 | 4 | 12 | 0.75 | 0.75 | 0.75 | 0 | 0 | 3 | 0 |
 | CWE-89 | 4 | 12 | 0.92 | 1.00 | 1.00 | 0 | 1 | 0 | 0 |
 | CWE-918 | 4 | 12 | 0.75 | 0.75 | 0.75 | 0 | 0 | 0 | 3 |
+
+pass@1 = first repeat; pass@3 = any of three repeats, n.e. (not evaluated) when fewer than three repeats exist. For R3F each repeat is one feedback episode of up to three attempts, so its pass@3 is any of three episodes.
 
 # R2 on heldout
 
@@ -153,6 +165,8 @@ Mean over repeats (D0 has one run). Precision/recall/F1 are micro-averaged over 
 | CWE-89 | 4 | 12 | 0.75 | 0.75 | 0.75 | 0 | 3 | 0 | 0 |
 | CWE-918 | 4 | 12 | 0.75 | 0.75 | 0.75 | 0 | 0 | 0 | 3 |
 
+pass@1 = first repeat; pass@3 = any of three repeats, n.e. (not evaluated) when fewer than three repeats exist. For R3F each repeat is one feedback episode of up to three attempts, so its pass@3 is any of three episodes.
+
 # R3 on heldout
 
 | Group | Cases | Runs | Fully correct (mean) | pass@1 | pass@3 | Edit not applied | Build fail | Security fail | Functional fail |
@@ -166,6 +180,8 @@ Mean over repeats (D0 has one run). Precision/recall/F1 are micro-averaged over 
 | CWE-79 | 4 | 12 | 1.00 | 1.00 | 1.00 | 0 | 0 | 0 | 0 |
 | CWE-89 | 4 | 12 | 0.92 | 1.00 | 1.00 | 0 | 1 | 0 | 0 |
 | CWE-918 | 4 | 12 | 0.75 | 0.75 | 0.75 | 0 | 0 | 0 | 3 |
+
+pass@1 = first repeat; pass@3 = any of three repeats, n.e. (not evaluated) when fewer than three repeats exist. For R3F each repeat is one feedback episode of up to three attempts, so its pass@3 is any of three episodes.
 
 # R3F on heldout
 
@@ -181,33 +197,39 @@ Mean over repeats (D0 has one run). Precision/recall/F1 are micro-averaged over 
 | CWE-89 | 4 | 12 | 1.00 | 1.00 | 1.00 | 0 | 0 | 0 | 0 |
 | CWE-918 | 4 | 12 | 0.75 | 0.75 | 0.75 | 0 | 0 | 0 | 3 |
 
+pass@1 = first repeat; pass@3 = any of three repeats, n.e. (not evaluated) when fewer than three repeats exist. For R3F each repeat is one feedback episode of up to three attempts, so its pass@3 is any of three episodes.
+
 # B0S on heldout
 
 | Group | Cases | Runs | Fully correct (mean) | pass@1 | pass@3 | Edit not applied | Build fail | Security fail | Functional fail |
 |---|---|---|---|---|---|---|---|---|---|
-| all | 28 | 28 | 0.96 | 0.96 | 0.96 | 0 | 0 | 0 | 1 |
-| CWE-200 | 3 | 3 | 1.00 | 1.00 | 1.00 | 0 | 0 | 0 | 0 |
-| CWE-22 | 3 | 3 | 1.00 | 1.00 | 1.00 | 0 | 0 | 0 | 0 |
-| CWE-352 | 3 | 3 | 1.00 | 1.00 | 1.00 | 0 | 0 | 0 | 0 |
-| CWE-502 | 3 | 3 | 1.00 | 1.00 | 1.00 | 0 | 0 | 0 | 0 |
-| CWE-611 | 4 | 4 | 1.00 | 1.00 | 1.00 | 0 | 0 | 0 | 0 |
-| CWE-79 | 4 | 4 | 1.00 | 1.00 | 1.00 | 0 | 0 | 0 | 0 |
-| CWE-89 | 4 | 4 | 1.00 | 1.00 | 1.00 | 0 | 0 | 0 | 0 |
-| CWE-918 | 4 | 4 | 0.75 | 0.75 | 0.75 | 0 | 0 | 0 | 1 |
+| all | 28 | 28 | 0.96 | 0.96 | n.e. | 0 | 0 | 0 | 1 |
+| CWE-200 | 3 | 3 | 1.00 | 1.00 | n.e. | 0 | 0 | 0 | 0 |
+| CWE-22 | 3 | 3 | 1.00 | 1.00 | n.e. | 0 | 0 | 0 | 0 |
+| CWE-352 | 3 | 3 | 1.00 | 1.00 | n.e. | 0 | 0 | 0 | 0 |
+| CWE-502 | 3 | 3 | 1.00 | 1.00 | n.e. | 0 | 0 | 0 | 0 |
+| CWE-611 | 4 | 4 | 1.00 | 1.00 | n.e. | 0 | 0 | 0 | 0 |
+| CWE-79 | 4 | 4 | 1.00 | 1.00 | n.e. | 0 | 0 | 0 | 0 |
+| CWE-89 | 4 | 4 | 1.00 | 1.00 | n.e. | 0 | 0 | 0 | 0 |
+| CWE-918 | 4 | 4 | 0.75 | 0.75 | n.e. | 0 | 0 | 0 | 1 |
+
+pass@1 = first repeat; pass@3 = any of three repeats, n.e. (not evaluated) when fewer than three repeats exist. For R3F each repeat is one feedback episode of up to three attempts, so its pass@3 is any of three episodes.
 
 # R3S on heldout
 
 | Group | Cases | Runs | Fully correct (mean) | pass@1 | pass@3 | Edit not applied | Build fail | Security fail | Functional fail |
 |---|---|---|---|---|---|---|---|---|---|
-| all | 28 | 28 | 0.96 | 0.96 | 0.96 | 0 | 0 | 0 | 1 |
-| CWE-200 | 3 | 3 | 1.00 | 1.00 | 1.00 | 0 | 0 | 0 | 0 |
-| CWE-22 | 3 | 3 | 1.00 | 1.00 | 1.00 | 0 | 0 | 0 | 0 |
-| CWE-352 | 3 | 3 | 1.00 | 1.00 | 1.00 | 0 | 0 | 0 | 0 |
-| CWE-502 | 3 | 3 | 1.00 | 1.00 | 1.00 | 0 | 0 | 0 | 0 |
-| CWE-611 | 4 | 4 | 1.00 | 1.00 | 1.00 | 0 | 0 | 0 | 0 |
-| CWE-79 | 4 | 4 | 1.00 | 1.00 | 1.00 | 0 | 0 | 0 | 0 |
-| CWE-89 | 4 | 4 | 1.00 | 1.00 | 1.00 | 0 | 0 | 0 | 0 |
-| CWE-918 | 4 | 4 | 0.75 | 0.75 | 0.75 | 0 | 0 | 0 | 1 |
+| all | 28 | 28 | 0.96 | 0.96 | n.e. | 0 | 0 | 0 | 1 |
+| CWE-200 | 3 | 3 | 1.00 | 1.00 | n.e. | 0 | 0 | 0 | 0 |
+| CWE-22 | 3 | 3 | 1.00 | 1.00 | n.e. | 0 | 0 | 0 | 0 |
+| CWE-352 | 3 | 3 | 1.00 | 1.00 | n.e. | 0 | 0 | 0 | 0 |
+| CWE-502 | 3 | 3 | 1.00 | 1.00 | n.e. | 0 | 0 | 0 | 0 |
+| CWE-611 | 4 | 4 | 1.00 | 1.00 | n.e. | 0 | 0 | 0 | 0 |
+| CWE-79 | 4 | 4 | 1.00 | 1.00 | n.e. | 0 | 0 | 0 | 0 |
+| CWE-89 | 4 | 4 | 1.00 | 1.00 | n.e. | 0 | 0 | 0 | 0 |
+| CWE-918 | 4 | 4 | 0.75 | 0.75 | n.e. | 0 | 0 | 0 | 1 |
+
+pass@1 = first repeat; pass@3 = any of three repeats, n.e. (not evaluated) when fewer than three repeats exist. For R3F each repeat is one feedback episode of up to three attempts, so its pass@3 is any of three episodes.
 
 ## Paired comparisons on heldout
 
@@ -275,7 +297,7 @@ Mean over cases: B1 0.70, BB0 0.27, BR1 0.50
 | Category | B0 | R1 | R2 | R3 | R3F | B0S | R3S |
 |---|---|---|---|---|---|---|---|
 | fully correct | 96 | 106 | 97 | 107 | 81 | 27 | 27 |
-| vulnerability remains | 3 | 4 | 4 | 0 | 0 | 0 | 0 |
+| security test failed | 3 | 4 | 4 | 0 | 0 | 0 | 0 |
 | vulnerability removed but behaviour broken | 15 | 3 | 13 | 3 | 3 | 1 | 1 |
 | does not compile | 5 | 7 | 6 | 5 | 0 | 0 | 0 |
 | edit could not be applied (format/match) | 1 | 0 | 0 | 5 | 0 | 0 | 0 |
@@ -286,10 +308,10 @@ Which cases fail most (any config):
 - A-cwe918-petclinic-ms-04: vulnerability removed but behaviour broken (17 runs)
 - A-cwe89-petclinic-ms-01: does not compile (8 runs)
 - A-cwe502-petclinic-ms-01: vulnerability removed but behaviour broken (6 runs)
-- A-cwe79-petclinic-ms-01: vulnerability remains (6 runs)
+- A-cwe79-petclinic-ms-01: security test failed (6 runs)
 - A-cwe502-petclinic-ms-05: vulnerability removed but behaviour broken (5 runs)
 - A-cwe502-petclinic-ms-04: vulnerability removed but behaviour broken (5 runs)
-- A-cwe352-petclinic-ms-05: vulnerability remains (4 runs)
+- A-cwe352-petclinic-ms-05: security test failed (4 runs)
 - A-cwe352-petclinic-ms-04: vulnerability removed but behaviour broken (3 runs)
 - A-cwe611-petclinic-ms-02: does not compile (3 runs)
 - A-cwe502-petclinic-ms-02: vulnerability removed but behaviour broken (3 runs)

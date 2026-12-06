@@ -14,9 +14,9 @@
 | R3F | 28 | 3 | 84 | 84 | cheap | both | up to 3 (feedback) | held-out only; one run = one episode | results/R3F |
 | B0S | 28 | 1 | 28 | 28 | strong | none | 1 | held-out only | results/B0S |
 | R3S | 28 | 1 | 28 | 28 | strong | both | 1 | held-out only | results/R3S |
-| D3 then R3 | 40 | 3 | 120 | 84 | cheap | per repair config | 1 | label-assisted routing | results/E2E_D3_R3 |
-| D0 then B0 | 40 | 3 | 120 | 84 | cheap | per repair config | 1 | label-assisted routing | results/E2E_D0_B0 |
-| D3 then B0 | 40 | 3 | 120 | 84 | cheap | per repair config | 1 | run after the audit; same D3 findings | results/E2E_D3_B0 |
+| D3 then R3 | 40 | 3 | 120 | 84 | cheap | D3: guidelines (detection); R3: both (repair) | 1 | label-assisted routing | results/E2E_D3_R3 |
+| D0 then B0 | 40 | 3 | 120 | 84 | cheap | none | 1 | label-assisted routing | results/E2E_D0_B0 |
+| D3 then B0 | 40 | 3 | 120 | 84 | cheap | D3: guidelines (detection); none in repair | 1 | run after the audit; same D3 findings | results/E2E_D3_B0 |
 | B1 | 10 | 1 | 10 | 0 | none | none | 1 | rule-based, 10 cases, one run | results/B1 |
 | BB0 | 10 | 3 | 30 | 0 | cheap | none | 1 | Track B, LLM edit of pom.xml | results/BB0 |
 | BR1 | 10 | 3 | 30 | 0 | cheap | dependency docs (3 chunks) | 1 | Track B, chosen after BB0 failures | results/BR1 |

@@ -1,3 +1,5 @@
+> **HISTORICAL DRAFT (2026-12-03).** Superseded by `report/paper/report.tex` (PDF: `report/Research_Report_Neeraj_Singh.pdf`). Its numbers use the scoring before the CWE-22 case 04 test correction; do not cite them.
+
 # Automated Vulnerability Remediation in Spring Boot Microservices Using Retrieval-Augmented Generation
 Experiment report, Research Methods in Computing, Fall 2026. Neeraj Kumar Singh, Montclair State University. Code and benchmark: github.com/nrjsingh1/spring-remediate (private until grades).
 Status: experiments complete 2026-12-03. Every number comes from `report/results_tables.md`, which `scripts/make_report_tables.py` generates from the stored run results. Nothing was edited by hand.

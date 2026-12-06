@@ -121,8 +121,8 @@ for s in a.spines.values(): s.set_visible(False)
 a.tick_params(length=0); fig.tight_layout(); save(fig, "fig_repair_by_cwe")
 
 # ---------- Figure 5: failure categories ----------
-cats = [("fully correct", BLUE), ("vulnerability remains", ORANGE), ("vulnerability removed but behaviour broken", VIOLET), ("does not compile", YELLOW), ("edit could not be applied (format/match)", MAGENTA)]
-short = {"fully correct": "Fully correct", "vulnerability remains": "Vulnerability remains", "vulnerability removed but behaviour broken": "Fixed, but behaviour broken",
+cats = [("fully correct", BLUE), ("security test failed", ORANGE), ("vulnerability removed but behaviour broken", VIOLET), ("does not compile", YELLOW), ("edit could not be applied (format/match)", MAGENTA)]
+short = {"fully correct": "Fully correct", "security test failed": "Security test failed", "vulnerability removed but behaviour broken": "Fixed, but behaviour broken",
          "does not compile": "Does not compile", "edit could not be applied (format/match)": "Edit not applied"}
 fcfg = ["B0", "R1", "R2", "R3", "R3F"]
 counts = {}

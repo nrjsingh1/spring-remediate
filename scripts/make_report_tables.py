@@ -3,6 +3,7 @@ import pathlib, subprocess, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 import os as _os
 RES = ROOT / _os.environ.get("SR_RESULTS", "results")   # results folder; SR_RESULTS=results_v2 reads the corrected verdicts
+if "SR_RESULTS" not in _os.environ: print("WARNING: SR_RESULTS is not set, so this uses the ORIGINAL scoring in results/ (before the CWE-22-04 test correction). For the corrected scoring run scripts/rebuild_corrected_report.sh.", file=__import__("sys").stderr)
 def run(*a): return subprocess.run([sys.executable, "-m", *a], cwd=ROOT, capture_output=True, text=True).stdout
 out = ["# Results tables (generated; do not edit by hand)", ""]
 out.append(run("eval.detection_metrics"))

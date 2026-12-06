@@ -27,3 +27,10 @@ for rec in json.loads((RS / "rescored_records.json").read_text()):
         v["fixed"] = bool(new["fixed"]); v["tp_result"] = {k: new[k] for k in ("build_ok", "security_pass", "functional_pass", "tests_seen")}
     p.write_text(json.dumps(v, indent=1) + "\n"); n += 1
 print("rescored outcomes written:", n)
+# recompute the end-to-end summaries from the corrected records (the copied summary.md files are stale)
+import os, sys
+os.environ["SR_RESULTS"] = "results_v2"; sys.path.insert(0, str(ROOT))
+from pipeline import endtoend
+for det, rid in (("D3", "R3"), ("D0", "B0"), ("D3", "B0")):
+    if (DST / f"E2E_{det}_{rid}").exists(): endtoend.summary(det, rid)
+assert (DST / "E2E_D3_R3/summary.md").exists(), "corrected end-to-end summary missing"

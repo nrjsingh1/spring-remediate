@@ -20,7 +20,7 @@ for c, m, ret, cap, note in (("B0", "cheap", "none", "1", "true location given")
                               ("R3F", "cheap", "both", "up to 3 (feedback)", "held-out only; one run = one episode"), ("B0S", "strong", "none", "1", "held-out only"), ("R3S", "strong", "both", "1", "held-out only")):
     add(c, f"results/{c}", "*/rep*/verdict.json", m, ret, cap, note)
 for d, r, rep, note in (("E2E_D3_R3", "D3 then R3", "cheap", "label-assisted routing"), ("E2E_D0_B0", "D0 then B0", "cheap", "label-assisted routing"), ("E2E_D3_B0", "D3 then B0", "cheap", "run after the audit; same D3 findings")):
-    add(r, f"results/{d}", "*/rep*/e2e.json", rep, "per repair config", "1", note)
+    add(r, f"results/{d}", "*/rep*/e2e.json", rep, {"E2E_D3_R3": "D3: guidelines (detection); R3: both (repair)", "E2E_D0_B0": "none", "E2E_D3_B0": "D3: guidelines (detection); none in repair"}[d], "1", note)
 for c, m, ret, note in (("B1", "none", "none", "rule-based, 10 cases, one run"), ("BB0", "cheap", "none", "Track B, LLM edit of pom.xml"), ("BR1", "cheap", "dependency docs (3 chunks)", "Track B, chosen after BB0 failures")):
     add(c, f"results/{c}", "*/rep*/verdict.json", m, ret, "1", note)
 md = ["# Execution matrix (counted from the result folders)", "", "| Config | Cases | Repeats | Runs (records) | of which held-out | Model | Retrieval | Attempts per run | Note | Folder |", "|---|---|---|---|---|---|---|---|---|---|"]

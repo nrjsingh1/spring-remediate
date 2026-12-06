@@ -9,6 +9,8 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "scripts
 from trivy_scan import scan
 from pipeline import llm
 from pipeline.repair import apply_edits, FORMAT, SYSTEM
+# BB0 and BR1 ran with the Track A SYSTEM prompt (Spring Boot 4) on a Spring Boot 2.7 app. SYSTEM_B2 is the corrected prompt; use it with `system: boot2` in a config for any new Track B run.
+SYSTEM_B2 = SYSTEM.replace("Spring Boot 4 (Java 17) microservice", "Spring Boot 2.7 (Java 17) application")
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 APP = {a["name"]: a for a in yaml.safe_load((ROOT / "benchmark/base-apps.yaml").read_text())["apps"]}["petclinic-boot2"]
@@ -69,7 +71,7 @@ def run_one(cfg, case_dir, rep):
             (w / "pom.xml").write_text(s); v.update(edit_applied=True, edit_message=f"pinned {picks}")
         else:
             prompt = prompt_b(c, (w / "pom.xml").read_text(), reference(c, cfg.get("k", 3)) if cfg.get("retrieval") == "guidelines" else None); (out / "prompt.txt").write_text(prompt)
-            try: resp = llm.call(prompt, SYSTEM, cfg["model"], cfg["temperature"], rep, tag=f"{cfg['id']}/{c['id']}/rep{rep}")
+            try: resp = llm.call(prompt, SYSTEM_B2 if cfg.get("system") == "boot2" else SYSTEM, cfg["model"], cfg["temperature"], rep, tag=f"{cfg['id']}/{c['id']}/rep{rep}")
             except RuntimeError as e: v.update(error=str(e), fully_correct=False); (out / "verdict.json").write_text(json.dumps(v, indent=1)); return v
             (out / "response.txt").write_text(resp["text"]); v["tokens"] = {"prompt": resp["usage"].get("promptTokenCount"), "output": resp["usage"].get("candidatesTokenCount")}
             ok, msg = apply_edits(w, "pom.xml", resp["text"]); v.update(edit_applied=ok, edit_message=msg)
