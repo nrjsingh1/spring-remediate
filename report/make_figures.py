@@ -144,15 +144,15 @@ fig.tight_layout(); save(fig, "fig_failures")
 def e2e(name):
     t = (ROOT / "results" / name / "summary.md").read_text(); r = [l for l in t.splitlines() if l.startswith("| all")][0]
     c = [x.strip() for x in r.strip("|").split("|")]; return float(c[2]), float(c[3]), float(c[4])
-pipes = [("D3 then R3\n(hybrid LLM + retrieval)", e2e("E2E_D3_R3"), BLUE), ("D0 then B0\n(Semgrep + no retrieval)", e2e("E2E_D0_B0"), GRAY)]
-fig, a = plt.subplots(figsize=(5.2, 2.5)); w = 0.32; x = np.arange(2)
+pipes = [("D3 then R3\n(hybrid, retrieval)", e2e("E2E_D3_R3"), BLUE), ("D0 then B0\n(Semgrep, none)", e2e("E2E_D0_B0"), GRAY)]
+fig, a = plt.subplots(figsize=(3.3, 2.4)); w = 0.32; x = np.arange(2)
 for k, (name, (det, fixed, given), col) in enumerate(pipes):
     a.bar(x[k] - w / 2 - 0.01, det, w, color="#c9ccd1" if col == GRAY else "#9cc3ee"); a.bar(x[k] + w / 2 + 0.01, fixed, w, color=col)
-    a.text(x[k] - w / 2 - 0.01, det + 0.02, f"{det:.2f}", ha="center", fontsize=7.5); a.text(x[k] + w / 2 + 0.01, fixed + 0.02, f"{fixed:.2f}", ha="center", fontsize=7.5)
-a.set_xticks(x); a.set_xticklabels([p[0] for p in pipes]); a.set_ylim(0, 1.1); a.set_ylabel("Share of vulnerabilities")
+    a.text(x[k] - w / 2 - 0.01, det + 0.02, f"{det:.2f}", ha="center", fontsize=6.5); a.text(x[k] + w / 2 + 0.01, fixed + 0.02, f"{fixed:.2f}", ha="center", fontsize=6.5)
+a.set_xticks(x); a.set_xticklabels([p[0] for p in pipes], fontsize=6.5); a.set_ylim(0, 1.18); a.set_ylabel("Share of vulnerabilities", fontsize=7)
 fig.text(0.01, -0.05, "40 cases x 3 repeats.", fontsize=6.5, color=MUTED)
 a.yaxis.grid(True, color=GRID, lw=0.5); a.set_axisbelow(True)
-a.legend(handles=[Patch(color="#9cc3ee", label="Detected"), Patch(color=BLUE, label="Fixed end to end")], frameon=False, fontsize=7, loc="upper right")
+a.legend(handles=[Patch(color="#9cc3ee", label="Detected"), Patch(color=BLUE, label="Fixed end to end")], frameon=False, fontsize=6.5, loc="upper right")
 fig.tight_layout(); save(fig, "fig_endtoend")
 
 # ---------- Figure 7: Track B ----------
@@ -162,15 +162,15 @@ def rate_b(cfg):
     return {k: np.mean(x) for k, x in d.items()}
 tb = {c: rate_b(c) for c in ("B1", "BB0", "BR1")}; cases = sorted(tb["B1"])
 M = np.array([[tb[c][k] for c in ("B1", "BB0", "BR1")] for k in cases])
-fig, a = plt.subplots(figsize=(4.6, 3.1))
+fig, a = plt.subplots(figsize=(3.3, 3.0))
 a.imshow(M, cmap=matplotlib.colors.LinearSegmentedColormap.from_list("blue", ["#f1f6fc", BLUE]), vmin=0, vmax=1, aspect="auto")
-a.set_xticks(range(3)); a.set_xticklabels(["B1\nrule-based", "BB0\nLLM", "BR1\nLLM + retrieval"], fontsize=7.5); a.xaxis.tick_top()
-a.set_yticks(range(len(cases))); a.set_yticklabels([k.split("-", 2)[2] for k in cases], fontsize=7.5)
+a.set_xticks(range(3)); a.set_xticklabels(["B1\nrule-\nbased", "BB0\nLLM", "BR1\nLLM +\nretrieval"], fontsize=6.5); a.xaxis.tick_top()
+a.set_yticks(range(len(cases))); a.set_yticklabels([k.split("-", 2)[2] for k in cases], fontsize=6.5)
 for i in range(M.shape[0]):
-    for j in range(M.shape[1]): a.text(j, i, f"{M[i, j]:.2f}", ha="center", va="center", fontsize=7, color="white" if M[i, j] > 0.85 else INK)
+    for j in range(M.shape[1]): a.text(j, i, f"{M[i, j]:.2f}", ha="center", va="center", fontsize=6.3, color="white" if M[i, j] > 0.85 else INK)
 for s in a.spines.values(): s.set_visible(False)
 a.tick_params(length=0)
-for j, c in enumerate(("B1", "BB0", "BR1")): a.text(j, len(cases) - 0.35, f"mean {M[:, j].mean():.2f}", ha="center", va="top", fontsize=7.5, color=INK, fontweight="bold")
+for j, c in enumerate(("B1", "BB0", "BR1")): a.text(j, len(cases) - 0.35, f"mean {M[:, j].mean():.2f}", ha="center", va="top", fontsize=6.5, color=INK, fontweight="bold")
 a.set_ylim(len(cases) + 0.25, -0.5)
 fig.tight_layout(); save(fig, "fig_trackb")
 print("done")
