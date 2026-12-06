@@ -1,0 +1,35 @@
+{
+ "case": "A-cwe502-petclinic-ms-01",
+ "config": "R1L",
+ "rep": 1,
+ "cwe": "CWE-502",
+ "fix_scope": "single_hunk",
+ "retrieved": [
+  {
+   "id": "guideline-00120",
+   "title": "Deserialization / Java",
+   "source": "OWASP Cheat Sheet Deserialization",
+   "distance": 0.47
+  },
+  {
+   "id": "guideline-00119",
+   "title": "Deserialization / Java",
+   "source": "OWASP Cheat Sheet Deserialization",
+   "distance": 0.52
+  },
+  {
+   "id": "guideline-00116",
+   "title": "Deserialization / Java",
+   "source": "OWASP Cheat Sheet Deserialization",
+   "distance": 0.533
+  }
+ ],
+ "tokens": {
+  "prompt": 1395,
+  "output": 237,
+  "thoughts": null
+ },
+ "edit_applied": false,
+ "edit_message": "SEARCH text occurs 0 times",
+ "fully_correct": false
+}

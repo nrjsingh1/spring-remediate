@@ -1,0 +1,14 @@
+<<<<<<< SEARCH
+15 |     @GetMapping("/fetch")
+16 |     public String fetch(@RequestParam("url") String url) {
+17 |         return restTemplate.getForObject(url, String.class);
+18 |     }
+=======
+15 |     @GetMapping("/fetch")
+16 |     public String fetch(@RequestParam("url") String url) {
+17 |         if (!allowedHosts.stream().anyMatch(host -> url.startsWith("http://" + host) || url.startsWith("https://" + host))) {
+18 |             throw new IllegalArgumentException("Invalid URL");
+19 |         }
+20 |         return restTemplate.getForObject(url, String.class);
+21 |     }
+>>>>>>> REPLACE

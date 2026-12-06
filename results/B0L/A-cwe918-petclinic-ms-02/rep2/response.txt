@@ -1,0 +1,19 @@
+<<<<<<< SEARCH
+14 |     @GetMapping("/preview")
+15 |     public String preview(@RequestParam("url") String url) throws IOException {
+16 |         try (var in = URI.create(url).toURL().openStream()) {
+17 |             return new String(in.readAllBytes());
+18 |         }
+19 |     }
+=======
+14 |     @GetMapping("/preview")
+15 |     public String preview(@RequestParam("url") String url) throws IOException {
+16 |         URI uri = URI.create(url);
+17 |         if (!allowedHosts.contains(uri.getHost())) {
+18 |             throw new IllegalArgumentException("URL host not allowed");
+19 |         }
+20 |         try (var in = uri.toURL().openStream()) {
+21 |             return new String(in.readAllBytes());
+22 |         }
+23 |     }
+>>>>>>> REPLACE

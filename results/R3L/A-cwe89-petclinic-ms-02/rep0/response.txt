@@ -1,0 +1,8 @@
+<<<<<<< SEARCH
+String sql = "SELECT name FROM pets WHERE name = '" + name + "'";
+=======
+String sql = "SELECT name FROM pets WHERE name = ?";
+PreparedStatement statement = jdbcTemplate.getConnection().prepareStatement(sql);
+statement.setString(1, name);
+return statement.executeQuery().fetchList(String.class);
+>>>>>>> REPLACE

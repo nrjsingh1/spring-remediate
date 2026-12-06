@@ -1,0 +1,9 @@
+<<<<<<< SEARCH
+        return Files.readString(Path.of(DIR, name + ".txt"));
+=======
+        Path templatePath = Path.of(DIR, name + ".txt");
+        if (!templatePath.startsWith(DIR)) {
+            throw new IllegalArgumentException("Invalid template name");
+        }
+        return Files.readString(templatePath);
+>>>>>>> REPLACE

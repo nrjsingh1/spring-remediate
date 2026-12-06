@@ -1,0 +1,11 @@
+<<<<<<< SEARCH
+  10 |         include: health,info,env
+  11 |   endpoint:
+  12 |     env:
+  13 |       show-values: ALWAYS
+=======
+  10 |         include: health,info,env
+  11 |   endpoint:
+  12 |     env:
+  13 |       show-values: NEVER
+>>>>>>> REPLACE

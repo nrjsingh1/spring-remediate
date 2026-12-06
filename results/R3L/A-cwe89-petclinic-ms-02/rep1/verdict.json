@@ -1,0 +1,35 @@
+{
+ "case": "A-cwe89-petclinic-ms-02",
+ "config": "R3L",
+ "rep": 1,
+ "cwe": "CWE-89",
+ "fix_scope": "single_hunk",
+ "retrieved": [
+  {
+   "id": "guideline-00232",
+   "title": "SQL Injection Prevention / Basic SQL injection",
+   "source": "OWASP Cheat Sheet SQL_Injection_Prevention",
+   "distance": 0.49
+  },
+  {
+   "id": "guideline-00193",
+   "title": "Query Parameterization / Prepared Statement Examples",
+   "source": "OWASP Cheat Sheet Query_Parameterization",
+   "distance": 0.492
+  },
+  {
+   "id": "guideline-00234",
+   "title": "SQL Injection Prevention / SQL Injection in ORM Query Languages",
+   "source": "OWASP Cheat Sheet SQL_Injection_Prevention",
+   "distance": 0.519
+  }
+ ],
+ "tokens": {
+  "prompt": 1256,
+  "output": 133,
+  "thoughts": null
+ },
+ "edit_applied": false,
+ "edit_message": "SEARCH text occurs 0 times",
+ "fully_correct": false
+}

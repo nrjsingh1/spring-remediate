@@ -1,0 +1,7 @@
+```java
+<<<<<<< SEARCH
+.csrf(csrf -> csrf.disable());
+=======
+.csrf(Customizer.withDefaults());
+>>>>>>> REPLACE
+```

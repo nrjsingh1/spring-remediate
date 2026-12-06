@@ -1,0 +1,13 @@
+diff --git a/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetTemplateResource.java b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetTemplateResource.java
+index e39319d..abd4a30 100644
+--- a/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetTemplateResource.java
++++ b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetTemplateResource.java
+@@ -10,6 +10,7 @@ class VetTemplateResource {
+ 
+     @GetMapping("/vets/templates")
+     public String template(@RequestParam("name") String name) throws IOException {
+-        return Files.readString(Path.of(DIR, name + ".txt"));
++        String sanitizedName = sanitizeFilename(name);
++        return Files.readString(Path.of(DIR, sanitizedName + ".txt"));
+     }
+ }

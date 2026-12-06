@@ -1,0 +1,9 @@
+```diff
+<<<<<<< SEARCH
+        Files.writeString(BASE.resolve(file), content);
+=======
+        Path filePath = BASE.resolve(file);
+        Files.createDirectories(filePath.getParent());
+        Files.writeString(filePath, content);
+>>>>>>> REPLACE
+```

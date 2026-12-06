@@ -1,0 +1,17 @@
+```diff
+<<<<<<< SEARCH
+            Transformer transformer = factory.newTransformer();
+            transformer.setOutputProperty(OutputKeys.OMIT_XML_DECLARATION, "yes");
+            StringWriter out = new StringWriter();
+            transformer.transform(new StreamSource(new StringReader(xml)), new StreamResult(out));
+            return out.toString();
+=======
+            TransformerFactory factory = TransformerFactory.newInstance();
+            factory.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
+            Transformer transformer = factory.newTransformer();
+            transformer.setOutputProperty(OutputKeys.OMIT_XML_DECLARATION, "yes");
+            StringWriter out = new StringWriter();
+            transformer.transform(new StreamSource(new StringReader(xml)), new StreamResult(out));
+            return out.toString();
+>>>>>>> REPLACE
+```

@@ -14,6 +14,10 @@
 | R3F | 28 | 3 | 84 | 84 | cheap | both | up to 3 (feedback) | held-out only; one run = one episode | results/R3F |
 | B0S | 28 | 1 | 28 | 28 | strong | none | 1 | held-out only | results/B0S |
 | R3S | 28 | 1 | 28 | 28 | strong | both | 1 | held-out only | results/R3S |
+| B0L | 30 | 3 | 86 | 84 | local 7B | none | 1 | held-out; pre-registered; plus 2 dev pilot runs | results/B0L |
+| R1L | 28 | 3 | 84 | 84 | local 7B | guidelines | 1 | held-out; pre-registered | results/R1L |
+| R2L | 28 | 3 | 84 | 84 | local 7B | real patches | 1 | held-out; pre-registered | results/R2L |
+| R3L | 28 | 3 | 84 | 84 | local 7B | both | 1 | held-out; pre-registered | results/R3L |
 | D3 then R3 | 40 | 3 | 120 | 84 | cheap | D3: guidelines (detection); R3: both (repair) | 1 | label-assisted routing | results/E2E_D3_R3 |
 | D0 then B0 | 40 | 3 | 120 | 84 | cheap | none | 1 | label-assisted routing | results/E2E_D0_B0 |
 | D3 then B0 | 40 | 3 | 120 | 84 | cheap | D3: guidelines (detection); none in repair | 1 | run after the audit; same D3 findings | results/E2E_D3_B0 |

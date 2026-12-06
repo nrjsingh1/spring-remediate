@@ -1,0 +1,23 @@
+<<<<<<< SEARCH
+11 |     @GetMapping("/session/restore")
+12 |     public String restore(@RequestHeader("X-Prefs") String prefs) {
+13 |         try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(Base64.getDecoder().decode(prefs)))) {
+14 |             PetNote note = (PetNote) in.readObject();
+15 |             return note.name;
+16 |         } catch (IOException | ClassNotFoundException e) {
+17 |             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "invalid session data");
+18 |         }
+19 |     }
+=======
+11 |     @GetMapping("/session/restore")
+12 |     public String restore(@RequestHeader("X-Prefs") String prefs) {
+13 |         try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(Base64.getDecoder().decode(prefs)))) {
+14 |             ObjectInputFilter filter = ObjectInputFilter.Config.createFilter("allow java.lang.String; allow java.util.ArrayList;");
+15 |             in.setObjectInputFilter(filter);
+16 |             PetNote note = (PetNote) in.readObject();
+17 |             return note.name;
+18 |         } catch (IOException | ClassNotFoundException e) {
+19 |             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "invalid session data");
+20 |         }
+21 |     }
+>>>>>>> REPLACE

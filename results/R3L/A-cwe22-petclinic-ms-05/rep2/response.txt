@@ -1,0 +1,10 @@
+<<<<<<< SEARCH
+        return Files.readString(Path.of(DIR, name + ".txt"));
+=======
+        Path fullPath = Path.of(DIR, name + ".txt");
+        fullPath = fullPath.normalize();
+        if (!fullPath.startsWith(Path.of(DIR))) {
+            throw new IOException("Invalid file path");
+        }
+        return Files.readString(fullPath);
+>>>>>>> REPLACE

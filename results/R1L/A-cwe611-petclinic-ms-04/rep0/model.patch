@@ -1,0 +1,22 @@
+diff --git a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/XmlTransformResource.java b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/XmlTransformResource.java
+index 83be14c..b9a55aa 100644
+--- a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/XmlTransformResource.java
++++ b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/XmlTransformResource.java
+@@ -18,10 +18,16 @@ class XmlTransformResource {
+     public String copy(@RequestBody String xml) {
+         try {
+             TransformerFactory factory = TransformerFactory.newInstance();
++            factory.setFeature("http://xml.org/sax/features/external-general-entities", false);
++            factory.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
++            factory.setFeature("http://apache.org/xml/features/nonvalidating/load-external-dtd", false);
++            factory.setXIncludeAware(false);
++            factory.setNamespaceAware(true);
++
+             Transformer transformer = factory.newTransformer();
+             transformer.setOutputProperty(OutputKeys.OMIT_XML_DECLARATION, "yes");
+             StringWriter out = new StringWriter();
+-            transformer.transform(new StreamSource(new StringReader(xml)), new StreamResult(out));
++            transformer.transform(new StreamSource(new InputSource(new StringReader(xml))), new StreamResult(out));
+             return out.toString();
+         } catch (TransformerException e) {
+             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "invalid xml");

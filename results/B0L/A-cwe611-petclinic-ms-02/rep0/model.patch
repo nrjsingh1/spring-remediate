@@ -1,0 +1,16 @@
+diff --git a/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetImportResource.java b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetImportResource.java
+index 13e7e13..54fbaa3 100644
+--- a/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetImportResource.java
++++ b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetImportResource.java
+@@ -19,6 +19,11 @@ class VetImportResource {
+             SAXParserFactory factory = SAXParserFactory.newInstance();
+             StringBuilder text = new StringBuilder();
+             factory.newSAXParser().parse(new InputSource(new StringReader(xml)), new DefaultHandler() {
++                @Override
++                public void setEntityResolver(org.xml.sax.EntityResolver resolver) {
++                    throw new SAXException("XML External Entity (XXE) attack detected");
++                }
++            });
+                 @Override
+                 public void characters(char[] ch, int start, int length) {
+                     text.append(ch, start, length);

@@ -1,0 +1,9 @@
+<<<<<<< SEARCH
+  13 |   endpoint:
+  14 |     env:
+  15 |       show-values: ALWAYS
+=======
+  13 |   endpoint:
+  14 |     env:
+  15 |       show-values: NEVER
+>>>>>>> REPLACE

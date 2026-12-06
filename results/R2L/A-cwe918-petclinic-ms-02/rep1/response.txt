@@ -1,0 +1,16 @@
+```java
+<<<<<<< SEARCH
+        try (var in = URI.create(url).toURL().openStream()) {
+            return new String(in.readAllBytes());
+        }
+=======
+        try (var in = URI.create(url).toURL().openStream()) {
+            // Validate the URL's host against allowed hosts
+            String host = URI.create(url).getHost();
+            if (!allowedHosts.contains(host)) {
+                throw new IllegalArgumentException("URL host is not allowed");
+            }
+            return new String(in.readAllBytes());
+        }
+>>>>>>> REPLACE
+```

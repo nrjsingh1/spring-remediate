@@ -1,0 +1,5 @@
+<<<<<<< SEARCH
+return "<a href=\"/vets?name=" + name + "\">filter</a>";
+=======
+return "<a href=\"/vets?name=" + java.net.URLEncoder.encode(name, "UTF-8") + "\">filter</a>";
+>>>>>>> REPLACE

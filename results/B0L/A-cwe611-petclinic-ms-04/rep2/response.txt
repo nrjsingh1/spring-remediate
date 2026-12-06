@@ -1,0 +1,30 @@
+<<<<<<< SEARCH
+17 |     @PostMapping("/notes/xml-text")
+18 |     public String copy(@RequestBody String xml) {
+19 |         try {
+20 |             TransformerFactory factory = TransformerFactory.newInstance();
+21 |             Transformer transformer = factory.newTransformer();
+22 |             transformer.setOutputProperty(OutputKeys.OMIT_XML_DECLARATION, "yes");
+23 |             StringWriter out = new StringWriter();
+24 |             transformer.transform(new StreamSource(new StringReader(xml)), new StreamResult(out));
+25 |             return out.toString();
+26 |         } catch (TransformerException e) {
+27 |             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "invalid xml");
+28 |         }
+29 |     }
+=======
+17 |     @PostMapping("/notes/xml-text")
+18 |     public String copy(@RequestBody String xml) {
+19 |         try {
+20 |             TransformerFactory factory = TransformerFactory.newInstance();
+21 |             factory.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
+22 |             Transformer transformer = factory.newTransformer();
+23 |             transformer.setOutputProperty(OutputKeys.OMIT_XML_DECLARATION, "yes");
+24 |             StringWriter out = new StringWriter();
+25 |             transformer.transform(new StreamSource(new StringReader(xml)), new StreamResult(out));
+26 |             return out.toString();
+27 |         } catch (TransformerException e) {
+28 |             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "invalid xml");
+29 |         }
+30 |     }
+>>>>>>> REPLACE

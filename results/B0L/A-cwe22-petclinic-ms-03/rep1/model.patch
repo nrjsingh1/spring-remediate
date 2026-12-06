@@ -1,0 +1,16 @@
+diff --git a/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/AttachmentResource.java b/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/AttachmentResource.java
+index cd015b2..e385db4 100644
+--- a/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/AttachmentResource.java
++++ b/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/AttachmentResource.java
+@@ -12,6 +12,10 @@ class AttachmentResource {
+ 
+     @GetMapping("/attachments")
+     public ResponseEntity<Resource> download(@RequestParam("path") String path) {
+-        return ResponseEntity.ok(new FileSystemResource(BASE.resolve(path)));
++        Path fullPath = BASE.resolve(path);
++        if (!fullPath.startsWith(BASE)) {
++            return ResponseEntity.badRequest().body("Invalid path");
++        }
++        return ResponseEntity.ok(new FileSystemResource(fullPath));
+     }
+ }

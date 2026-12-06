@@ -1,0 +1,15 @@
+<<<<<<< SEARCH
+17 |     @PostMapping("/webhooks/test")
+18 |     public String test(@RequestParam("target") String target) throws IOException, InterruptedException {
+19 |         HttpRequest request = HttpRequest.newBuilder(URI.create(target)).POST(HttpRequest.BodyPublishers.noBody()).build();
+20 |         return HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString()).body();
+=======
+17 |     @PostMapping("/webhooks/test")
+18 |     public String test(@RequestParam("target") String target, @RequestParam("token") String token) throws IOException, InterruptedException {
+19 |         if (!isValidToken(token)) {
+20 |             return "Invalid token";
+21 |         }
+22 |         HttpRequest request = HttpRequest.newBuilder(URI.create(target)).POST(HttpRequest.BodyPublishers.noBody()).build();
+23 |         return HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString()).body();
+=======
+>>>>>>> REPLACE

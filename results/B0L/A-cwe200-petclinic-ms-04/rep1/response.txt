@@ -1,0 +1,11 @@
+<<<<<<< SEARCH
+ management:
+   endpoint:
+     health:
+       show-details: always
+=======
+ management:
+   endpoint:
+     health:
+       show-details: never
+>>>>>>> REPLACE

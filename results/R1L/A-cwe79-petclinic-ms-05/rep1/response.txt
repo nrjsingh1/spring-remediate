@@ -1,0 +1,9 @@
+<<<<<<< SEARCH
+8 |     @GetMapping(value = "/vets/link", produces = MediaType.TEXT_HTML_VALUE)
+9 |     public String link(@RequestParam("name") String name) {
+10 |         return "<a href=\"/vets?name=" + name + "\">filter</a>";
+=======
+8 |     @GetMapping(value = "/vets/link", produces = MediaType.TEXT_HTML_VALUE)
+9 |     public String link(@RequestParam("name") String name) {
+10 |         return "<a href=\"/vets?name=" + encodeURIComponent(name) + "\">filter</a>";
+>>>>>>> REPLACE

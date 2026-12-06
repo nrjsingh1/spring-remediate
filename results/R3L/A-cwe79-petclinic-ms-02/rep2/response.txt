@@ -1,0 +1,5 @@
+<<<<<<< SEARCH
+return "<h1>Results for " + q + "</h1>";
+=======
+return "<h1>Results for " + q.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;").replace("'", "&#39;") + "</h1>";
+>>>>>>> REPLACE

@@ -1,0 +1,6 @@
+<<<<<<< SEARCH
+String sql = "SELECT name FROM pets WHERE name = '" + name + "'";
+=======
+String sql = "SELECT name FROM pets WHERE name = ?";
+jdbcTemplate.queryForList(sql, String.class, name);
+>>>>>>> REPLACE

@@ -1,0 +1,11 @@
+<<<<<<< SEARCH
+options.setTagInspector(tag -> true);
+Object data = new Yaml(new Constructor(Object.class, options)).load(body);
+=======
+LoaderOptions options = new LoaderOptions();
+options.setAllowDuplicateKeys(false);
+options.setTimeZone(TimeZone.getTimeZone("UTC"));
+Constructor constructor = new SafeConstructor(options);
+Yaml yaml = new Yaml(constructor);
+Object data = yaml.load(body);
+>>>>>>> REPLACE

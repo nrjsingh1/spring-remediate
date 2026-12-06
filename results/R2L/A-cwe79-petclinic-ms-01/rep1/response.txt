@@ -1,0 +1,11 @@
+<<<<<<< SEARCH
+String card(@PathVariable("ownerId") int ownerId) {
+    Owner owner = ownerRepository.findById(ownerId).orElseThrow();
+    return "<div class=\"owner\"><h2>" + owner.getFirstName() + " " + owner.getLastName() + "</h2></div>";
+}
+=======
+String card(@PathVariable("ownerId") int ownerId) {
+    Owner owner = ownerRepository.findById(ownerId).orElseThrow();
+    return "<div class=\"owner\"><h2>" + escapeHtml(owner.getFirstName() + " " + owner.getLastName()) + "</h2></div>";
+}
+>>>>>>> REPLACE

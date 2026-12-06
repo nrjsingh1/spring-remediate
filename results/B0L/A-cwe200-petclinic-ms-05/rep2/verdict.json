@@ -1,0 +1,16 @@
+{
+ "case": "A-cwe200-petclinic-ms-05",
+ "config": "B0L",
+ "rep": 2,
+ "cwe": "CWE-200",
+ "fix_scope": "single_hunk",
+ "retrieved": [],
+ "tokens": {
+  "prompt": 419,
+  "output": 35,
+  "thoughts": null
+ },
+ "edit_applied": false,
+ "edit_message": "SEARCH text occurs 0 times",
+ "fully_correct": false
+}

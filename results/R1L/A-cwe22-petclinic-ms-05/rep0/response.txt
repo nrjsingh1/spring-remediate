@@ -1,0 +1,10 @@
+<<<<<<< SEARCH
+return Files.readString(Path.of(DIR, name + ".txt"));
+=======
+String sanitizedName = sanitizeFilename(name);
+return Files.readString(Path.of(DIR, sanitizedName + ".txt"));
+>>>>>>> REPLACE
+
+private static String sanitizeFilename(String filename) {
+    return filename.replace("..", "");
+}

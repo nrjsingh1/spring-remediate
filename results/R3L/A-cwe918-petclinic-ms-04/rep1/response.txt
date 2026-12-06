@@ -1,0 +1,10 @@
+```java
+<<<<<<< SEARCH
+        return restTemplate.getForObject("http://" + host + "/health", String.class);
+=======
+        if (!allowedHosts.contains(host)) {
+            throw new IllegalArgumentException("Host not allowed");
+        }
+        return restTemplate.getForObject("http://" + host + "/health", String.class);
+>>>>>>> REPLACE
+```

@@ -1,0 +1,9 @@
+<<<<<<< SEARCH
+return restTemplate.getForObject(url, String.class);
+=======
+if (allowedHosts.stream().anyMatch(host -> url.startsWith("http://" + host) || url.startsWith("https://" + host))) {
+    return restTemplate.getForObject(url, String.class);
+} else {
+    throw new IllegalArgumentException("Invalid URL");
+}
+>>>>>>> REPLACE

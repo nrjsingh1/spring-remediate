@@ -1,0 +1,7 @@
+```java
+<<<<<<< SEARCH
+return "<div class=\"owner\"><h2>" + owner.getFirstName() + " " + owner.getLastName() + "</h2></div>";
+=======
+return "<div class=\"owner\"><h2>" + escapeHtml(owner.getFirstName() + " " + owner.getLastName()) + "</h2></div>";
+>>>>>>> REPLACE
+```

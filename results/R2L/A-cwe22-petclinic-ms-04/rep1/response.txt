@@ -1,0 +1,13 @@
+```diff
+<<<<<<< SEARCH
+        Files.createDirectories(BASE);
+        Files.writeString(BASE.resolve(file), content);
+=======
+        Path filePath = BASE.resolve(file);
+        if (!filePath.normalize().startsWith(BASE.normalize())) {
+            throw new IllegalArgumentException("Invalid file path");
+        }
+        Files.createDirectories(filePath.getParent());
+        Files.writeString(filePath, content);
+>>>>>>> REPLACE
+```

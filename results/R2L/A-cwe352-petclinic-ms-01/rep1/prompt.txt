@@ -1,0 +1,60 @@
+Vulnerability: CSRF protection disabled (CWE-352)
+File: spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/config/SecurityConfig.java
+Vulnerable lines: 14 to 17 (method/area: filterChain)
+
+File content (the line numbers and the | separator on the left are not part of the file):
+   1 | package org.springframework.samples.petclinic.customers.config;
+   2 | 
+   3 | import org.springframework.context.annotation.Bean;
+   4 | import org.springframework.context.annotation.Configuration;
+   5 | import org.springframework.security.config.Customizer;
+   6 | import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+   7 | import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+   8 | import org.springframework.security.web.SecurityFilterChain;
+   9 | 
+  10 | @Configuration
+  11 | @EnableWebSecurity
+  12 | class SecurityConfig {
+  13 |     @Bean
+  14 |     SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+  15 |         http.authorizeHttpRequests(auth -> auth.anyRequest().authenticated())
+  16 |             .formLogin(Customizer.withDefaults())
+  17 |             .csrf(csrf -> csrf.disable());
+  18 |         return http.build();
+  19 |     }
+  20 | }
+
+Reference material retrieved for this weakness (it may not match this code exactly; use it only where relevant):
+
+[1] (Vul4J VUL4J-35 (apache/struts@1f301038a7))
+Real security fix (CWE-352, CVE-2014-7809, apache/struts commit 1f301038a7), file core/src/main/java/org/apache/struts2/util/TokenHelper.java:
+@@ -27,6 +27,7 @@
+ import com.opensymphony.xwork2.util.logging.LoggerFactory;
+ 
+ import java.math.BigInteger;
++import java.security.SecureRandom;
+ import java.util.Map;
+ import java.util.Random;
+ 
+@@ -51,7 +52,7 @@ public class TokenHelper {
+      */
+     public static final String TOKEN_NAME_FIELD = "struts.token.name";
+     private static final Logger LOG = LoggerFactory.getLogger(TokenHelper.class);
+-    private static final Random RANDOM = new Random();
++    private static final Random RANDOM = new SecureRandom();
+ 
+ 
+     /**
+
+
+Fix the vulnerability.
+
+Reply with one or more edit blocks and nothing else. Each block must look exactly like this:
+
+<<<<<<< SEARCH
+exact lines to replace, copied from the file
+=======
+replacement lines
+>>>>>>> REPLACE
+
+Rules: SEARCH text must match the file exactly (including indentation) and occur exactly once. Edit only this file. Do not edit tests. Keep the behaviour for valid input unchanged.

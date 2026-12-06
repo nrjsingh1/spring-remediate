@@ -1,0 +1,24 @@
+<<<<<<< SEARCH
+public ResponseEntity<String> lookup(@RequestParam("name") String name) {
+    return ResponseEntity.status(HttpStatus.NOT_FOUND).body("<p>Pet " + name + " not found</p>");
+}
+=======
+public ResponseEntity<String> lookup(@RequestParam("name") String name) {
+    return ResponseEntity.status(HttpStatus.NOT_FOUND).body("<p>Pet " + escapeHtml(name) + " not found</p>");
+}
+>>>>>>> REPLACE
+
+where `escapeHtml` is a method that escapes HTML special characters. You can implement this method as follows:
+
+```java
+private String escapeHtml(String input) {
+    if (input == null) {
+        return null;
+    }
+    return input.replace("&", "&amp;")
+                 .replace("<", "&lt;")
+                 .replace(">", "&gt;")
+                 .replace("\"", "&quot;")
+                 .replace("'", "&#39;");
+}
+```

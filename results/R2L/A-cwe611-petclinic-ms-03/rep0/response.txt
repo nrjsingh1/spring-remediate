@@ -1,0 +1,9 @@
+<<<<<<< SEARCH
+17 | XMLInputFactory factory = XMLInputFactory.newFactory();
+18 | XMLStreamReader reader = factory.createXMLStreamReader(new StringReader(xml));
+=======
+17 | XMLInputFactory factory = XMLInputFactory.newFactory();
+17 | factory.setProperty(XMLInputFactory.IS_SUPPORTING_EXTERNAL_ENTITIES, false);
+17 | factory.setProperty(XMLInputFactory.SUPPORT_DTD, false);
+18 | XMLStreamReader reader = factory.createXMLStreamReader(new StringReader(xml));
+>>>>>>> REPLACE

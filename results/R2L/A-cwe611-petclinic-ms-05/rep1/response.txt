@@ -1,0 +1,11 @@
+```java
+<<<<<<< SEARCH
+            Document doc = factory.newDocumentBuilder().parse(new InputSource(new StringReader(xml)));
+=======
+            DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+            factory.setFeature("http://xml.org/sax/features/external-general-entities", false);
+            factory.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
+            factory.setFeature("http://apache.org/xml/features/nonvalidating/load-external-dtd", false);
+            Document doc = factory.newDocumentBuilder().parse(new InputSource(new StringReader(xml)));
+>>>>>>> REPLACE
+```

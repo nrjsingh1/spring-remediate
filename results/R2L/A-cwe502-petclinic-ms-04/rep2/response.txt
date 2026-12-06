@@ -1,0 +1,12 @@
+<<<<<<< SEARCH
+try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(Base64.getDecoder().decode(prefs)))) {
+    PetNote note = (PetNote) in.readObject();
+    return note.name;
+}
+=======
+try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(Base64.getDecoder().decode(prefs)))) {
+    in.disableReadObject();
+    PetNote note = (PetNote) in.readObject();
+    return note.name;
+}
+>>>>>>> REPLACE

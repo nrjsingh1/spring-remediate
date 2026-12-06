@@ -1,0 +1,14 @@
+diff --git a/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/WebhookTestResource.java b/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/WebhookTestResource.java
+index 42ccef1..5bd146a 100644
+--- a/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/WebhookTestResource.java
++++ b/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/WebhookTestResource.java
+@@ -16,6 +16,9 @@ class WebhookTestResource {
+ 
+     @PostMapping("/webhooks/test")
+     public String test(@RequestParam("target") String target) throws IOException, InterruptedException {
++        if (!allowedHosts.contains(new URI(target).getHost())) {
++            throw new IllegalArgumentException("Target host not allowed");
++        }
+         HttpRequest request = HttpRequest.newBuilder(URI.create(target)).POST(HttpRequest.BodyPublishers.noBody()).build();
+         return HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString()).body();
+     }

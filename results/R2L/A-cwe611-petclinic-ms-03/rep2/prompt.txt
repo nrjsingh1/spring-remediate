@@ -1,0 +1,82 @@
+Vulnerability: XML external entity (CWE-611)
+File: spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/VisitXmlResource.java
+Vulnerable lines: 14 to 25 (method/area: read)
+
+File content (the line numbers and the | separator on the left are not part of the file):
+   1 | package org.springframework.samples.petclinic.visits.web;
+   2 | 
+   3 | import org.springframework.http.HttpStatus;
+   4 | import org.springframework.web.server.ResponseStatusException;
+   5 | import org.springframework.web.bind.annotation.*;
+   6 | import javax.xml.stream.XMLInputFactory;
+   7 | import javax.xml.stream.XMLStreamConstants;
+   8 | import javax.xml.stream.XMLStreamException;
+   9 | import javax.xml.stream.XMLStreamReader;
+  10 | import java.io.StringReader;
+  11 | 
+  12 | @RestController
+  13 | class VisitXmlResource {
+  14 |     @PostMapping("/visits/xml")
+  15 |     public String read(@RequestBody String xml) {
+  16 |         try {
+  17 |             XMLInputFactory factory = XMLInputFactory.newFactory();
+  18 |             XMLStreamReader reader = factory.createXMLStreamReader(new StringReader(xml));
+  19 |             StringBuilder text = new StringBuilder();
+  20 |             while (reader.hasNext()) {
+  21 |                 if (reader.next() == XMLStreamConstants.CHARACTERS) {
+  22 |                     text.append(reader.getText());
+  23 |                 }
+  24 |             }
+  25 |             return text.toString();
+  26 |         } catch (XMLStreamException e) {
+  27 |             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "invalid xml");
+  28 |         }
+  29 |     }
+  30 | }
+
+Reference material retrieved for this weakness (it may not match this code exactly; use it only where relevant):
+
+[1] (Vul4J VUL4J-47 (FasterXML/jackson-dataformat-xml@eeff2c312e))
+Real security fix (CWE-611, CVE-2016-7051, FasterXML/jackson-dataformat-xml commit eeff2c312e), file src/main/java/com/fasterxml/jackson/dataformat/xml/XmlFactory.java:
+@@ -113,6 +113,8 @@ protected XmlFactory(ObjectCodec oc, int xpFeatures, int xgFeatures,
+             xmlIn = XMLInputFactory.newInstance();
+             // as per [dataformat-xml#190], disable external entity expansion by default
+             xmlIn.setProperty(XMLInputFactory.IS_SUPPORTING_EXTERNAL_ENTITIES, Boolean.FALSE);
++            // and ditto wrt [dataformat-xml#211], SUPPORT_DTD
++            xmlIn.setProperty(XMLInputFactory.SUPPORT_DTD, Boolean.FALSE);
+         }
+         if (xmlOut == null) {
+             xmlOut = XMLOutputFactory.newInstance();
+
+
+[2] (Vul4J VUL4J-2 (apache/xmlgraphics-batik@660ef628d6))
+Real security fix (CWE-611, CVE-2017-5662, apache/xmlgraphics-batik commit 660ef628d6), file batik-dom/src/main/java/org/apache/batik/dom/util/SAXDocumentFactory.java:
+@@ -402,6 +402,7 @@ protected Document createDocument(String ns, String root, String uri,
+         try {
+             saxFactory.setFeature("http://xml.org/sax/features/external-general-entities", false);
+             saxFactory.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
++			saxFactory.setFeature("http://apache.org/xml/features/nonvalidating/load-external-dtd", false);
+         } catch (SAXNotRecognizedException e) {
+             e.printStackTrace();
+         } catch (SAXNotSupportedException e) {
+@@ -446,6 +447,7 @@ protected Document createDocument(InputSource is)
+                               isValidating);
+             parser.setFeature("http://xml.org/sax/features/external-general-entities", false);
+             parser.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
++			parser.setFeature("http://apache.org/xml/features/nonvalidating/load-external-dtd", false);
+             parser.setProperty("http://xml.org/sax/properties/lexical-handler",
+                                this);
+             parser.parse(is);
+
+
+Fix the vulnerability.
+
+Reply with one or more edit blocks and nothing else. Each block must look exactly like this:
+
+<<<<<<< SEARCH
+exact lines to replace, copied from the file
+=======
+replacement lines
+>>>>>>> REPLACE
+
+Rules: SEARCH text must match the file exactly (including indentation) and occur exactly once. Edit only this file. Do not edit tests. Keep the behaviour for valid input unchanged.

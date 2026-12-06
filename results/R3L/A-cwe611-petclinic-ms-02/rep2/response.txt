@@ -1,0 +1,22 @@
+<<<<<<< SEARCH
+SAXParserFactory factory = SAXParserFactory.newInstance();
+StringBuilder text = new StringBuilder();
+factory.newSAXParser().parse(new InputSource(new StringReader(xml)), new DefaultHandler() {
+    @Override
+    public void characters(char[] ch, int start, int length) {
+        text.append(ch, start, length);
+    }
+});
+=======
+SAXParserFactory factory = SAXParserFactory.newInstance();
+factory.setNamespaceAware(true);
+factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
+factory.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
+StringBuilder text = new StringBuilder();
+factory.newSAXParser().parse(new InputSource(new StringReader(xml)), new DefaultHandler() {
+    @Override
+    public void characters(char[] ch, int start, int length) {
+        text.append(ch, start, length);
+    }
+});
+>>>>>>> REPLACE

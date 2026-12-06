@@ -1,0 +1,19 @@
+diff --git a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/UploadResource.java b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/UploadResource.java
+index 6b22d2b..b743bc5 100644
+--- a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/UploadResource.java
++++ b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/UploadResource.java
+@@ -10,8 +10,12 @@ class UploadResource {
+ 
+     @PostMapping("/uploads")
+     public String save(@RequestParam("file") String file, @RequestBody String content) throws IOException {
+-        Files.createDirectories(BASE);
+-        Files.writeString(BASE.resolve(file), content);
++        Path filePath = BASE.resolve(file);
++        if (!filePath.normalize().startsWith(BASE.normalize())) {
++            throw new IllegalArgumentException("Invalid file path");
++        }
++        Files.createDirectories(filePath.getParent());
++        Files.writeString(filePath, content);
+         return "saved";
+     }
+ }

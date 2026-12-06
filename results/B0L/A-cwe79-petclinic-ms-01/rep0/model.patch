@@ -1,0 +1,12 @@
+diff --git a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/OwnerCardResource.java b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/OwnerCardResource.java
+index 8fc802f..fe0cd4e 100644
+--- a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/OwnerCardResource.java
++++ b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/OwnerCardResource.java
+@@ -16,6 +16,6 @@ class OwnerCardResource {
+     @GetMapping(value = "/owners/{ownerId}/card", produces = MediaType.TEXT_HTML_VALUE)
+     public String card(@PathVariable("ownerId") int ownerId) {
+         Owner owner = ownerRepository.findById(ownerId).orElseThrow();
+-        return "<div class=\"owner\"><h2>" + owner.getFirstName() + " " + owner.getLastName() + "</h2></div>";
++        return "<div class=\"owner\"><h2>" + escapeHtml(owner.getFirstName()) + " " + escapeHtml(owner.getLastName()) + "</h2></div>";
+     }
+ }

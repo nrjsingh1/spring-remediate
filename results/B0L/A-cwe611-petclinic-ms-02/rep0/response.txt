@@ -1,0 +1,10 @@
+<<<<<<< SEARCH
+            factory.newSAXParser().parse(new InputSource(new StringReader(xml)), new DefaultHandler() {
+=======
+            factory.newSAXParser().parse(new InputSource(new StringReader(xml)), new DefaultHandler() {
+                @Override
+                public void setEntityResolver(org.xml.sax.EntityResolver resolver) {
+                    throw new SAXException("XML External Entity (XXE) attack detected");
+                }
+            });
+>>>>>>> REPLACE

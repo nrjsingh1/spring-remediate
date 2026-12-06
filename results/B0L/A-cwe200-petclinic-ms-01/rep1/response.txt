@@ -1,0 +1,13 @@
+<<<<<<< SEARCH
+   6 | management:
+   7 |   endpoints:
+   8 |     web:
+   9 |       exposure:
+  10 |         include: "*"
+=======
+   6 | management:
+   7 |   endpoints:
+   8 |     web:
+   9 |       exposure:
+  10 |         include: "health,info"
+>>>>>>> REPLACE

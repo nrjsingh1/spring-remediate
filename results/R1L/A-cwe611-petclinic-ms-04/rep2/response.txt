@@ -1,0 +1,7 @@
+<<<<<<< SEARCH
+TransformerFactory factory = TransformerFactory.newInstance();
+=======
+TransformerFactory factory = TransformerFactory.newInstance();
+factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
+factory.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
+>>>>>>> REPLACE

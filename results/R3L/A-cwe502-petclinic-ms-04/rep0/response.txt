@@ -1,0 +1,10 @@
+<<<<<<< SEARCH
+13 |         try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(Base64.getDecoder().decode(prefs)))) {
+14 |             PetNote note = (PetNote) in.readObject();
+15 |             return note.name;
+=======
+13 |         try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(Base64.getDecoder().decode(prefs)))) {
+13 |             in.setClassNameFilter(new AllowlistClassNameFilter(Set.of("org.springframework.samples.petclinic.customers.model.PetNote")));
+14 |             PetNote note = (PetNote) in.readObject();
+15 |             return note.name;
+>>>>>>> REPLACE

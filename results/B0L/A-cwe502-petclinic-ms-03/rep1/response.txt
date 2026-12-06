@@ -1,0 +1,21 @@
+```java
+<<<<<<< SEARCH
+11 |     @PostMapping("/settings/import")
+12 |     public String importSettings(@RequestBody String body) {
+13 |         LoaderOptions options = new LoaderOptions();
+14 |         options.setTagInspector(tag -> true);
+15 |         Object data = new Yaml(new Constructor(Object.class, options)).load(body);
+16 |         return data instanceof Map<?, ?> map ? String.valueOf(map.get("name")) : "unsupported";
+17 |     }
+=======
+11 |     @PostMapping("/settings/import")
+12 |     public String importSettings(@RequestBody String body) {
+13 |         LoaderOptions options = new LoaderOptions();
+14 |         options.setAllowDuplicateKeys(false);
+15 |         options.setAllowCircularReferences(false);
+16 |         options.setSafeConstructor(new Constructor(Object.class, options));
+17 |         Object data = new Yaml(options).load(body);
+18 |         return data instanceof Map<?, ?> map ? String.valueOf(map.get("name")) : "unsupported";
+19 |     }
+>>>>>>> REPLACE
+```

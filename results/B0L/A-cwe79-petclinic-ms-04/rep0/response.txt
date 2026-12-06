@@ -1,0 +1,5 @@
+<<<<<<< SEARCH
+return ResponseEntity.status(HttpStatus.NOT_FOUND).body("<p>Pet " + name + " not found</p>");
+=======
+return ResponseEntity.status(HttpStatus.NOT_FOUND).body(String.format("<p>Pet %s not found</p>", name));
+>>>>>>> REPLACE

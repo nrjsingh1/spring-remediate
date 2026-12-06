@@ -1,0 +1,44 @@
+{
+ "case": "A-cwe918-petclinic-ms-04",
+ "config": "R1L",
+ "rep": 0,
+ "cwe": "CWE-918",
+ "fix_scope": "single_hunk",
+ "retrieved": [
+  {
+   "id": "guideline-00279",
+   "title": "Unvalidated Redirects and Forwards / Dangerous Forward Example",
+   "source": "OWASP Cheat Sheet Unvalidated_Redirects_and_Forwards",
+   "distance": 0.559
+  },
+  {
+   "id": "guideline-00462",
+   "title": "CWE-918 Server-Side Request Forgery (description)",
+   "source": "MITRE CWE",
+   "distance": 0.585
+  },
+  {
+   "id": "guideline-00261",
+   "title": "Server Side Request Forgery Prevention / Configure the DNS resolver to use for all DNS queries",
+   "source": "OWASP Cheat Sheet Server_Side_Request_Forgery_Prevention",
+   "distance": 0.592
+  }
+ ],
+ "tokens": {
+  "prompt": 964,
+  "output": 67,
+  "thoughts": null
+ },
+ "edit_applied": true,
+ "edit_message": "1 edit block(s) applied",
+ "build_ok": true,
+ "security_pass": true,
+ "functional_pass": false,
+ "tests_seen": [
+  "org.springframework.samples.petclinic.customers.web.PetResourceTest",
+  "org.springframework.samples.petclinic.customers.web.Ssrf04FunctionalTest",
+  "org.springframework.samples.petclinic.customers.web.Ssrf04SecurityTest"
+ ],
+ "new_scanner_findings": [],
+ "fully_correct": false
+}

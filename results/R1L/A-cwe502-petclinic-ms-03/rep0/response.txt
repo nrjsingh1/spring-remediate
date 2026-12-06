@@ -1,0 +1,10 @@
+<<<<<<< SEARCH
+LoaderOptions options = new LoaderOptions();
+options.setTagInspector(tag -> true);
+Object data = new Yaml(new Constructor(Object.class, options)).load(body);
+=======
+LoaderOptions options = new LoaderOptions();
+options.setAllowDuplicateKeys(false);
+options.setSafeConstructor(new SafeConstructor());
+Object data = new Yaml(options).load(body);
+>>>>>>> REPLACE

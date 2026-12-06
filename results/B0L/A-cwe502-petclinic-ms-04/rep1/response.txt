@@ -1,0 +1,16 @@
+```java
+<<<<<<< SEARCH
+try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(Base64.getDecoder().decode(prefs)))) {
+    PetNote note = (PetNote) in.readObject();
+    return note.name;
+}
+=======
+byte[] decodedBytes = Base64.getDecoder().decode(prefs);
+try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(decodedBytes))) {
+    PetNote note = (PetNote) in.readObject();
+    return note.name;
+} catch (IOException | ClassNotFoundException e) {
+    throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "invalid session data");
+}
+>>>>>>> REPLACE
+```

@@ -1,0 +1,21 @@
+<<<<<<< SEARCH
+    TransformerFactory factory = TransformerFactory.newInstance();
+    Transformer transformer = factory.newTransformer();
+    transformer.setOutputProperty(OutputKeys.OMIT_XML_DECLARATION, "yes");
+    StringWriter out = new StringWriter();
+    transformer.transform(new StreamSource(new StringReader(xml)), new StreamResult(out));
+    return out.toString();
+=======
+    TransformerFactory factory = TransformerFactory.newInstance();
+    factory.setFeature("http://xml.org/sax/features/external-general-entities", false);
+    factory.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
+    factory.setFeature("http://apache.org/xml/features/nonvalidating/load-external-dtd", false);
+    factory.setXIncludeAware(false);
+    factory.setNamespaceAware(true);
+
+    Transformer transformer = factory.newTransformer();
+    transformer.setOutputProperty(OutputKeys.OMIT_XML_DECLARATION, "yes");
+    StringWriter out = new StringWriter();
+    transformer.transform(new StreamSource(new InputSource(new StringReader(xml))), new StreamResult(out));
+    return out.toString();
+>>>>>>> REPLACE

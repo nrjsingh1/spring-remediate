@@ -1,0 +1,5 @@
+<<<<<<< SEARCH
+Object data = new Yaml(new Constructor(Object.class, options)).load(body);
+=======
+Object data = new Yaml(new SafeConstructor()).load(body);
+>>>>>>> REPLACE

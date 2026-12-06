@@ -1,0 +1,10 @@
+```java
+<<<<<<< SEARCH
+String sql = "SELECT * FROM owners WHERE last_name = '" + lastName + "'";
+=======
+String sql = "SELECT * FROM owners WHERE last_name = :lastName";
+PreparedStatement pstmt = entityManager.createNativeQuery(sql, Owner.class);
+pstmt.setString("lastName", lastName);
+return pstmt.getResultList();
+>>>>>>> REPLACE
+```

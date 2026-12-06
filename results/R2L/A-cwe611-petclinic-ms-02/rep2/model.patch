@@ -1,0 +1,18 @@
+diff --git a/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetImportResource.java b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetImportResource.java
+index 13e7e13..592bf0f 100644
+--- a/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetImportResource.java
++++ b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetImportResource.java
+@@ -18,7 +18,12 @@ class VetImportResource {
+         try {
+             SAXParserFactory factory = SAXParserFactory.newInstance();
+             StringBuilder text = new StringBuilder();
+-            factory.newSAXParser().parse(new InputSource(new StringReader(xml)), new DefaultHandler() {
++            SAXParserFactory factory = SAXParserFactory.newInstance();
++            factory.setFeature("http://xml.org/sax/features/external-general-entities", false);
++            factory.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
++            factory.setFeature("http://apache.org/xml/features/nonvalidating/load-external-dtd", false);
++            SAXParser saxParser = factory.newSAXParser();
++            saxParser.parse(new InputSource(new StringReader(xml)), new DefaultHandler() {
+                 @Override
+                 public void characters(char[] ch, int start, int length) {
+                     text.append(ch, start, length);

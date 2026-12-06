@@ -1,0 +1,13 @@
+<<<<<<< SEARCH
+            try (var in = URI.create(url).toURL().openStream()) {
+                return new String(in.readAllBytes());
+            }
+=======
+            URI uri = URI.create(url);
+            if (!allowedHosts.stream().anyMatch(host -> uri.getHost().endsWith(host))) {
+                throw new IllegalArgumentException("Unauthorized host");
+            }
+            try (var in = uri.toURL().openStream()) {
+                return new String(in.readAllBytes());
+            }
+>>>>>>> REPLACE

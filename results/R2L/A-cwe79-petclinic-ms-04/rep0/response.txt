@@ -1,0 +1,20 @@
+<<<<<<< SEARCH
+return ResponseEntity.status(HttpStatus.NOT_FOUND).body("<p>Pet " + name + " not found</p>");
+=======
+return ResponseEntity.status(HttpStatus.NOT_FOUND).body("<p>Pet " + escapeHtml(name) + " not found</p>");
+>>>>>>> REPLACE
+
+```java
+import org.owasp.encoder.Encode;
+
+public class PetLookupResource {
+    @GetMapping(value = "/pets/lookup", produces = MediaType.TEXT_HTML_VALUE)
+    public ResponseEntity<String> lookup(@RequestParam("name") String name) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body("<p>Pet " + escapeHtml(name) + " not found</p>");
+    }
+
+    private String escapeHtml(String input) {
+        return Encode.forHtml(input);
+    }
+}
+```

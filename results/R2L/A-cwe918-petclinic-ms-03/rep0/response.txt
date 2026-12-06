@@ -1,0 +1,10 @@
+<<<<<<< SEARCH
+        HttpRequest request = HttpRequest.newBuilder(URI.create(target)).POST(HttpRequest.BodyPublishers.noBody()).build();
+        return HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString()).body();
+=======
+        if (!allowedHosts.stream().anyMatch(target::contains)) {
+            throw new IllegalArgumentException("Invalid target host");
+        }
+        HttpRequest request = HttpRequest.newBuilder(URI.create(target)).POST(HttpRequest.BodyPublishers.noBody()).build();
+        return HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString()).body();
+>>>>>>> REPLACE

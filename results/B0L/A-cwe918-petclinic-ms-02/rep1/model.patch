@@ -1,0 +1,14 @@
+diff --git a/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/LinkPreviewResource.java b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/LinkPreviewResource.java
+index b2571ca..fe49ca6 100644
+--- a/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/LinkPreviewResource.java
++++ b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/LinkPreviewResource.java
+@@ -13,6 +13,9 @@ class LinkPreviewResource {
+ 
+     @GetMapping("/preview")
+     public String preview(@RequestParam("url") String url) throws IOException {
++        if (!allowedHosts.stream().anyMatch(host -> url.contains(host))) {
++            throw new IllegalArgumentException("URL is not allowed");
++        }
+         try (var in = URI.create(url).toURL().openStream()) {
+             return new String(in.readAllBytes());
+         }

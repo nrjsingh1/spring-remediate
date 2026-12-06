@@ -1,0 +1,9 @@
+<<<<<<< SEARCH
+return entityManager.createNativeQuery("SELECT * FROM vets ORDER BY " + by, Vet.class).getResultList();
+=======
+String orderBy = by.trim().toLowerCase();
+if (!orderBy.equals("name") && !orderBy.equals("specialties")) {
+    throw new IllegalArgumentException("Invalid sort parameter");
+}
+return entityManager.createNativeQuery("SELECT * FROM vets ORDER BY " + orderBy, Vet.class).getResultList();
+>>>>>>> REPLACE

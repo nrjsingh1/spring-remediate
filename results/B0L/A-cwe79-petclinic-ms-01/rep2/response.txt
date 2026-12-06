@@ -1,0 +1,5 @@
+<<<<<<< SEARCH
+return "<div class=\"owner\"><h2>" + owner.getFirstName() + " " + owner.getLastName() + "</h2></div>";
+=======
+return "<div class=\"owner\"><h2>" + HtmlUtils.htmlEscape(owner.getFirstName()) + " " + HtmlUtils.htmlEscape(owner.getLastName()) + "</h2></div>";
+>>>>>>> REPLACE

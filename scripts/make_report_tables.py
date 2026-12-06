@@ -8,10 +8,10 @@ def run(*a): return subprocess.run([sys.executable, "-m", *a], cwd=ROOT, capture
 out = ["# Results tables (generated; do not edit by hand)", ""]
 out.append(run("eval.detection_metrics"))
 for which in ("dev", "heldout"):
-    for cfg in ("B0", "R1", "R2", "R3", "R3F", "B0S", "R3S"):
+    for cfg in ("B0", "R1", "R2", "R3", "R3F", "B0S", "R3S", "B0L", "R1L", "R2L", "R3L"):
         if (RES / cfg).exists(): out.append(run("eval.repair_metrics", cfg, which))
     out.append(f"## Paired comparisons on {which}\n")
-    for a, b in (("B0", "R1"), ("B0", "R2"), ("B0", "R3"), ("R1", "R3"), ("R3", "R3F"), ("B0", "R3F"), ("R1", "R3F"), ("B0", "B0S"), ("R3", "R3S"), ("B0S", "R3S"), ("R3F", "R3S")):
+    for a, b in (("B0", "R1"), ("B0", "R2"), ("B0", "R3"), ("R1", "R3"), ("R3", "R3F"), ("B0", "R3F"), ("R1", "R3F"), ("B0", "B0S"), ("R3", "R3S"), ("B0S", "R3S"), ("R3F", "R3S"), ("B0L", "R3L"), ("B0L", "R1L"), ("B0L", "R2L"), ("R1L", "R3L")):
         if (RES / a).exists() and (RES / b).exists():
             r = run("eval.stats", a, b, which).strip()
             if r: out.append("- " + r)

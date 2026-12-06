@@ -1,0 +1,13 @@
+diff --git a/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/SettingsImportResource.java b/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/SettingsImportResource.java
+index e827202..0e0a563 100644
+--- a/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/SettingsImportResource.java
++++ b/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/SettingsImportResource.java
+@@ -11,7 +11,7 @@ class SettingsImportResource {
+     @PostMapping("/settings/import")
+     public String importSettings(@RequestBody String body) {
+         LoaderOptions options = new LoaderOptions();
+-        options.setTagInspector(tag -> true);
++        options.setTagInspector(tag -> false);
+         Object data = new Yaml(new Constructor(Object.class, options)).load(body);
+         return data instanceof Map<?, ?> map ? String.valueOf(map.get("name")) : "unsupported";
+     }

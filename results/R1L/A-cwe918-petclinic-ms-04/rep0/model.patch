@@ -1,0 +1,16 @@
+diff --git a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/StatusProxyResource.java b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/StatusProxyResource.java
+index 4f424c4..d542e0c 100644
+--- a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/StatusProxyResource.java
++++ b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/StatusProxyResource.java
+@@ -14,6 +14,10 @@ class StatusProxyResource {
+ 
+     @GetMapping("/status")
+     public String status(@RequestParam("host") String host) {
+-        return restTemplate.getForObject("http://" + host + "/health", String.class);
++        if (allowedHosts.contains(host)) {
++            return restTemplate.getForObject("http://" + host + "/health", String.class);
++        } else {
++            throw new SecurityException("Host not allowed");
++        }
+     }
+ }

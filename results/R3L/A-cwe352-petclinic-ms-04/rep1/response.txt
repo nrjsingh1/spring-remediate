@@ -1,0 +1,5 @@
+<<<<<<< SEARCH
+17 |             .csrf(csrf -> csrf.ignoringRequestMatchers("/webhooks/**", "/owners/**"));
+=======
+17 |             .csrf(csrf -> csrf.ignoringRequestMatchers("/webhooks/**", "/owners/**").and().csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse()));
+>>>>>>> REPLACE

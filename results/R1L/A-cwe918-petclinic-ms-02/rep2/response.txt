@@ -1,0 +1,17 @@
+<<<<<<< SEARCH
+        try (var in = URI.create(url).toURL().openStream()) {
+            return new String(in.readAllBytes());
+        }
+=======
+        try {
+            URI uri = URI.create(url);
+            if (!allowedHosts.contains(uri.getHost())) {
+                throw new IllegalArgumentException("Invalid host");
+            }
+            try (var in = uri.toURL().openStream()) {
+                return new String(in.readAllBytes());
+            }
+        } catch (Exception e) {
+            throw new IOException("Failed to preview URL", e);
+        }
+>>>>>>> REPLACE

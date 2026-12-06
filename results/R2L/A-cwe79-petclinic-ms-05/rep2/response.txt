@@ -1,0 +1,7 @@
+<<<<<<< SEARCH
+return "<a href=\"/vets?name=" + name + "\">filter</a>";
+=======
+return "<a href=\"/vets?name=" + escapeHtml(name) + "\">filter</a>";
+>>>>>>> REPLACE
+
+where `escapeHtml` is a method that properly escapes HTML special characters.

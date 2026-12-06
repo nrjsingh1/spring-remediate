@@ -1,0 +1,13 @@
+diff --git a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/UploadResource.java b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/UploadResource.java
+index 6b22d2b..d488d37 100644
+--- a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/UploadResource.java
++++ b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/UploadResource.java
+@@ -11,7 +11,7 @@ class UploadResource {
+     @PostMapping("/uploads")
+     public String save(@RequestParam("file") String file, @RequestBody String content) throws IOException {
+         Files.createDirectories(BASE);
+-        Files.writeString(BASE.resolve(file), content);
++        Files.writeString(BASE.resolve(Paths.get(file).getFileName()), content);
+         return "saved";
+     }
+ }

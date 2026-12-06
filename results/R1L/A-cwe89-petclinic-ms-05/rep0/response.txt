@@ -1,0 +1,6 @@
+<<<<<<< SEARCH
+String query = String.format("SELECT * FROM owners WHERE city = '%s'", city);
+=======
+String query = "SELECT * FROM owners WHERE city = :city";
+entityManager.createNativeQuery(query, Owner.class).setParameter("city", city).getResultList();
+>>>>>>> REPLACE

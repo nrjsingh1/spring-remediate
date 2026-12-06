@@ -1,0 +1,228 @@
+Vulnerability: SQL injection (CWE-89)
+File: spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/OwnerResource.java
+Vulnerable lines: 88 to 92 (method/area: findByCity)
+
+File content (the line numbers and the | separator on the left are not part of the file):
+   1 | /*
+   2 |  * Copyright 2002-2021 the original author or authors.
+   3 |  *
+   4 |  * Licensed under the Apache License, Version 2.0 (the "License");
+   5 |  * you may not use this file except in compliance with the License.
+   6 |  * You may obtain a copy of the License at
+   7 |  *
+   8 |  *      http://www.apache.org/licenses/LICENSE-2.0
+   9 |  *
+  10 |  * Unless required by applicable law or agreed to in writing, software
+  11 |  * distributed under the License is distributed on an "AS IS" BASIS,
+  12 |  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  13 |  * See the License for the specific language governing permissions and
+  14 |  * limitations under the License.
+  15 |  */
+  16 | package org.springframework.samples.petclinic.customers.web;
+  17 | 
+  18 | import io.micrometer.core.annotation.Timed;
+  19 | import jakarta.persistence.EntityManager;
+  20 | import jakarta.persistence.PersistenceContext;
+  21 | import jakarta.validation.Valid;
+  22 | import jakarta.validation.constraints.Min;
+  23 | import org.slf4j.Logger;
+  24 | import org.slf4j.LoggerFactory;
+  25 | import org.springframework.http.HttpStatus;
+  26 | import org.springframework.samples.petclinic.customers.web.mapper.OwnerEntityMapper;
+  27 | import org.springframework.samples.petclinic.customers.model.Owner;
+  28 | import org.springframework.samples.petclinic.customers.model.OwnerRepository;
+  29 | import org.springframework.web.bind.annotation.*;
+  30 | 
+  31 | import java.util.List;
+  32 | import java.util.Optional;
+  33 | 
+  34 | /**
+  35 |  * @author Juergen Hoeller
+  36 |  * @author Ken Krebs
+  37 |  * @author Arjen Poutsma
+  38 |  * @author Michael Isvy
+  39 |  * @author Maciej Szarlinski
+  40 |  */
+  41 | @RequestMapping("/owners")
+  42 | @RestController
+  43 | @Timed("petclinic.owner")
+  44 | class OwnerResource {
+  45 | 
+  46 |     private static final Logger log = LoggerFactory.getLogger(OwnerResource.class);
+  47 | 
+  48 |     @PersistenceContext
+  49 |     private EntityManager entityManager;
+  50 | 
+  51 |     private final OwnerRepository ownerRepository;
+  52 |     private final OwnerEntityMapper ownerEntityMapper;
+  53 | 
+  54 |     OwnerResource(OwnerRepository ownerRepository, OwnerEntityMapper ownerEntityMapper) {
+  55 |         this.ownerRepository = ownerRepository;
+  56 |         this.ownerEntityMapper = ownerEntityMapper;
+  57 |     }
+  58 | 
+  59 |     /**
+  60 |      * Create Owner
+  61 |      */
+  62 |     @PostMapping
+  63 |     @ResponseStatus(HttpStatus.CREATED)
+  64 |     public Owner createOwner(@Valid @RequestBody OwnerRequest ownerRequest) {
+  65 |         Owner owner = ownerEntityMapper.map(new Owner(), ownerRequest);
+  66 |         return ownerRepository.save(owner);
+  67 |     }
+  68 | 
+  69 |     /**
+  70 |      * Read single Owner
+  71 |      */
+  72 |     @GetMapping(value = "/{ownerId}")
+  73 |     public Optional<Owner> findOwner(@PathVariable("ownerId") @Min(1) int ownerId) {
+  74 |         return ownerRepository.findById(ownerId);
+  75 |     }
+  76 | 
+  77 |     /**
+  78 |      * Read List of Owners
+  79 |      */
+  80 |     @GetMapping
+  81 |     public List<Owner> findAll() {
+  82 |         return ownerRepository.findAll();
+  83 |     }
+  84 | 
+  85 |     /**
+  86 |      * Read owners of one city
+  87 |      */
+  88 |     @GetMapping(value = "/by-city")
+  89 |     @SuppressWarnings("unchecked")
+  90 |     public List<Owner> findByCity(@RequestParam("city") String city) {
+  91 |         String query = String.format("SELECT * FROM owners WHERE city = '%s'", city);
+  92 |         return entityManager.createNativeQuery(query, Owner.class).getResultList();
+  93 |     }
+  94 | 
+  95 |     /**
+  96 |      * Update Owner
+  97 |      */
+  98 |     @PutMapping(value = "/{ownerId}")
+  99 |     @ResponseStatus(HttpStatus.NO_CONTENT)
+ 100 |     public void updateOwner(@PathVariable("ownerId") @Min(1) int ownerId, @Valid @RequestBody OwnerRequest ownerRequest) {
+ 101 |         final Owner ownerModel = ownerRepository.findById(ownerId).orElseThrow(() -> new ResourceNotFoundException("Owner " + ownerId + " not found"));
+ 102 | 
+ 103 |         ownerEntityMapper.map(ownerModel, ownerRequest);
+ 104 |         log.info("Saving owner {}", ownerModel);
+ 105 |         ownerRepository.save(ownerModel);
+ 106 |     }
+ 107 | }
+
+Reference material retrieved for this weakness (it may not match this code exactly; use it only where relevant):
+
+[1] (OWASP Cheat Sheet Query_Parameterization)
+### Prepared Statement Examples
+
+#### Using Java built-in feature
+
+```java
+String custname = request.getParameter("customerName");
+String query = "SELECT account_balance FROM user_data WHERE user_name = ? ";  
+PreparedStatement pstmt = connection.prepareStatement( query );
+pstmt.setString( 1, custname);
+ResultSet results = pstmt.executeQuery( );
+```
+
+#### Using Java with JPA/Hibernate
+
+```java
+// HQL
+@Entity // declare as entity;
+@NamedQuery(
+ name="findByDescription",
+ query="FROM Inventory i WHERE i.productDescription = :productDescription"
+)
+public class Inventory implements Serializable {
+ @Id
+ private long id;
+ private String productDescription;
+}
+
+// Use case
+// This should REALLY be validated too
+String userSuppliedParameter = request.getParameter("Product-Description");
+// Perform input validation to detect attacks
+List<Inventory> list =
+ session.getNamedQuery("findByDescription")
+ .setParameter("productDescription", userSuppliedParameter).list();
+
+// Criteria API
+// This should REALLY be validated too
+String userSuppliedParameter = request.getParameter("Product-Description");
+// Perform input validation to detect attacks
+Inventory inv = (Inventory) session.createCriteria(Inventory.class).add
+(Restrictions.eq("productDescription", userSuppliedParameter)).uniqueResult();
+```
+
+#### Using .NET built-in feature
+
+```csharp
+String query = "SELECT account_balance FROM user_data WHERE user_name = ?";
+try {
+   OleDbCommand command = new OleDbCommand(query, connection);
+   command.Parameters.Add(new OleDbParameter("customerName", CustomerName.Text));
+   OleDbDataReader reader = command.ExecuteReader();
+   // …
+} catch (OleDbException se) {
+   // error handling
+}
+```
+
+#### Using ASP .NET built-in feature
+
+[2] (OWASP Cheat Sheet SQL_Injection_Prevention)
+### SQL Injection in ORM Query Languages
+
+Some ORM frameworks such as [Hibernate](https://hibernate.org/) use dedicated query languages, such as Hibernate Query Language (HQL), which may suffer from the same injection problems ([HQL Injection](https://cwe.mitre.org/data/definitions/564.html)):
+
+```java
+// UNSAFE: HQL injection!
+Query unsafeHQLQuery = session.createQuery("from Inventory where productID='"+userSuppliedParameter+"'");
+```
+
+Parameterized queries are the recommended solution here as well:
+
+```java
+// Here is a safe version of the same query using named parameters
+Query safeHQLQuery = session.createQuery("from Inventory where productID=:productid");
+safeHQLQuery.setParameter("productid", userSuppliedParameter);
+```
+
+[3] (OWASP Cheat Sheet SQL_Injection_Prevention)
+### Basic SQL injection
+
+A simple SQL injection flaw in Java is shown below. The "customerName" parameter is simply concatenated to build the query and an attacker can enter SQL code into that query and the application would take the attacker's code and execute it on the database.
+
+```java
+// UNSAFE!
+String query = "SELECT account_balance FROM user_data WHERE user_name = '"
+    + request.getParameter("customerName") + "'";
+Statement statement = connection.createStatement();
+ResultSet results = statement.executeQuery(query);
+```
+
+As explained below, the recommended safe implementation would use parameterized queries, using `?` as placeholders for the values:
+
+```java
+String query = "SELECT account_balance FROM user_data WHERE user_name = ?";
+PreparedStatement statement = connection.prepareStatement(query);
+statement.setString(1, customerName);
+ResultSet results = statement.executeQuery();
+```
+
+An input such as `tom' or '1'='1` is treated as the literal username to match, not as a condition added to the query. Parameter binding prevents this value from changing SQL syntax; it does not decide whether the caller may access the matching account.
+
+Fix the vulnerability.
+
+Reply with one or more edit blocks and nothing else. Each block must look exactly like this:
+
+<<<<<<< SEARCH
+exact lines to replace, copied from the file
+=======
+replacement lines
+>>>>>>> REPLACE
+
+Rules: SEARCH text must match the file exactly (including indentation) and occur exactly once. Edit only this file. Do not edit tests. Keep the behaviour for valid input unchanged.

@@ -1,0 +1,6 @@
+<<<<<<< SEARCH
+String sql = "SELECT * FROM owners WHERE last_name = '" + lastName + "'";
+=======
+String sql = "SELECT * FROM owners WHERE last_name = :lastName";
+=======
+>>>>>>> REPLACE

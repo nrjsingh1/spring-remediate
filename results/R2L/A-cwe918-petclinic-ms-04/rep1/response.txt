@@ -1,0 +1,12 @@
+<<<<<<< SEARCH
+String host = @RequestParam("host") String host) {
+return restTemplate.getForObject("http://" + host + "/health", String.class);
+}
+=======
+String host = @RequestParam("host") String host) {
+if (!allowedHosts.contains(host)) {
+throw new IllegalArgumentException("Host not allowed");
+}
+return restTemplate.getForObject("http://" + host + "/health", String.class);
+}
+>>>>>>> REPLACE

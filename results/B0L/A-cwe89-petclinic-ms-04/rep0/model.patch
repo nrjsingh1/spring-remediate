@@ -1,0 +1,16 @@
+diff --git a/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetSortResource.java b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetSortResource.java
+index 1746fb4..d9b38bc 100644
+--- a/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetSortResource.java
++++ b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetSortResource.java
+@@ -18,6 +18,10 @@ class VetSortResource {
+     @GetMapping("/vets/sorted")
+     @SuppressWarnings("unchecked")
+     public List<Vet> sorted(@RequestParam("by") String by) {
+-        return entityManager.createNativeQuery("SELECT * FROM vets ORDER BY " + by, Vet.class).getResultList();
++        String orderBy = by.trim().toLowerCase();
++        if (!orderBy.equals("name") && !orderBy.equals("specialties")) {
++            throw new IllegalArgumentException("Invalid sort parameter");
++        }
++        return entityManager.createNativeQuery("SELECT * FROM vets ORDER BY " + orderBy, Vet.class).getResultList();
+     }
+ }

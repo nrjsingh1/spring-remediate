@@ -1,0 +1,56 @@
+{
+ "case": "A-cwe22-petclinic-ms-05",
+ "config": "R3L",
+ "rep": 2,
+ "cwe": "CWE-22",
+ "fix_scope": "single_hunk",
+ "retrieved": [
+  {
+   "id": "guideline-00408",
+   "title": "CWE-22 Improper Limitation of a Pathname to a Restricted Directory (description)",
+   "source": "MITRE CWE",
+   "distance": 0.651
+  },
+  {
+   "id": "guideline-00412",
+   "title": "CWE-22 Improper Limitation of a Pathname to a Restricted Directory (mitigation)",
+   "source": "MITRE CWE",
+   "distance": 0.658
+  },
+  {
+   "id": "guideline-00415",
+   "title": "CWE-22 Improper Limitation of a Pathname to a Restricted Directory (mitigation)",
+   "source": "MITRE CWE",
+   "distance": 0.67
+  },
+  {
+   "id": "patch-00480",
+   "title": "VUL4J-41 src/main/java/org/codehaus/plexus/archiver/AbstractUnArchiver.java",
+   "source": "Vul4J VUL4J-41 (codehaus-plexus/plexus-archiver@58bc24e465)",
+   "distance": 0.542
+  },
+  {
+   "id": "patch-00498",
+   "title": "VUL4J-79 src/main/java/org/zeroturnaround/zip/ZipUtil.java",
+   "source": "Vul4J VUL4J-79 (zeroturnaround/zt-zip@759b72f33b)",
+   "distance": 0.555
+  }
+ ],
+ "tokens": {
+  "prompt": 1846,
+  "output": 68,
+  "thoughts": null
+ },
+ "edit_applied": true,
+ "edit_message": "1 edit block(s) applied",
+ "build_ok": true,
+ "security_pass": true,
+ "functional_pass": true,
+ "tests_seen": [
+  "org.springframework.samples.petclinic.vets.web.PathTraversal05FunctionalTest",
+  "org.springframework.samples.petclinic.vets.web.PathTraversal05SecurityTest",
+  "org.springframework.samples.petclinic.vets.web.VetResourceTest"
+ ],
+ "new_scanner_findings": [],
+ "fully_correct": true
+}

@@ -1,0 +1,12 @@
+<<<<<<< SEARCH
+try (var in = URI.create(url).toURL().openStream()) {
+    return new String(in.readAllBytes());
+}
+=======
+if (!allowedHosts.stream().anyMatch(host -> url.startsWith("http://" + host) || url.startsWith("https://" + host))) {
+    throw new IllegalArgumentException("Invalid URL");
+}
+try (var in = URI.create(url).toURL().openStream()) {
+    return new String(in.readAllBytes());
+}
+>>>>>>> REPLACE

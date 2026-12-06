@@ -1,0 +1,39 @@
+```diff
+<<<<<<< SEARCH
+16 |     @PostMapping("/vets/import")
+17 |     public String importXml(@RequestBody String xml) {
+18 |         try {
+19 |             SAXParserFactory factory = SAXParserFactory.newInstance();
+20 |             StringBuilder text = new StringBuilder();
+21 |             factory.newSAXParser().parse(new InputSource(new StringReader(xml)), new DefaultHandler() {
+22 |                 @Override
+23 |                 public void characters(char[] ch, int start, int length) {
+24 |                     text.append(ch, start, length);
+25 |                 }
+26 |             });
+27 |             return text.toString();
+28 |         } catch (ParserConfigurationException | SAXException | IOException e) {
+29 |             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "invalid xml");
+30 |         }
+31 |     }
+=======
+16 |     @PostMapping("/vets/import")
+17 |     public String importXml(@RequestBody String xml) {
+18 |         try {
+19 |             SAXParserFactory factory = SAXParserFactory.newInstance();
+20 |             factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
+21 |             factory.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
+22 |             StringBuilder text = new StringBuilder();
+23 |             factory.newSAXParser().parse(new InputSource(new StringReader(xml)), new DefaultHandler() {
+24 |                 @Override
+25 |                 public void characters(char[] ch, int start, int length) {
+26 |                     text.append(ch, start, length);
+27 |                 }
+28 |             });
+29 |             return text.toString();
+30 |         } catch (ParserConfigurationException | SAXException | IOException e) {
+31 |             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "invalid xml");
+32 |         }
+33 |     }
+>>>>>>> REPLACE
+```

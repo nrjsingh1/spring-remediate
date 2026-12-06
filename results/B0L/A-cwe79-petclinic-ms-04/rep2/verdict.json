@@ -1,0 +1,20 @@
+{
+ "case": "A-cwe79-petclinic-ms-04",
+ "config": "B0L",
+ "rep": 2,
+ "cwe": "CWE-79",
+ "fix_scope": "single_hunk",
+ "retrieved": [],
+ "tokens": {
+  "prompt": 368,
+  "output": 56,
+  "thoughts": null
+ },
+ "edit_applied": true,
+ "edit_message": "1 edit block(s) applied",
+ "build_ok": false,
+ "security_pass": false,
+ "functional_pass": false,
+ "tests_seen": [],
+ "fully_correct": false
+}

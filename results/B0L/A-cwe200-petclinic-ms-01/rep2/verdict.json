@@ -1,0 +1,25 @@
+{
+ "case": "A-cwe200-petclinic-ms-01",
+ "config": "B0L",
+ "rep": 2,
+ "cwe": "CWE-200",
+ "fix_scope": "single_hunk",
+ "retrieved": [],
+ "tokens": {
+  "prompt": 357,
+  "output": 41,
+  "thoughts": null
+ },
+ "edit_applied": true,
+ "edit_message": "1 edit block(s) applied",
+ "build_ok": true,
+ "security_pass": true,
+ "functional_pass": true,
+ "tests_seen": [
+  "org.springframework.samples.petclinic.customers.web.Actuator01FunctionalTest",
+  "org.springframework.samples.petclinic.customers.web.Actuator01SecurityTest",
+  "org.springframework.samples.petclinic.customers.web.PetResourceTest"
+ ],
+ "new_scanner_findings": [],
+ "fully_correct": true
+}

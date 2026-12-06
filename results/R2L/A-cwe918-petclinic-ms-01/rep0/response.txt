@@ -1,0 +1,10 @@
+<<<<<<< SEARCH
+        return restTemplate.getForObject(url, String.class);
+=======
+        String host = new URL(url).getHost();
+        if (allowedHosts.contains(host)) {
+            return restTemplate.getForObject(url, String.class);
+        } else {
+            throw new SecurityException("Request to disallowed host: " + host);
+        }
+>>>>>>> REPLACE

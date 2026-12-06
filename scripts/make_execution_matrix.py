@@ -19,6 +19,8 @@ for c, m, ret, note in (("D1", "cheap", "none", "LLM per file"), ("D2", "cheap",
 for c, m, ret, cap, note in (("B0", "cheap", "none", "1", "true location given"), ("R1", "cheap", "guidelines", "1", "up to 3 guideline chunks"), ("R2", "cheap", "real patches", "1", "up to 2 diffs"), ("R3", "cheap", "both", "1", "up to 3 + 2 chunks"),
                               ("R3F", "cheap", "both", "up to 3 (feedback)", "held-out only; one run = one episode"), ("B0S", "strong", "none", "1", "held-out only"), ("R3S", "strong", "both", "1", "held-out only")):
     add(c, f"results/{c}", "*/rep*/verdict.json", m, ret, cap, note)
+for c, ret in (("B0L", "none"), ("R1L", "guidelines"), ("R2L", "real patches"), ("R3L", "both")):
+    add(c, f"results/{c}", "*/rep*/verdict.json", "local 7B", ret, "1", "held-out; pre-registered" + ("; plus 2 dev pilot runs" if c == "B0L" else ""))
 for d, r, rep, note in (("E2E_D3_R3", "D3 then R3", "cheap", "label-assisted routing"), ("E2E_D0_B0", "D0 then B0", "cheap", "label-assisted routing"), ("E2E_D3_B0", "D3 then B0", "cheap", "run after the audit; same D3 findings")):
     add(r, f"results/{d}", "*/rep*/e2e.json", rep, {"E2E_D3_R3": "D3: guidelines (detection); R3: both (repair)", "E2E_D0_B0": "none", "E2E_D3_B0": "D3: guidelines (detection); none in repair"}[d], "1", note)
 for c, m, ret, note in (("B1", "none", "none", "rule-based, 10 cases, one run"), ("BB0", "cheap", "none", "Track B, LLM edit of pom.xml"), ("BR1", "cheap", "dependency docs (3 chunks)", "Track B, chosen after BB0 failures")):

@@ -1,0 +1,7 @@
+<<<<<<< SEARCH
+String owner = ownerRepository.findById(ownerId).orElseThrow();
+return "<div class=\"owner\"><h2>" + owner.getFirstName() + " " + owner.getLastName() + "</h2></div>";
+=======
+String owner = ownerRepository.findById(ownerId).orElseThrow();
+return "<div class=\"owner\"><h2>" + HtmlUtils.htmlEscape(owner.getFirstName() + " " + owner.getLastName()) + "</h2></div>";
+>>>>>>> REPLACE

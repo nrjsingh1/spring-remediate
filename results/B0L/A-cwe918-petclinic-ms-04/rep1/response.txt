@@ -1,0 +1,16 @@
+```java
+<<<<<<< SEARCH
+@GetMapping("/status")
+public String status(@RequestParam("host") String host) {
+    return restTemplate.getForObject("http://" + host + "/health", String.class);
+}
+=======
+@GetMapping("/status")
+public String status(@RequestParam("host") String host) {
+    if (!allowedHosts.contains(host)) {
+        throw new IllegalArgumentException("Host not allowed");
+    }
+    return restTemplate.getForObject("http://" + host + "/health", String.class);
+}
+>>>>>>> REPLACE
+```

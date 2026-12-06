@@ -1,0 +1,17 @@
+<<<<<<< SEARCH
+factory.newSAXParser().parse(new InputSource(new StringReader(xml)), new DefaultHandler() {
+=======
+factory.newSAXParser().parse(new InputSource(new StringReader(xml)), new DefaultHandler() {
+    @Override
+    public void setEntityResolver(org.xml.sax.EntityResolver resolver) {
+        throw new SAXException("External entity resolution is not allowed.");
+    }
+    @Override
+    public void setDTDHandler(org.xml.sax.DTDHandler handler) {
+        throw new SAXException("DTD handling is not allowed.");
+    }
+    @Override
+    public void setErrorHandler(org.xml.sax.ErrorHandler handler) {
+        throw new SAXException("Error handling is not allowed.");
+    }
+>>>>>>> REPLACE

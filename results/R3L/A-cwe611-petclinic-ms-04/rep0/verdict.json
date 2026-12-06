@@ -1,0 +1,47 @@
+{
+ "case": "A-cwe611-petclinic-ms-04",
+ "config": "R3L",
+ "rep": 0,
+ "cwe": "CWE-611",
+ "fix_scope": "single_hunk",
+ "retrieved": [
+  {
+   "id": "guideline-00292",
+   "title": "XML External Entity Prevention / Secure configuration by API",
+   "source": "OWASP Cheat Sheet XML_External_Entity_Prevention",
+   "distance": 0.416
+  },
+  {
+   "id": "guideline-00291",
+   "title": "XML External Entity Prevention / Secure configuration by API",
+   "source": "OWASP Cheat Sheet XML_External_Entity_Prevention",
+   "distance": 0.424
+  },
+  {
+   "id": "guideline-00297",
+   "title": "XML External Entity Prevention / Parsers that wrap a JAXP parser",
+   "source": "OWASP Cheat Sheet XML_External_Entity_Prevention",
+   "distance": 0.434
+  },
+  {
+   "id": "patch-00482",
+   "title": "VUL4J-47 src/main/java/com/fasterxml/jackson/dataformat/xml/XmlFactory.java",
+   "source": "Vul4J VUL4J-47 (FasterXML/jackson-dataformat-xml@eeff2c312e)",
+   "distance": 0.344
+  },
+  {
+   "id": "patch-00492",
+   "title": "VUL4J-64 main/src/com/google/refine/importers/XmlImporter.java",
+   "source": "Vul4J VUL4J-64 (OpenRefine/OpenRefine@6a0d7d56e4)",
+   "distance": 0.406
+  }
+ ],
+ "tokens": {
+  "prompt": 2079,
+  "output": 330,
+  "thoughts": null
+ },
+ "edit_applied": false,
+ "edit_message": "SEARCH text occurs 0 times",
+ "fully_correct": false
+}

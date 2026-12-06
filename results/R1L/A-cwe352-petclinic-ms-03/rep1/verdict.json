@@ -1,0 +1,35 @@
+{
+ "case": "A-cwe352-petclinic-ms-03",
+ "config": "R1L",
+ "rep": 1,
+ "cwe": "CWE-352",
+ "fix_scope": "single_hunk",
+ "retrieved": [
+  {
+   "id": "guideline-00320",
+   "title": "security csrf",
+   "source": "Spring docs security_csrf.adoc",
+   "distance": 0.435
+  },
+  {
+   "id": "guideline-00337",
+   "title": "security csrf / Multipart (file upload)",
+   "source": "Spring docs security_csrf.adoc",
+   "distance": 0.44
+  },
+  {
+   "id": "guideline-00341",
+   "title": "security csrf / HiddenHttpMethodFilter",
+   "source": "Spring docs security_csrf.adoc",
+   "distance": 0.451
+  }
+ ],
+ "tokens": {
+  "prompt": 1093,
+  "output": 77,
+  "thoughts": null
+ },
+ "edit_applied": false,
+ "edit_message": "SEARCH text occurs 0 times",
+ "fully_correct": false
+}

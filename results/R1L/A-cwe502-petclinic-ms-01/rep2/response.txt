@@ -1,0 +1,20 @@
+<<<<<<< SEARCH
+try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(data))) {
+    PetNote note = (PetNote) in.readObject();
+    return note.name;
+}
+=======
+try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(data))) {
+    in.setObjectInputFilter(new ObjectInputFilter() {
+        @Override
+        public Status checkInput(FilterInfo filterInfo) throws InvalidClassException {
+            if (filterInfo.serialClass() == PetNote.class) {
+                return Status.UNDECIDED;
+            }
+            return Status.REJECTED;
+        }
+    });
+    PetNote note = (PetNote) in.readObject();
+    return note.name;
+}
+>>>>>>> REPLACE

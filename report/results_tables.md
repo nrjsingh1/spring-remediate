@@ -112,6 +112,19 @@ pass@1 = first repeat; pass@3 = any of three repeats, n.e. (not evaluated) when 
 
 
 
+# B0L on dev
+
+| Group | Cases | Runs | Fully correct (mean) | pass@1 | pass@3 | Edit not applied | Build fail | Security fail | Functional fail |
+|---|---|---|---|---|---|---|---|---|---|
+| all | 2 | 2 | 0.00 | 0.00 | n.e. | 1 | 0 | 1 | 0 |
+| CWE-22 | 1 | 1 | 0.00 | 0.00 | n.e. | 1 | 0 | 0 | 0 |
+| CWE-89 | 1 | 1 | 0.00 | 0.00 | n.e. | 0 | 0 | 1 | 0 |
+
+pass@1 = first repeat; pass@3 = any of three repeats, n.e. (not evaluated) when fewer than three repeats exist. For R3F each repeat is one feedback episode of up to three attempts, so its pass@3 is any of three episodes.
+
+
+
+
 ## Paired comparisons on dev
 
 - B0 vs R1 on dev: 12 cases | mean B0 0.86, R1 0.94 | diff -0.08, 95% CI [-0.31, +0.08] | discordant: only B0 0, only R1 2, McNemar exact p = 0.500
@@ -231,6 +244,70 @@ pass@1 = first repeat; pass@3 = any of three repeats, n.e. (not evaluated) when 
 
 pass@1 = first repeat; pass@3 = any of three repeats, n.e. (not evaluated) when fewer than three repeats exist. For R3F each repeat is one feedback episode of up to three attempts, so its pass@3 is any of three episodes.
 
+# B0L on heldout
+
+| Group | Cases | Runs | Fully correct (mean) | pass@1 | pass@3 | Edit not applied | Build fail | Security fail | Functional fail |
+|---|---|---|---|---|---|---|---|---|---|
+| all | 28 | 84 | 0.33 | 0.32 | 0.57 | 22 | 21 | 4 | 9 |
+| CWE-200 | 3 | 9 | 0.56 | 0.33 | 1.00 | 4 | 0 | 0 | 0 |
+| CWE-22 | 3 | 9 | 0.67 | 1.00 | 1.00 | 1 | 1 | 1 | 0 |
+| CWE-352 | 3 | 9 | 0.56 | 0.33 | 0.67 | 1 | 1 | 2 | 0 |
+| CWE-502 | 3 | 9 | 0.11 | 0.00 | 0.33 | 7 | 1 | 0 | 0 |
+| CWE-611 | 4 | 12 | 0.33 | 0.25 | 0.50 | 2 | 6 | 0 | 0 |
+| CWE-79 | 4 | 12 | 0.00 | 0.00 | 0.00 | 1 | 10 | 1 | 0 |
+| CWE-89 | 4 | 12 | 0.33 | 0.25 | 0.75 | 3 | 2 | 0 | 3 |
+| CWE-918 | 4 | 12 | 0.25 | 0.50 | 0.50 | 3 | 0 | 0 | 6 |
+
+pass@1 = first repeat; pass@3 = any of three repeats, n.e. (not evaluated) when fewer than three repeats exist. For R3F each repeat is one feedback episode of up to three attempts, so its pass@3 is any of three episodes.
+
+# R1L on heldout
+
+| Group | Cases | Runs | Fully correct (mean) | pass@1 | pass@3 | Edit not applied | Build fail | Security fail | Functional fail |
+|---|---|---|---|---|---|---|---|---|---|
+| all | 28 | 84 | 0.24 | 0.29 | 0.43 | 22 | 29 | 7 | 6 |
+| CWE-200 | 3 | 9 | 0.44 | 0.33 | 0.67 | 5 | 0 | 0 | 0 |
+| CWE-22 | 3 | 9 | 0.67 | 0.67 | 1.00 | 0 | 1 | 2 | 0 |
+| CWE-352 | 3 | 9 | 0.33 | 0.67 | 0.67 | 3 | 1 | 2 | 0 |
+| CWE-502 | 3 | 9 | 0.11 | 0.00 | 0.33 | 3 | 3 | 2 | 0 |
+| CWE-611 | 4 | 12 | 0.08 | 0.25 | 0.25 | 3 | 8 | 0 | 0 |
+| CWE-79 | 4 | 12 | 0.00 | 0.00 | 0.00 | 2 | 10 | 0 | 0 |
+| CWE-89 | 4 | 12 | 0.08 | 0.00 | 0.25 | 2 | 5 | 0 | 4 |
+| CWE-918 | 4 | 12 | 0.33 | 0.50 | 0.50 | 4 | 1 | 1 | 2 |
+
+pass@1 = first repeat; pass@3 = any of three repeats, n.e. (not evaluated) when fewer than three repeats exist. For R3F each repeat is one feedback episode of up to three attempts, so its pass@3 is any of three episodes.
+
+# R2L on heldout
+
+| Group | Cases | Runs | Fully correct (mean) | pass@1 | pass@3 | Edit not applied | Build fail | Security fail | Functional fail |
+|---|---|---|---|---|---|---|---|---|---|
+| all | 28 | 84 | 0.31 | 0.21 | 0.57 | 17 | 32 | 2 | 7 |
+| CWE-200 | 3 | 9 | 0.56 | 0.33 | 1.00 | 4 | 0 | 0 | 0 |
+| CWE-22 | 3 | 9 | 0.78 | 0.33 | 1.00 | 1 | 1 | 0 | 0 |
+| CWE-352 | 3 | 9 | 0.11 | 0.00 | 0.33 | 0 | 7 | 1 | 0 |
+| CWE-502 | 3 | 9 | 0.00 | 0.00 | 0.00 | 1 | 7 | 0 | 1 |
+| CWE-611 | 4 | 12 | 0.42 | 0.25 | 0.75 | 2 | 5 | 0 | 0 |
+| CWE-79 | 4 | 12 | 0.08 | 0.25 | 0.25 | 2 | 9 | 0 | 0 |
+| CWE-89 | 4 | 12 | 0.33 | 0.25 | 0.75 | 3 | 2 | 0 | 3 |
+| CWE-918 | 4 | 12 | 0.25 | 0.25 | 0.50 | 4 | 1 | 1 | 3 |
+
+pass@1 = first repeat; pass@3 = any of three repeats, n.e. (not evaluated) when fewer than three repeats exist. For R3F each repeat is one feedback episode of up to three attempts, so its pass@3 is any of three episodes.
+
+# R3L on heldout
+
+| Group | Cases | Runs | Fully correct (mean) | pass@1 | pass@3 | Edit not applied | Build fail | Security fail | Functional fail |
+|---|---|---|---|---|---|---|---|---|---|
+| all | 28 | 84 | 0.24 | 0.14 | 0.43 | 17 | 36 | 4 | 7 |
+| CWE-200 | 3 | 9 | 0.67 | 0.33 | 1.00 | 3 | 0 | 0 | 0 |
+| CWE-22 | 3 | 9 | 0.56 | 0.33 | 1.00 | 0 | 3 | 1 | 0 |
+| CWE-352 | 3 | 9 | 0.22 | 0.33 | 0.33 | 3 | 2 | 2 | 0 |
+| CWE-502 | 3 | 9 | 0.00 | 0.00 | 0.00 | 3 | 6 | 0 | 0 |
+| CWE-611 | 4 | 12 | 0.17 | 0.00 | 0.25 | 3 | 7 | 0 | 0 |
+| CWE-79 | 4 | 12 | 0.08 | 0.00 | 0.25 | 0 | 11 | 0 | 0 |
+| CWE-89 | 4 | 12 | 0.08 | 0.00 | 0.25 | 2 | 5 | 0 | 4 |
+| CWE-918 | 4 | 12 | 0.25 | 0.25 | 0.50 | 3 | 2 | 1 | 3 |
+
+pass@1 = first repeat; pass@3 = any of three repeats, n.e. (not evaluated) when fewer than three repeats exist. For R3F each repeat is one feedback episode of up to three attempts, so its pass@3 is any of three episodes.
+
 ## Paired comparisons on heldout
 
 - B0 vs R1 on heldout: 28 cases | mean B0 0.77, R1 0.86 | diff -0.08, 95% CI [-0.24, +0.07] | discordant: only B0 2, only R1 4, McNemar exact p = 0.688
@@ -244,6 +321,10 @@ pass@1 = first repeat; pass@3 = any of three repeats, n.e. (not evaluated) when 
 - R3 vs R3S on heldout: 28 cases | mean R3 0.88, R3S 0.96 | diff -0.08, 95% CI [-0.18, -0.01] | discordant: only R3 0, only R3S 2, McNemar exact p = 0.500
 - B0S vs R3S on heldout: 28 cases | mean B0S 0.96, R3S 0.96 | diff +0.00, 95% CI [+0.00, +0.00] | discordant: only B0S 0, only R3S 0, McNemar exact p = 1.000
 - R3F vs R3S on heldout: 28 cases | mean R3F 0.96, R3S 0.96 | diff +0.00, 95% CI [+0.00, +0.00] | discordant: only R3F 0, only R3S 0, McNemar exact p = 1.000
+- B0L vs R3L on heldout: 28 cases | mean B0L 0.33, R3L 0.24 | diff +0.10, 95% CI [-0.02, +0.23] | discordant: only B0L 4, only R3L 2, McNemar exact p = 0.688
+- B0L vs R1L on heldout: 28 cases | mean B0L 0.33, R1L 0.24 | diff +0.10, 95% CI [+0.01, +0.20] | discordant: only B0L 3, only R1L 0, McNemar exact p = 0.250
+- B0L vs R2L on heldout: 28 cases | mean B0L 0.33, R2L 0.31 | diff +0.02, 95% CI [-0.07, +0.12] | discordant: only B0L 2, only R2L 2, McNemar exact p = 1.000
+- R1L vs R3L on heldout: 28 cases | mean R1L 0.24, R3L 0.24 | diff +0.00, 95% CI [-0.07, +0.07] | discordant: only R1L 1, only R3L 2, McNemar exact p = 1.000
 
 # End to end: D0 then B0
 

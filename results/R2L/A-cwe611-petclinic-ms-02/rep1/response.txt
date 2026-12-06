@@ -1,0 +1,8 @@
+<<<<<<< SEARCH
+SAXParserFactory factory = SAXParserFactory.newInstance();
+=======
+SAXParserFactory factory = SAXParserFactory.newInstance();
+factory.setFeature("http://xml.org/sax/features/external-general-entities", false);
+factory.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
+factory.setFeature("http://apache.org/xml/features/nonvalidating/load-external-dtd", false);
+>>>>>>> REPLACE

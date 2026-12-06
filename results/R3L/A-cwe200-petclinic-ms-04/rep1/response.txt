@@ -1,0 +1,5 @@
+<<<<<<< SEARCH
+       show-details: always
+=======
+       show-details: never
+>>>>>>> REPLACE

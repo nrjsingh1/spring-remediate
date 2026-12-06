@@ -1,0 +1,14 @@
+```diff
+<<<<<<< SEARCH
+17 |         XMLInputFactory factory = XMLInputFactory.newFactory();
+18 |         XMLStreamReader reader = factory.createXMLStreamReader(new StringReader(xml));
+=======
+17 |         XMLInputFactory factory = XMLInputFactory.newFactory();
+18 |         factory.setProperty(XMLInputFactory.SUPPORT_DTD, false);
+19 |         factory.setProperty(XMLInputFactory.IS_SUPPORTING_EXTERNAL_ENTITIES, false);
+20 |         factory.setXMLResolver((publicId, systemId, baseURI, namespace) -> {
+21 |             throw new XMLStreamException("External references are not allowed");
+22 |         });
+23 |         XMLStreamReader reader = factory.createXMLStreamReader(new StringReader(xml));
+>>>>>>> REPLACE
+```

@@ -1,0 +1,24 @@
+```diff
+<<<<<<< SEARCH
+10 |     @PostMapping("/notes/import")
+11 |     public String importNote(@RequestBody byte[] data) {
+12 |         try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(data))) {
+13 |             PetNote note = (PetNote) in.readObject();
+14 |             return note.name;
+15 |         } catch (IOException | ClassNotFoundException e) {
+16 |             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "invalid note");
+17 |         }
+18 |     }
+=======
+10 |     @PostMapping("/notes/import")
+11 |     public String importNote(@RequestBody byte[] data) {
+12 |         try {
+13 |             // Use a safe deserialization library like NibbleSec
+14 |             PetNote note = (PetNote) new SafeObjectInputStream(new ByteArrayInputStream(data)).readObject();
+15 |             return note.name;
+16 |         } catch (IOException | ClassNotFoundException e) {
+17 |             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "invalid note");
+18 |         }
+19 |     }
+>>>>>>> REPLACE
+```

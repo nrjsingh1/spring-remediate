@@ -1,0 +1,16 @@
+diff --git a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/PetSearchResource.java b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/PetSearchResource.java
+index 802b5f7..2ee462e 100644
+--- a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/PetSearchResource.java
++++ b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/PetSearchResource.java
+@@ -18,7 +18,10 @@ class PetSearchResource {
+ 
+     @GetMapping("/pets/search")
+     public List<String> searchPetNames(@RequestParam("name") String name) {
+-        String sql = "SELECT name FROM pets WHERE name = '" + name + "'";
++        String sql = "SELECT name FROM pets WHERE name = ?";
++        PreparedStatement statement = jdbcTemplate.getConnection().prepareStatement(sql);
++        statement.setString(1, name);
++        return statement.executeQuery().fetchList(String.class);
+         return jdbcTemplate.queryForList(sql, String.class);
+     }
+ }

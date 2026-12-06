@@ -1,0 +1,13 @@
+diff --git a/spring-petclinic-customers-service/src/main/resources/application.yml b/spring-petclinic-customers-service/src/main/resources/application.yml
+index a88c14d..cb0daf6 100644
+--- a/spring-petclinic-customers-service/src/main/resources/application.yml
++++ b/spring-petclinic-customers-service/src/main/resources/application.yml
+@@ -7,7 +7,7 @@ management:
+   endpoints:
+     web:
+       exposure:
+-        include: "*"
++        include: "health"
+ 
+ 
+ ---

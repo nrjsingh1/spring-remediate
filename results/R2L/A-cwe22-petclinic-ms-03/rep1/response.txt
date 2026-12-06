@@ -1,0 +1,11 @@
+```java
+<<<<<<< SEARCH
+return ResponseEntity.ok(new FileSystemResource(BASE.resolve(path)));
+=======
+Path resolvedPath = BASE.resolve(path).normalize();
+if (!resolvedPath.startsWith(BASE)) {
+    throw new IllegalArgumentException("Invalid path");
+}
+return ResponseEntity.ok(new FileSystemResource(resolvedPath));
+>>>>>>> REPLACE
+```

@@ -1,0 +1,5 @@
+<<<<<<< SEARCH
+String name = name;
+=======
+String name = HtmlUtils.htmlEscape(name);
+>>>>>>> REPLACE

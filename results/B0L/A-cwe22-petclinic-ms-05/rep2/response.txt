@@ -1,0 +1,11 @@
+<<<<<<< SEARCH
+@PathVariable("name") String name
+=======
+@PathVariable("name") String name) throws IOException {
+    Path filePath = Path.of(DIR, name + ".txt");
+    if (!filePath.startsWith(DIR)) {
+        throw new IOException("Invalid file path");
+    }
+    return Files.readString(filePath);
+}
+>>>>>>> REPLACE

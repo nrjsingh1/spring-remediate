@@ -1,0 +1,20 @@
+<<<<<<< SEARCH
+@Value("${proxy.allowed-hosts:api.example.org}")
+private List<String> allowedHosts;
+
+@GetMapping("/status")
+public String status(@RequestParam("host") String host) {
+    return restTemplate.getForObject("http://" + host + "/health", String.class);
+}
+=======
+@Value("${proxy.allowed-hosts:api.example.org}")
+private List<String> allowedHosts;
+
+@GetMapping("/status")
+public String status(@RequestParam("host") String host) {
+    if (!allowedHosts.contains(host)) {
+        throw new IllegalArgumentException("Host not allowed");
+    }
+    return restTemplate.getForObject("http://" + host + "/health", String.class);
+}
+>>>>>>> REPLACE

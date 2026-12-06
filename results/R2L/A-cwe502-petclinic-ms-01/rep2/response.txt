@@ -1,0 +1,13 @@
+<<<<<<< SEARCH
+            PetNote note = (PetNote) in.readObject();
+=======
+            try {
+                ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(data));
+                in.useCaches(false);
+                in.disableAutoActivation();
+                in.setObjectInputFilter(ObjectInputFilter.Config.createFilter("java.base/java.lang.String"));
+                PetNote note = (PetNote) in.readObject();
+            } catch (InvalidClassException e) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "invalid note class");
+            }
+>>>>>>> REPLACE

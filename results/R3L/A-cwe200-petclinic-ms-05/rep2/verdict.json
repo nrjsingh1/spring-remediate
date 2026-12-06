@@ -1,0 +1,41 @@
+{
+ "case": "A-cwe200-petclinic-ms-05",
+ "config": "R3L",
+ "rep": 2,
+ "cwe": "CWE-200",
+ "fix_scope": "single_hunk",
+ "retrieved": [
+  {
+   "id": "guideline-00393",
+   "title": "boot actuator endpoints / Auto-configured InfoContributors",
+   "source": "Spring docs boot_actuator_endpoints.adoc",
+   "distance": 0.36
+  },
+  {
+   "id": "guideline-00343",
+   "title": "boot actuator endpoints",
+   "source": "Spring docs boot_actuator_endpoints.adoc",
+   "distance": 0.366
+  },
+  {
+   "id": "guideline-00392",
+   "title": "boot actuator endpoints / Application Information",
+   "source": "Spring docs boot_actuator_endpoints.adoc",
+   "distance": 0.385
+  },
+  {
+   "id": "patch-00479",
+   "title": "VUL4J-39 server/src/main/java/org/cloudfoundry/identity/uaa/authentication/UaaAuthenticationDetails.java",
+   "source": "Vul4J VUL4J-39 (cloudfoundry/uaa@a61bfabbad)",
+   "distance": 0.634
+  }
+ ],
+ "tokens": {
+  "prompt": 1618,
+  "output": 35,
+  "thoughts": null
+ },
+ "edit_applied": false,
+ "edit_message": "SEARCH text occurs 0 times",
+ "fully_correct": false
+}

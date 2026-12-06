@@ -1,0 +1,43 @@
+Vulnerability: XML external entity (CWE-611)
+File: spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/XmlFormResource.java
+Vulnerable lines: 16 to 21 (method/area: parse)
+
+File content (the line numbers and the | separator on the left are not part of the file):
+   1 | package org.springframework.samples.petclinic.vets.web;
+   2 | 
+   3 | import org.springframework.http.HttpStatus;
+   4 | import org.springframework.web.server.ResponseStatusException;
+   5 | import org.springframework.web.bind.annotation.*;
+   6 | import org.w3c.dom.Document;
+   7 | import org.xml.sax.InputSource;
+   8 | import org.xml.sax.SAXException;
+   9 | import javax.xml.parsers.DocumentBuilderFactory;
+  10 | import javax.xml.parsers.ParserConfigurationException;
+  11 | import java.io.IOException;
+  12 | import java.io.StringReader;
+  13 | 
+  14 | @RestController
+  15 | class XmlFormResource {
+  16 |     @PostMapping("/vets/xml-form")
+  17 |     public String parse(@RequestParam("xml") String xml) {
+  18 |         try {
+  19 |             DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+  20 |             Document doc = factory.newDocumentBuilder().parse(new InputSource(new StringReader(xml)));
+  21 |             return doc.getDocumentElement().getTextContent();
+  22 |         } catch (ParserConfigurationException | SAXException | IOException e) {
+  23 |             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "invalid xml");
+  24 |         }
+  25 |     }
+  26 | }
+
+Fix the vulnerability.
+
+Reply with one or more edit blocks and nothing else. Each block must look exactly like this:
+
+<<<<<<< SEARCH
+exact lines to replace, copied from the file
+=======
+replacement lines
+>>>>>>> REPLACE
+
+Rules: SEARCH text must match the file exactly (including indentation) and occur exactly once. Edit only this file. Do not edit tests. Keep the behaviour for valid input unchanged.

@@ -1,0 +1,11 @@
+```java
+<<<<<<< SEARCH
+Files.writeString(BASE.resolve(file), content);
+=======
+Path resolvedPath = BASE.resolve(file);
+if (!resolvedPath.normalize().startsWith(BASE)) {
+    throw new IOException("Invalid file path");
+}
+Files.writeString(resolvedPath, content);
+>>>>>>> REPLACE
+```

@@ -1,0 +1,20 @@
+<<<<<<< SEARCH
+@Value("${proxy.allowed-hosts:api.example.org}")
+private List<String> allowedHosts;
+
+@GetMapping("/fetch")
+public String fetch(@RequestParam("url") String url) {
+    return restTemplate.getForObject(url, String.class);
+}
+=======
+@Value("${proxy.allowed-hosts:api.example.org}")
+private List<String> allowedHosts;
+
+@GetMapping("/fetch")
+public String fetch(@RequestParam("url") String url) {
+    if (!allowedHosts.stream().anyMatch(host -> url.startsWith("http://" + host) || url.startsWith("https://" + host))) {
+        throw new IllegalArgumentException("URL is not allowed");
+    }
+    return restTemplate.getForObject(url, String.class);
+}
+>>>>>>> REPLACE

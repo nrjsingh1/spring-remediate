@@ -1,0 +1,14 @@
+diff --git a/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/VisitSearchResource.java b/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/VisitSearchResource.java
+index d688d31..f9d7e89 100644
+--- a/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/VisitSearchResource.java
++++ b/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/VisitSearchResource.java
+@@ -17,7 +17,8 @@ class VisitSearchResource {
+ 
+     @GetMapping("/visits/search")
+     public List<Visit> search(@RequestParam("description") String description) {
+-        String jpql = "SELECT v FROM Visit v WHERE v.description = '" + description + "'";
++        String jpql = "SELECT v FROM Visit v WHERE v.description = :description";
++        entityManager.createQuery(jpql, Visit.class).setParameter("description", description).getResultList();
+         return entityManager.createQuery(jpql, Visit.class).getResultList();
+     }
+ }

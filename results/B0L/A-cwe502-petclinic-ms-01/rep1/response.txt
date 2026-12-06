@@ -1,0 +1,14 @@
+```java
+<<<<<<< SEARCH
+try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(data))) {
+    PetNote note = (PetNote) in.readObject();
+    return note.name;
+}
+=======
+byte[] deserializedData = Base64.getDecoder().decode(data);
+try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(deserializedData))) {
+    PetNote note = (PetNote) in.readObject();
+    return note.name;
+}
+>>>>>>> REPLACE
+```

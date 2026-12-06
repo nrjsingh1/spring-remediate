@@ -1,0 +1,9 @@
+<<<<<<< SEARCH
+HttpRequest request = HttpRequest.newBuilder(URI.create(target)).POST(HttpRequest.BodyPublishers.noBody()).build();
+=======
+HttpRequest request = HttpRequest.newBuilder()
+    .uri(URI.create(target))
+    .header("X-Forwarded-Host", "api.example.org")
+    .POST(HttpRequest.BodyPublishers.noBody())
+    .build();
+>>>>>>> REPLACE

@@ -1,0 +1,6 @@
+<<<<<<< SEARCH
+String jpql = "SELECT v FROM Visit v WHERE v.description = '" + description + "'";
+=======
+String jpql = "SELECT v FROM Visit v WHERE v.description = :description";
+entityManager.createQuery(jpql, Visit.class).setParameter("description", description).getResultList();
+>>>>>>> REPLACE

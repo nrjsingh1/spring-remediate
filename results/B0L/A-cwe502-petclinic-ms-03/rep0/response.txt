@@ -1,0 +1,5 @@
+<<<<<<< SEARCH
+15 | Object data = new Yaml(new Constructor(Object.class, options)).load(body);
+=======
+15 | Object data = new Yaml(new Constructor(Object.class, options)).load(body, Object.class);
+>>>>>>> REPLACE

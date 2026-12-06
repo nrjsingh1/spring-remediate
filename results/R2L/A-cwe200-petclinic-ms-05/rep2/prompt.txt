@@ -1,0 +1,78 @@
+Vulnerability: Information exposure (actuator) (CWE-200)
+File: spring-petclinic-vets-service/src/main/resources/application.yml
+Vulnerable lines: 6 to 13 (method/area: management configuration)
+
+File content (the line numbers and the | separator on the left are not part of the file):
+   1 | spring:
+   2 |   application:
+   3 |     name: vets-service
+   4 |   config:
+   5 |     import: optional:configserver:${CONFIG_SERVER_URL:http://localhost:8888/}
+   6 | management:
+   7 |   endpoints:
+   8 |     web:
+   9 |       exposure:
+  10 |         include: health,info,env
+  11 |   endpoint:
+  12 |     env:
+  13 |       show-values: ALWAYS
+  14 |   cache:
+  15 |     cache-names: vets
+  16 |   profiles:
+  17 |     active: production
+  18 | 
+  19 | ---
+  20 | spring:
+  21 |   config:
+  22 |     activate:
+  23 |       on-profile: docker
+  24 |     import: configserver:http://config-server:8888
+
+Reference material retrieved for this weakness (it may not match this code exactly; use it only where relevant):
+
+[1] (Vul4J VUL4J-39 (cloudfoundry/uaa@a61bfabbad))
+Real security fix (CWE-200, CVE-2018-1192, cloudfoundry/uaa commit a61bfabbad), file server/src/main/java/org/cloudfoundry/identity/uaa/authentication/UaaAuthenticationDetails.java:
+@@ -12,14 +12,14 @@
+  *******************************************************************************/
+ package org.cloudfoundry.identity.uaa.authentication;
+ 
++import javax.servlet.http.HttpServletRequest;
++import java.io.Serializable;
++
+ import com.fasterxml.jackson.annotation.JsonProperty;
+ import org.bouncycastle.util.encoders.Base64;
+ import org.springframework.security.web.authentication.WebAuthenticationDetails;
+ import org.springframework.util.StringUtils;
+ 
+-import javax.servlet.http.HttpServletRequest;
+-import java.io.Serializable;
+-
+ /**
+  * Contains additional information about the authentication request which may be
+  * of use in auditing etc.
+@@ -113,12 +113,6 @@ public String toString() {
+             }
+             sb.append("clientId=").append(clientId);
+         }
+-        if (sessionId != null) {
+-            if (sb.length() > 0) {
+-                sb.append(", ");
+-            }
+-            sb.append("sessionId=").append(sessionId);
+-        }
+         return sb.toString();
+     }
+ 
+
+
+Fix the vulnerability.
+
+Reply with one or more edit blocks and nothing else. Each block must look exactly like this:
+
+<<<<<<< SEARCH
+exact lines to replace, copied from the file
+=======
+replacement lines
+>>>>>>> REPLACE
+
+Rules: SEARCH text must match the file exactly (including indentation) and occur exactly once. Edit only this file. Do not edit tests. Keep the behaviour for valid input unchanged.

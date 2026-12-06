@@ -1,0 +1,5 @@
+<<<<<<< SEARCH
+return "<a href=\"/vets?name=" + name + "\">filter</a>";
+=======
+return "<a href=\"/vets?name=" + HtmlUtils.htmlEscape(name) + "\">filter</a>";
+>>>>>>> REPLACE

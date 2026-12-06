@@ -1,0 +1,7 @@
+<<<<<<< SEARCH
+options.setTagInspector(tag -> true);
+Object data = new Yaml(new Constructor(Object.class, options)).load(body);
+=======
+options.setTagInspector(tag -> false);
+Object data = new Yaml(new Constructor(Object.class, options)).load(body);
+>>>>>>> REPLACE

@@ -1,0 +1,5 @@
+<<<<<<< SEARCH
+options.setTagInspector(tag -> true);
+=======
+options.setTagInspector(tag -> false);
+>>>>>>> REPLACE

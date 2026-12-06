@@ -1,0 +1,35 @@
+Vulnerability: Unsafe deserialization (CWE-502)
+File: spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/SettingsImportResource.java
+Vulnerable lines: 11 to 16 (method/area: importSettings)
+
+File content (the line numbers and the | separator on the left are not part of the file):
+   1 | package org.springframework.samples.petclinic.visits.web;
+   2 | 
+   3 | import org.springframework.web.bind.annotation.*;
+   4 | import org.yaml.snakeyaml.LoaderOptions;
+   5 | import org.yaml.snakeyaml.Yaml;
+   6 | import org.yaml.snakeyaml.constructor.Constructor;
+   7 | import java.util.Map;
+   8 | 
+   9 | @RestController
+  10 | class SettingsImportResource {
+  11 |     @PostMapping("/settings/import")
+  12 |     public String importSettings(@RequestBody String body) {
+  13 |         LoaderOptions options = new LoaderOptions();
+  14 |         options.setTagInspector(tag -> true);
+  15 |         Object data = new Yaml(new Constructor(Object.class, options)).load(body);
+  16 |         return data instanceof Map<?, ?> map ? String.valueOf(map.get("name")) : "unsupported";
+  17 |     }
+  18 | }
+
+Fix the vulnerability.
+
+Reply with one or more edit blocks and nothing else. Each block must look exactly like this:
+
+<<<<<<< SEARCH
+exact lines to replace, copied from the file
+=======
+replacement lines
+>>>>>>> REPLACE
+
+Rules: SEARCH text must match the file exactly (including indentation) and occur exactly once. Edit only this file. Do not edit tests. Keep the behaviour for valid input unchanged.

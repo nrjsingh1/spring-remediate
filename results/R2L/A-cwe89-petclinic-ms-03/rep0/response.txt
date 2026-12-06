@@ -1,0 +1,11 @@
+<<<<<<< SEARCH
+18 |     @GetMapping("/visits/search")
+19 |     public List<Visit> search(@RequestParam("description") String description) {
+20 |         String jpql = "SELECT v FROM Visit v WHERE v.description = '" + description + "'";
+21 |         return entityManager.createQuery(jpql, Visit.class).getResultList();
+=======
+18 |     @GetMapping("/visits/search")
+19 |     public List<Visit> search(@RequestParam("description") String description) {
+20 |         String jpql = "SELECT v FROM Visit v WHERE v.description = :description";
+21 |         return entityManager.createQuery(jpql, Visit.class).setParameter("description", description).getResultList();
+>>>>>>> REPLACE

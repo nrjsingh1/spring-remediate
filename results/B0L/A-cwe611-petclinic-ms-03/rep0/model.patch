@@ -1,0 +1,14 @@
+diff --git a/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/VisitXmlResource.java b/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/VisitXmlResource.java
+index 5023b30..2fe38b2 100644
+--- a/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/VisitXmlResource.java
++++ b/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/VisitXmlResource.java
+@@ -15,6 +15,9 @@ class VisitXmlResource {
+     public String read(@RequestBody String xml) {
+         try {
+             XMLInputFactory factory = XMLInputFactory.newFactory();
++            factory.setProperty(XMLInputFactory.IS_SUPPORTING_EXTERNAL_ENTITIES, false);
++            factory.setProperty(XMLInputFactory.SUPPORT_DTD, false);
++            =======
+             XMLStreamReader reader = factory.createXMLStreamReader(new StringReader(xml));
+             StringBuilder text = new StringBuilder();
+             while (reader.hasNext()) {

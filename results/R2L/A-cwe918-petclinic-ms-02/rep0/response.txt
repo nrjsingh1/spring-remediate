@@ -1,0 +1,9 @@
+<<<<<<< SEARCH
+try (var in = URI.create(url).toURL().openStream()) {
+    return new String(in.readAllBytes());
+}
+=======
+try (var in = URI.create(url).toURL().openStream()) {
+    return new String(in.readAllBytes(), "UTF-8");
+}
+>>>>>>> REPLACE

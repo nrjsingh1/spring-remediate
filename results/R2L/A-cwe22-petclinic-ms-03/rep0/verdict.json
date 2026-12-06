@@ -1,0 +1,29 @@
+{
+ "case": "A-cwe22-petclinic-ms-03",
+ "config": "R2L",
+ "rep": 0,
+ "cwe": "CWE-22",
+ "fix_scope": "single_hunk",
+ "retrieved": [
+  {
+   "id": "patch-00480",
+   "title": "VUL4J-41 src/main/java/org/codehaus/plexus/archiver/AbstractUnArchiver.java",
+   "source": "Vul4J VUL4J-41 (codehaus-plexus/plexus-archiver@58bc24e465)",
+   "distance": 0.483
+  },
+  {
+   "id": "patch-00494",
+   "title": "VUL4J-69 spring-webmvc/src/main/java/org/springframework/web/servlet/ResourceServlet.java",
+   "source": "Vul4J VUL4J-69 (spring-projects/spring-framework@e2d6e709c3)",
+   "distance": 0.514
+  }
+ ],
+ "tokens": {
+  "prompt": 1049,
+  "output": 134,
+  "thoughts": null
+ },
+ "edit_applied": false,
+ "edit_message": "SEARCH text occurs 0 times",
+ "fully_correct": false
+}

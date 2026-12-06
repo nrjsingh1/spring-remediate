@@ -1,0 +1,7 @@
+```java
+<<<<<<< SEARCH
+return "<a href=\"/vets?name=" + name + "\">filter</a>";
+=======
+return "<a href=\"/vets?name=" + encodeURIComponent(name) + "\">filter</a>";
+>>>>>>> REPLACE
+```

@@ -1,0 +1,12 @@
+diff --git a/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetSearchPageResource.java b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetSearchPageResource.java
+index 170a78a..0646e58 100644
+--- a/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetSearchPageResource.java
++++ b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetSearchPageResource.java
+@@ -7,6 +7,6 @@ import org.springframework.web.bind.annotation.*;
+ class VetSearchPageResource {
+     @GetMapping(value = "/vets/search-page", produces = MediaType.TEXT_HTML_VALUE)
+     public String page(@RequestParam("q") String q) {
+-        return "<h1>Results for " + q + "</h1>";
++        return "<h1>Results for " + q.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;").replace("'", "&#39;") + "</h1>";
+     }
+ }

@@ -1,0 +1,15 @@
+diff --git a/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/XmlFormResource.java b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/XmlFormResource.java
+index 2581841..29b60fd 100644
+--- a/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/XmlFormResource.java
++++ b/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/XmlFormResource.java
+@@ -17,6 +17,10 @@ class XmlFormResource {
+     public String parse(@RequestParam("xml") String xml) {
+         try {
+             DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
++            DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
++            factory.setFeature("http://xml.org/sax/features/external-general-entities", false);
++            factory.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
++            factory.setFeature("http://apache.org/xml/features/nonvalidating/load-external-dtd", false);
+             Document doc = factory.newDocumentBuilder().parse(new InputSource(new StringReader(xml)));
+             return doc.getDocumentElement().getTextContent();
+         } catch (ParserConfigurationException | SAXException | IOException e) {

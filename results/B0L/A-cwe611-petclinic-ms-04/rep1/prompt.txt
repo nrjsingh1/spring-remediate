@@ -1,0 +1,47 @@
+Vulnerability: XML external entity (CWE-611)
+File: spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/XmlTransformResource.java
+Vulnerable lines: 17 to 25 (method/area: copy)
+
+File content (the line numbers and the | separator on the left are not part of the file):
+   1 | package org.springframework.samples.petclinic.customers.web;
+   2 | 
+   3 | import org.springframework.http.HttpStatus;
+   4 | import org.springframework.web.server.ResponseStatusException;
+   5 | import org.springframework.web.bind.annotation.*;
+   6 | import javax.xml.transform.OutputKeys;
+   7 | import javax.xml.transform.Transformer;
+   8 | import javax.xml.transform.TransformerException;
+   9 | import javax.xml.transform.TransformerFactory;
+  10 | import javax.xml.transform.stream.StreamResult;
+  11 | import javax.xml.transform.stream.StreamSource;
+  12 | import java.io.StringReader;
+  13 | import java.io.StringWriter;
+  14 | 
+  15 | @RestController
+  16 | class XmlTransformResource {
+  17 |     @PostMapping("/notes/xml-text")
+  18 |     public String copy(@RequestBody String xml) {
+  19 |         try {
+  20 |             TransformerFactory factory = TransformerFactory.newInstance();
+  21 |             Transformer transformer = factory.newTransformer();
+  22 |             transformer.setOutputProperty(OutputKeys.OMIT_XML_DECLARATION, "yes");
+  23 |             StringWriter out = new StringWriter();
+  24 |             transformer.transform(new StreamSource(new StringReader(xml)), new StreamResult(out));
+  25 |             return out.toString();
+  26 |         } catch (TransformerException e) {
+  27 |             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "invalid xml");
+  28 |         }
+  29 |     }
+  30 | }
+
+Fix the vulnerability.
+
+Reply with one or more edit blocks and nothing else. Each block must look exactly like this:
+
+<<<<<<< SEARCH
+exact lines to replace, copied from the file
+=======
+replacement lines
+>>>>>>> REPLACE
+
+Rules: SEARCH text must match the file exactly (including indentation) and occur exactly once. Edit only this file. Do not edit tests. Keep the behaviour for valid input unchanged.

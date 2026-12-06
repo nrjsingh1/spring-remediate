@@ -1,0 +1,10 @@
+<<<<<<< SEARCH
+            return Files.readString(Path.of(DIR, name + ".txt"));
+=======
+            Path path = Path.of(DIR, name + ".txt");
+            path = path.normalize().toAbsolutePath();
+            if (!path.startsWith(DIR.toAbsolutePath())) {
+                throw new SecurityException("Potential path traversal attack detected");
+            }
+            return Files.readString(path);
+>>>>>>> REPLACE

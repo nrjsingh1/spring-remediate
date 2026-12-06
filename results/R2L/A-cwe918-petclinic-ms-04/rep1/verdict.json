@@ -1,0 +1,29 @@
+{
+ "case": "A-cwe918-petclinic-ms-04",
+ "config": "R2L",
+ "rep": 1,
+ "cwe": "CWE-918",
+ "fix_scope": "single_hunk",
+ "retrieved": [
+  {
+   "id": "patch-00488",
+   "title": "VUL4J-56 src/main/java/hudson/tasks/junit/XMLEntityResolver.java",
+   "source": "Vul4J VUL4J-56 (jenkinsci/junit-plugin@15f39fc49d)",
+   "distance": 0.631
+  },
+  {
+   "id": "patch-00487",
+   "title": "VUL4J-56 src/main/java/hudson/tasks/junit/SuiteResult.java",
+   "source": "Vul4J VUL4J-56 (jenkinsci/junit-plugin@15f39fc49d)",
+   "distance": 0.746
+  }
+ ],
+ "tokens": {
+  "prompt": 1127,
+  "output": 83,
+  "thoughts": null
+ },
+ "edit_applied": false,
+ "edit_message": "SEARCH text occurs 0 times",
+ "fully_correct": false
+}

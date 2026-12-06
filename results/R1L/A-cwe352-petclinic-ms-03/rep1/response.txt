@@ -1,0 +1,9 @@
+<<<<<<< SEARCH
+.http.authorizeHttpRequests(auth -> auth.anyRequest().authenticated())
+    .formLogin(Customizer.withDefaults())
+    .csrf(csrf -> csrf.ignoringRequestMatchers("/**"));
+=======
+.http.authorizeHttpRequests(auth -> auth.anyRequest().authenticated())
+    .formLogin(Customizer.withDefaults())
+    .csrf(Customizer.withDefaults());
+>>>>>>> REPLACE

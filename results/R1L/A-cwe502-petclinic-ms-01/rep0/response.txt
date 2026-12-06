@@ -1,0 +1,5 @@
+<<<<<<< SEARCH
+            PetNote note = (PetNote) in.readObject();
+=======
+            PetNote note = (PetNote) new SecureObjectInputStream(in).readObject();
+>>>>>>> REPLACE

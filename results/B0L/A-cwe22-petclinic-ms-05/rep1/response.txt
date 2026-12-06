@@ -1,0 +1,7 @@
+```java
+<<<<<<< SEARCH
+        return Files.readString(Path.of(DIR, name + ".txt"));
+=======
+        return Files.readString(Path.of(DIR).resolve(name + ".txt").normalize());
+>>>>>>> REPLACE
+```

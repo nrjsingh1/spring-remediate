@@ -1,0 +1,5 @@
+<<<<<<< SEARCH
+Files.writeString(BASE.resolve(file), content);
+=======
+Files.writeString(BASE.resolve(Paths.get(file).getFileName()), content);
+>>>>>>> REPLACE

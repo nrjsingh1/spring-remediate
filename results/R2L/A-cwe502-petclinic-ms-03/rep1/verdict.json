@@ -1,0 +1,33 @@
+{
+ "case": "A-cwe502-petclinic-ms-03",
+ "config": "R2L",
+ "rep": 1,
+ "cwe": "CWE-502",
+ "fix_scope": "single_hunk",
+ "retrieved": [
+  {
+   "id": "patch-00496",
+   "title": "VUL4J-77 modules/swagger-parser/src/main/java/io/swagger/parser/util/DeserializationUtils.java",
+   "source": "Vul4J VUL4J-77 (swagger-api/swagger-parser@4c6584306b)",
+   "distance": 0.448
+  },
+  {
+   "id": "patch-00486",
+   "title": "VUL4J-54 core/src/main/java/hudson/util/XStream2.java",
+   "source": "Vul4J VUL4J-54 (jenkinsci/jenkins@701ea95a52)",
+   "distance": 0.587
+  }
+ ],
+ "tokens": {
+  "prompt": 996,
+  "output": 55,
+  "thoughts": null
+ },
+ "edit_applied": true,
+ "edit_message": "1 edit block(s) applied",
+ "build_ok": false,
+ "security_pass": false,
+ "functional_pass": false,
+ "tests_seen": [],
+ "fully_correct": false
+}

@@ -1,0 +1,13 @@
+diff --git a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/NoteImportResource.java b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/NoteImportResource.java
+index 4747c3a..5dcc5a0 100644
+--- a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/NoteImportResource.java
++++ b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/NoteImportResource.java
+@@ -10,7 +10,7 @@ class NoteImportResource {
+     @PostMapping("/notes/import")
+     public String importNote(@RequestBody byte[] data) {
+         try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(data))) {
+-            PetNote note = (PetNote) in.readObject();
++            PetNote note = (PetNote) new SafeObjectInputStream(in).readObject();
+             return note.name;
+         } catch (IOException | ClassNotFoundException e) {
+             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "invalid note");

@@ -1,0 +1,13 @@
+diff --git a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/SessionRestoreResource.java b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/SessionRestoreResource.java
+index ac6aa64..ea7c39a 100644
+--- a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/SessionRestoreResource.java
++++ b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/SessionRestoreResource.java
+@@ -10,7 +10,7 @@ import java.util.Base64;
+ class SessionRestoreResource {
+     @GetMapping("/session/restore")
+     public String restore(@RequestHeader("X-Prefs") String prefs) {
+-        try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(Base64.getDecoder().decode(prefs)))) {
++        try (ObjectInput in = new ObjectInputFilter.Config.createFilterReader(new ObjectInputStream(new ByteArrayInputStream(Base64.getDecoder().decode(prefs)))) {
+             PetNote note = (PetNote) in.readObject();
+             return note.name;
+         } catch (IOException | ClassNotFoundException e) {

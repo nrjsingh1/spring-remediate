@@ -1,0 +1,5 @@
+<<<<<<< SEARCH
+            return "<h1>Results for " + q + "</h1>";
+=======
+            return "<h1>Results for " + HtmlUtils.htmlEscape(q) + "</h1>";
+>>>>>>> REPLACE

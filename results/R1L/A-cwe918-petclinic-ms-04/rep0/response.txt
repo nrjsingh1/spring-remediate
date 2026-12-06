@@ -1,0 +1,9 @@
+<<<<<<< SEARCH
+        return restTemplate.getForObject("http://" + host + "/health", String.class);
+=======
+        if (allowedHosts.contains(host)) {
+            return restTemplate.getForObject("http://" + host + "/health", String.class);
+        } else {
+            throw new SecurityException("Host not allowed");
+        }
+>>>>>>> REPLACE

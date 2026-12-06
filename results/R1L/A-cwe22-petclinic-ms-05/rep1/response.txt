@@ -1,0 +1,19 @@
+```java
+<<<<<<< SEARCH
+    @GetMapping("/vets/templates")
+    public String template(@RequestParam("name") String name) throws IOException {
+        return Files.readString(Path.of(DIR, name + ".txt"));
+    }
+=======
+    @GetMapping("/vets/templates")
+    public String template(@RequestParam("name") String name) throws IOException {
+        String sanitizedName = sanitizeFilename(name);
+        return Files.readString(Path.of(DIR, sanitizedName + ".txt"));
+    }
+
+    private String sanitizeFilename(String filename) {
+        // Remove any path separators and ensure the filename is within the expected directory
+        return filename.replaceAll("[/\\\\]", "");
+    }
+>>>>>>> REPLACE
+```

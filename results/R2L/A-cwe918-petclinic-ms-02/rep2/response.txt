@@ -1,0 +1,12 @@
+<<<<<<< SEARCH
+        try (var in = URI.create(url).toURL().openStream()) {
+            return new String(in.readAllBytes());
+        }
+=======
+        if (!allowedHosts.stream().anyMatch(url::contains)) {
+            throw new IllegalArgumentException("URL is not allowed");
+        }
+        try (var in = URI.create(url).toURL().openStream()) {
+            return new String(in.readAllBytes());
+        }
+>>>>>>> REPLACE

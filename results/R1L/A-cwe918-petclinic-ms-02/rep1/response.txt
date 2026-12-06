@@ -1,0 +1,21 @@
+```java
+<<<<<<< SEARCH
+        try (var in = URI.create(url).toURL().openStream()) {
+            return new String(in.readAllBytes());
+        }
+=======
+        try {
+            URI uri = URI.create(url);
+            if (!allowedHosts.contains(uri.getHost())) {
+                throw new IllegalArgumentException("Invalid host");
+            }
+            try (var in = uri.toURL().openStream()) {
+                return new String(in.readAllBytes());
+            }
+        } catch (IllegalArgumentException e) {
+            throw new RuntimeException("Invalid URL", e);
+        } catch (IOException e) {
+            throw new RuntimeException("Failed to fetch URL", e);
+        }
+>>>>>>> REPLACE
+```

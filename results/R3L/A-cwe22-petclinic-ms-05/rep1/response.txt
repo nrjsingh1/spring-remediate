@@ -1,0 +1,11 @@
+```diff
+<<<<<<< SEARCH
+        return Files.readString(Path.of(DIR, name + ".txt"));
+=======
+        Path filePath = Path.of(DIR, name + ".txt");
+        if (!filePath.normalize().startsWith(DIR)) {
+            throw new IllegalArgumentException("Invalid file name");
+        }
+        return Files.readString(filePath);
+>>>>>>> REPLACE
+```

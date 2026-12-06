@@ -1,0 +1,44 @@
+{
+ "case": "A-cwe918-petclinic-ms-01",
+ "config": "R1L",
+ "rep": 0,
+ "cwe": "CWE-918",
+ "fix_scope": "single_hunk",
+ "retrieved": [
+  {
+   "id": "guideline-00279",
+   "title": "Unvalidated Redirects and Forwards / Dangerous Forward Example",
+   "source": "OWASP Cheat Sheet Unvalidated_Redirects_and_Forwards",
+   "distance": 0.5
+  },
+  {
+   "id": "guideline-00462",
+   "title": "CWE-918 Server-Side Request Forgery (description)",
+   "source": "MITRE CWE",
+   "distance": 0.537
+  },
+  {
+   "id": "guideline-00463",
+   "title": "CWE-918 Server-Side Request Forgery (mitigation)",
+   "source": "MITRE CWE",
+   "distance": 0.597
+  }
+ ],
+ "tokens": {
+  "prompt": 884,
+  "output": 67,
+  "thoughts": null
+ },
+ "edit_applied": true,
+ "edit_message": "1 edit block(s) applied",
+ "build_ok": true,
+ "security_pass": true,
+ "functional_pass": true,
+ "tests_seen": [
+  "org.springframework.samples.petclinic.customers.web.PetResourceTest",
+  "org.springframework.samples.petclinic.customers.web.Ssrf01FunctionalTest",
+  "org.springframework.samples.petclinic.customers.web.Ssrf01SecurityTest"
+ ],
+ "new_scanner_findings": [],
+ "fully_correct": true
+}

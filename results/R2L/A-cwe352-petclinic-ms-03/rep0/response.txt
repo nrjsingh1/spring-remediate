@@ -1,0 +1,5 @@
+<<<<<<< SEARCH
+.csrf(csrf -> csrf.ignoringRequestMatchers("/**"));
+=======
+.csrf(csrf -> csrf.ignoringRequestMatchers("/api/public/**").anyRequest().requiresCsrfProtection());
+>>>>>>> REPLACE
