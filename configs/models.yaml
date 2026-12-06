@@ -4,3 +4,4 @@ cheap:   {provider: gemini, id: gemini-3.5-flash-lite, status: tested ok}      #
 mid:     {provider: gemini, id: gemini-3.5-flash,      status: 503 at test (busy); retry}
 strong:  {provider: gemini, id: gemini-3.1-pro-preview, status: tested ok 2026-12-03 (billing enabled)}
 # gemini-2.5-flash is closed to new users (404).
+local:   {provider: ollama, id: "qwen2.5-coder:7b", status: added 2026-12-06 for the pre-registered local-model run (docs/preregistration_local_model.md)}

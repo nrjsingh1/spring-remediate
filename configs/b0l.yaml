@@ -1,0 +1,7 @@
+# B0L: as B0 with the local open-weights model (pre-registered, docs/preregistration_local_model.md)
+# B0: LLM sees the vulnerable file, the true location and the CWE name. No retrieval. (RQ2 baseline)
+id: B0L
+model: local
+temperature: 0.5
+repeats: 3
+retrieval: none

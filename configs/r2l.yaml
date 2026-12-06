@@ -1,0 +1,9 @@
+# R2L: as R2 with the local open-weights model (pre-registered, docs/preregistration_local_model.md)
+# R2: B0 plus retrieved reference material (patches). Hybrid retrieval: CWE filter, then vector similarity to the vulnerable code.
+id: R2L
+model: local
+temperature: 0.5
+repeats: 3
+retrieval: patches
+k_guidelines: 3
+k_patches: 2

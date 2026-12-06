@@ -1,0 +1,9 @@
+# R1L: as R1 with the local open-weights model (pre-registered, docs/preregistration_local_model.md)
+# R1: B0 plus retrieved reference material (guidelines). Hybrid retrieval: CWE filter, then vector similarity to the vulnerable code.
+id: R1L
+model: local
+temperature: 0.5
+repeats: 3
+retrieval: guidelines
+k_guidelines: 3
+k_patches: 2

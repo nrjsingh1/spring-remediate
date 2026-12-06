@@ -26,6 +26,8 @@ def call(prompt, system=None, model="cheap", temperature=0.5, repeat=0, max_toke
     if cf.exists():
         d = json.loads(cf.read_text()); d["cached"] = True; return d
     if os.environ.get("SR_NO_API"): raise RuntimeError("cache miss and SR_NO_API is set: no API call made")   # replay-only mode (used by pipeline/rescore.py)
+    if yaml.safe_load((ROOT / "configs/models.yaml").read_text())[model].get("provider") == "ollama":
+        return _ollama(mid, prompt, system, temperature, repeat, max_tokens, json_mode, tag, cf)
     secret = _env()["GEMINI_API_KEY" if model != "strong" else "STRONG_MODEL_API_KEY"]
     body = {"contents": [{"parts": [{"text": prompt}]}],
             "generationConfig": {"temperature": temperature, "maxOutputTokens": max_tokens}}
@@ -54,6 +56,28 @@ def call(prompt, system=None, model="cheap", temperature=0.5, repeat=0, max_toke
         time.sleep(min(60, 4 * 2 ** attempt))
     _log({"time": time.strftime("%Y-%m-%dT%H:%M:%S"), "model": mid, "tag": tag, "status": "failed: " + str(err), "attempts": attempt + 1})
     raise RuntimeError(f"model call failed: {err}")
+
+def _ollama(mid, prompt, system, temperature, repeat, max_tokens, json_mode, tag, cf):
+    """Local open-weights model through Ollama (http://localhost:11434). seed = repeat index, so a repeat is reproducible on the same machine and model build.
+    Same cache and log as the hosted path. Usage is mapped to the Gemini field names so the rest of the pipeline reads it unchanged."""
+    body = {"model": mid, "stream": False, "messages": ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": prompt}],
+            "options": {"temperature": temperature, "num_predict": max_tokens, "num_ctx": 16384, "seed": repeat}}
+    if json_mode: body["format"] = "json"
+    req = urllib.request.Request("http://localhost:11434/api/chat", data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
+    t0 = time.time(); err = None
+    for attempt in range(3):
+        try:
+            d = json.load(urllib.request.urlopen(req, timeout=900))
+            out = {"text": d["message"]["content"], "usage": {"promptTokenCount": d.get("prompt_eval_count"), "candidatesTokenCount": d.get("eval_count")},
+                   "model": mid, "cached": False, "provider": "ollama", "seed": repeat}
+            CACHE.mkdir(parents=True, exist_ok=True); cf.write_text(json.dumps(out))
+            _log({"time": time.strftime("%Y-%m-%dT%H:%M:%S"), "model": mid, "tag": tag, "status": "ok", "seconds": round(time.time() - t0, 1),
+                  "prompt_tokens": d.get("prompt_eval_count"), "output_tokens": d.get("eval_count"), "thought_tokens": None, "attempts": attempt + 1})
+            return out
+        except (urllib.error.URLError, TimeoutError, KeyError) as e:
+            err = type(e).__name__; time.sleep(5)
+    _log({"time": time.strftime("%Y-%m-%dT%H:%M:%S"), "model": mid, "tag": tag, "status": "failed: " + str(err), "attempts": attempt + 1})
+    raise RuntimeError(f"local model call failed: {err}")
 
 def _log(row):
     with _lock:
