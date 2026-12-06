@@ -48,7 +48,7 @@ for k, (yi, r, f) in enumerate(zip(y, rec, f1)):
     a.text(r + 0.015, yi + 0.19, f"{r:.2f}" + ("  recall" if k == 0 else ""), va="center", fontsize=7, color=INK)
     a.text(f + 0.015, yi - 0.19, f"{f:.2f}" + ("  F1" if k == 0 else ""), va="center", fontsize=7, color=MUTED)
 a.set_yticks(y); a.set_yticklabels(["D0 Semgrep", "D1 LLM", "D2 LLM + retrieval", "D3 hybrid", "D3S hybrid, strong*"]); a.set_xlim(0, 1.12)
-a.set_xlabel("Score (precision is 1.00 for every config)"); a.xaxis.grid(True, color=GRID, lw=0.5); a.set_axisbelow(True)
+a.set_xlabel("Score (precision 1.00 under the primary policy)"); a.xaxis.grid(True, color=GRID, lw=0.5); a.set_axisbelow(True)
 a.set_title("(a) Recall and F1", loc="left", fontsize=8.5)
 b = ax[1]; M = np.array([rt[d] for d in dets]); im = b.imshow(M, cmap=matplotlib.colors.LinearSegmentedColormap.from_list("blue", ["#f1f6fc", BLUE]), vmin=0, vmax=1, aspect="auto")
 b.set_xticks(range(len(cwes))); b.set_xticklabels([c.replace("CWE-", "") for c in cwes], fontsize=7); b.set_xlabel("CWE number"); b.set_yticks(range(len(dets))); b.set_yticklabels(dets)
