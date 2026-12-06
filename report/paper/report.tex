@@ -23,14 +23,14 @@
 \newcommand{\code}[1]{\texttt{#1}}
 \emergencystretch=2em
 
-\title{Automated Vulnerability Remediation in Spring Boot Microservices\\Using Retrieval-Augmented Generation\\[4pt]\large An Experimental Study with an Executable Benchmark}
+\title{Evaluating Retrieval-Augmented Generation for Automated\\Vulnerability Remediation in Spring Boot Microservices\\[4pt]\large An Experimental Study with an Executable Benchmark}
 \author{Neeraj Kumar Singh\\Department of Computer Science, Montclair State University\\Research Methods in Computing, Fall 2026}
 \date{December 2026}
 
 \begin{document}
 \twocolumn[{%
 \begin{center}
-{\Large\bfseries Automated Vulnerability Remediation in Spring Boot Microservices\\Using Retrieval-Augmented Generation\par}
+{\Large\bfseries Evaluating Retrieval-Augmented Generation for Automated\\Vulnerability Remediation in Spring Boot Microservices\par}
 \vspace{4pt}{\large An Experimental Study with an Executable Benchmark\par}
 \vspace{8pt}{\normalsize Neeraj Kumar Singh\par}
 {\small Department of Computer Science, Montclair State University\\Research Methods in Computing, Fall 2026 \quad December 2026\par}
@@ -200,7 +200,7 @@ BB0 & 10 & 3 & 30 & cheap & none & 1 & Track B, LLM edit of pom.xml\\
 BR1 & 10 & 3 & 30 & cheap & dependency docs (3 chunks) & 1 & Track B, chosen after BB0 failures\\
 \bottomrule
 \end{tabularx}
-\caption{Execution matrix, counted from the result folders. Records: one per case and repeat (D1--D3: a scan of one service module; R3+F: an episode; end to end: one detection-then-repair run). Held-out records are 28 cases times the repeats; Track B has no development/held-out split. Hosted-model runs: 2 to 5 December 2026; local-model runs: 6 December 2026.}\label{tab:matrix}
+\caption{Execution matrix, counted from the result folders. Records: one per case and repeat (D1--D3: a scan of one service module; R3+F: an episode; end to end: one detection-then-repair run). Held-out records are 28 cases times the repeats; Track B has no development/held-out split.}\label{tab:matrix}
 \end{table*}
 
 \section{Results}\label{sec:results}
