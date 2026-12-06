@@ -1,0 +1,10 @@
+{
+ "image": "aquasec/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36",
+ "version": "Version: 0.77.0",
+ "db": {
+  "Version": 2,
+  "NextUpdate": "2026-12-06T19:07:50.970128958Z",
+  "UpdatedAt": "2026-12-05T19:07:50.970129189Z",
+  "DownloadedAt": "2026-12-06T00:35:59.1556363Z"
+ }
+}

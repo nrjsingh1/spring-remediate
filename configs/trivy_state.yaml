@@ -1,0 +1,9 @@
+# Trivy state observed on 2026-12-05 (final analysis). The Track B runs of 2026-12-02 to 12-05 used "aquasec/trivy:latest" and the database that was current
+# in the sr-trivy-cache volume on each day; no per-run record was kept, so the exact database used by each Track B scan is unknown.
+image: aquasec/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36   # what :latest resolved to; image created 2026-12-01
+trivy_version: 0.77.0
+db_at_2026-12-05:
+  Version: 2
+  UpdatedAt: "2026-12-05T19:07:50Z"
+  DownloadedAt: "2026-12-06T00:35:59Z"    # = 2026-12-05 19:35 EST; newer than the Dec 2-3 baseline and BB0 runs
+note: scripts/trivy_scan.py now pins the image digest and writes a <out>.scanner.json sidecar (image, version, DB dates) next to each scan it saves.
