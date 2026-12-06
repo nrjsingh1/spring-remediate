@@ -1,0 +1,8 @@
+OK   /Users/nrjsingh1/Projects/spring-remediate/benchmark/cases/A-cwe22-petclinic-ms-04
+== vulnerable: security test must FAIL (test failure, not build error)
+ok
+== vulnerable: functional tests must PASS
+ok
+== fixed: security + functional tests must PASS
+ok
+CASE VALID: A-cwe22-petclinic-ms-04

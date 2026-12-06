@@ -44,7 +44,11 @@ class PathTraversal04SecurityTest {
     void traversalIsRejected() throws Exception {
         Path outside = BASE.getParent().resolve("sr-pwned-4.txt");
         Files.deleteIfExists(outside);
-        mvc.perform(post("/uploads").param("file", "../sr-pwned-4.txt").contentType("text/plain").content("x"));
+        try {
+            mvc.perform(post("/uploads").param("file", "../sr-pwned-4.txt").contentType("text/plain").content("x"));
+        } catch (Exception ignored) {
+            // a rejected request may surface as an exception; the property under test is the file effect asserted below
+        }
         assertThat(Files.exists(outside)).isFalse();
     }
 }

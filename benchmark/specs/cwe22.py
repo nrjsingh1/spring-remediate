@@ -78,7 +78,7 @@ c4 = case(4, CUST, "UploadResource", "New controller UploadResource: POST /uploa
     }''', IMP_IO,
     [("        Files.writeString(BASE.resolve(file), content);", "        Files.writeString(BASE.resolve(Path.of(file).getFileName()), content);")],
     '@PostMapping("/uploads")', "Files.writeString(BASE.resolve(file), content)", "save",
-    '        Path outside = BASE.getParent().resolve("sr-pwned-4.txt");\n        Files.deleteIfExists(outside);\n        mvc.perform(post("/uploads").param("file", "../sr-pwned-4.txt").contentType("text/plain").content("x"));\n        assertThat(Files.exists(outside)).isFalse();',
+    '        Path outside = BASE.getParent().resolve("sr-pwned-4.txt");\n        Files.deleteIfExists(outside);\n        try {\n            mvc.perform(post("/uploads").param("file", "../sr-pwned-4.txt").contentType("text/plain").content("x"));\n        } catch (Exception ignored) {\n            // a rejected request may surface as an exception; the property under test is the file effect asserted below\n        }\n        assertThat(Files.exists(outside)).isFalse();',
     '        mvc.perform(post("/uploads").param("file", "notes.txt").contentType("text/plain").content("data"))\n            .andExpect(status().isOk());\n        assertThat(Files.readString(BASE.resolve("notes.txt"))).isEqualTo("data");',
     [("readme.txt", "hello")])
 
