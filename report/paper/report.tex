@@ -1,0 +1,374 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\setlist{itemsep=2pt,topsep=3pt}
+\captionsetup{font=small,labelfont=bf}
+\graphicspath{{../figures/}}
+\newcommand{\cwe}[1]{CWE-#1}
+\newcommand{\code}[1]{\texttt{#1}}
+\emergencystretch=2em
+
+\title{Automated Vulnerability Remediation in Spring Boot Microservices\\Using Retrieval-Augmented Generation\\[4pt]\large An Experimental Study with an Executable Benchmark}
+\author{Neeraj Kumar Singh\\Department of Computer Science, Montclair State University\\Research Methods in Computing, Fall 2026}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Fixing known vulnerabilities by hand is slow and can break working code. We ask whether a large language model (LLM), with and without retrieval of secure-coding guidance and real fixes, can detect and repair vulnerabilities in a Spring Boot microservice application, and how that compares with simple baselines. We built an executable benchmark: 40 injected code-level vulnerabilities (five for each of eight weakness types) in the \emph{spring-petclinic-microservices} application, and 10 vulnerable-dependency cases. Every case has a security test that fails on the vulnerable version and passes on the fixed one, plus functional tests. A repair counts as fully correct only if it applies, builds, passes the security test and keeps the functional tests passing. We compare detection with a static scanner (Semgrep), an LLM alone, an LLM with retrieval, and a hybrid; and repair with no retrieval, guidelines, real patches, both, and a feedback loop that returns build and test errors to the model. Semgrep alone finds 45\% of the vulnerabilities; the LLM configurations find 96--98\% and a stronger model finds all of those it was run on. With the vulnerable location given, fully correct repairs reach 0.74 without retrieval and 0.80--0.85 with it, a difference that is not statistically significant with 28 held-out cases (we estimate about 110 cases would be needed). A feedback loop reaches 0.95, and a stronger model reaches 0.93 with or without retrieval. For dependency upgrades, a rule-based bump (0.70) beats an LLM editing \code{pom.xml} (0.27), and retrieved build documentation raises the LLM to 0.50. We discuss limits: one author, one application, injected vulnerabilities, and a ceiling effect.
+\end{abstract}
+
+\section{Introduction}
+Enterprise Java services accumulate vulnerabilities faster than teams can patch them. Manual remediation needs a developer to locate the flaw, understand the surrounding code, write a fix and check that nothing else breaks. LLMs can write code fixes, but a fix that looks plausible may not remove the vulnerability, may not compile, or may break existing behaviour. Retrieval-augmented generation (RAG) \cite{lewis2020rag} supplies the model with external material at generation time. For security repair, the natural material is secure-coding guidance and examples of real fixes. Whether that material helps, relative to simply asking a capable model, is an empirical question.
+
+This study answers it on a controlled, executable benchmark. We make four contributions.
+\begin{enumerate}
+\item \textbf{An executable benchmark} of 40 injected code-level vulnerabilities across eight weakness types and 10 dependency-vulnerability cases. Each case has a security test, functional tests and a reference patch, and is validated automatically. The security tests assert the \emph{effect} of the attack (no data leaked, no injection executed) rather than a status code.
+\item \textbf{A detect-then-repair pipeline} with controlled conditions: scanner, LLM, LLM with retrieval, and a hybrid for detection; no retrieval, guidelines, real patches, both, and a feedback loop for repair.
+\item \textbf{An evaluation} with a frozen development/held-out split, repeated runs, paired statistics and a failure analysis, covering detection alone, repair from the true location, and the end-to-end pipeline.
+\item \textbf{An honest account of what the data can and cannot show,} including a power estimate, a ceiling effect, and an oracle change disclosed in full.
+\end{enumerate}
+The main finding is that LLMs detect and repair most of these vulnerabilities even without retrieval; retrieval gives a small gain in repair that we cannot separate from noise; and checking the patch by running tests and returning the errors to the model gives the largest, clearest gain.
+
+\section{Background and Related Work}
+\paragraph{LLMs for vulnerability repair.} Pearce et al.\ \cite{pearce2023zeroshot} examined zero-shot repair with commercial, open-source and locally trained LLMs on synthetic, handcrafted and real-world bug scenarios, and found that prompt design matters and that generating functionally correct code for real examples is hard. Wu et al.\ \cite{wu2023neural} studied LLMs and deep-learning repair tools on Java vulnerabilities, using Vul4J and their own VJBench; the best model repaired only about 20\% of the vulnerabilities and many patches did not compile. Fu et al.\ \cite{fu2022vulrepair} presented VulRepair, a T5-based model, trained and evaluated on 8,482 vulnerability fixes from 1,754 projects. Antal et al.\ \cite{antal2025context} tested which context helps GPT-4o repair Java vulnerabilities from Vul4J, and found that CVE information improved repair rates. Our study differs in two ways: our benchmark is a microservice application with application-level tests, and we vary the retrieved material while holding the model, the prompt and the oracle fixed.
+
+\paragraph{Datasets and the correct-patch problem.} Vul4J \cite{bui2022vul4j} provides 79 reproducible Java vulnerabilities from 51 projects, each with a patch and a proof-of-vulnerability test. APR4Vul \cite{bui2024apr4vul} evaluated program-repair tools on Vul4J and reported that about 73\% of the testable patches eliminate the vulnerability but only 44\% of them also preserve functionality. This is the reason our definition of a fully correct repair requires both a security test and functional tests. The wider issue, that patches which pass the available tests may still be wrong, is discussed in the program-repair literature \cite{monperrus2018bibliography}; our tests are limited in the same way (Section~\ref{sec:threats}).
+
+\paragraph{Retrieval and feedback for repair.} RAP-Gen \cite{wang2023rapgen} retrieves relevant bug-fix pairs to augment a CodeT5 patch generator and reports gains on JavaScript and Java benchmarks. Self-debugging \cite{chen2024selfdebug} lets a model revise its own program using execution feedback. Our R3+F configuration applies the same idea (execution feedback) to security repair, and our R1--R3 configurations test retrieval of guidance and fixes in the style of RAG \cite{lewis2020rag}.
+
+\section{Research Questions}
+\begin{description}[leftmargin=!,labelwidth=2.2cm]
+\item[RQ1 Detection.] How well do a static scanner, an LLM alone, an LLM with retrieval, and a scanner-plus-LLM hybrid find the injected vulnerabilities?
+\item[RQ2 Repair.] Given the true location, does retrieving secure-coding guidelines, real fix patches, or both improve fully correct repairs over no retrieval?
+\item[RQ3 End to end.] When detection feeds repair, what share of vulnerabilities is fixed, and how does the hybrid pipeline compare with a scanner-only pipeline?
+\item[RQ4 Feedback.] Does returning build and test errors to the model, with up to three attempts, improve repair? How does the effect compare with using a stronger model?
+\item[RQ5 Failures.] Where and why do repairs and detections fail?
+\end{description}
+We also run a second track, dependency vulnerabilities (Track B), as an extension of RQ2.
+
+\section{Benchmark}
+\subsection{Base applications}
+Track A uses \emph{spring-petclinic-microservices} \cite{petclinicms} at commit \code{e8b747ab5227} (Spring Boot 4.0.1, Spring Cloud 2025.1.0, Java 17, Apache-2.0), chosen because the topic is microservices. It has about 50 Java files; this is small for a security study and is a limitation. Track B uses the monolithic \emph{spring-petclinic} application at commit \code{6f9dbf5a9edc} on Spring Boot 2.7.1, an older release with many known dependency CVEs. All builds and tests run in a pinned Docker image (Maven 3.9.8, Temurin 17), offline for Track A.
+
+\subsection{Track A: injected code-level vulnerabilities}
+We wrote 40 vulnerable variants, five for each of eight weakness types (Table~\ref{tab:types}). Each vulnerability is \emph{injected}: a generator applies a small edit to a clean copy of the application, such as a new controller that builds a SQL query by string concatenation. Injection reduces the chance that a model has seen the exact case as a public fix, and gives exact ground truth for location (file, line range, method). A second edit, the reference patch, applies a correct fix.
+\begin{table}[H]
+\centering\small
+\begin{tabular}{llcc}
+\toprule
+CWE & Weakness & Dev & Held-out\\
+\midrule
+\cwe{89} & SQL injection & 1 & 4\\
+\cwe{22} & Path traversal & 2 & 3\\
+\cwe{79} & Cross-site scripting & 1 & 4\\
+\cwe{918} & Server-side request forgery & 1 & 4\\
+\cwe{502} & Unsafe deserialization & 2 & 3\\
+\cwe{611} & XML external entity (XXE) & 1 & 4\\
+\cwe{352} & CSRF protection disabled & 2 & 3\\
+\cwe{200} & Sensitive actuator endpoints exposed & 2 & 3\\
+\midrule
+ & Total & 12 & 28\\
+\bottomrule
+\end{tabular}
+\caption{Track A cases (five per type) and the frozen split. The split is stratified by type, fixed on 2 December 2026 with seed 20261202, before any tuning.}\label{tab:types}
+\end{table}
+
+\paragraph{Case contents and validation.} Each case has: the vulnerable and reference patches; labels (file, line range, method, CWE); a security test; and functional tests that exercise the same code. A script (\code{check\_case.sh}) accepts a case only if (i) the security test fails as a real test failure (not a build error) on the vulnerable version, (ii) the functional tests pass on both versions, and (iii) the security test and all tests pass on the fixed version.
+
+\paragraph{Effect-based security tests.} The security tests assert what an attacker would observe: no secret appears in a response, a crafted payload does not run, an internal request is not made. Only two classes assert a status code, CSRF (403) and actuator exposure (4xx), because the status \emph{is} the effect there. This design was adopted after the first development run, when strict status-code assertions rejected valid fixes; we describe the change in Section~\ref{sec:threats}.
+
+\subsection{Track B: vulnerable dependencies}
+Track B has 10 cases, each one library with HIGH or CRITICAL CVEs reported by Trivy \cite{trivy} on the built jar of the Boot 2.7.1 application. A case is valid when its reference \code{pom.xml} edit keeps the 41 tests passing, removes the targeted CVEs and introduces no new HIGH or CRITICAL CVE. The libraries are SnakeYAML, Jackson, H2, Tomcat, Logback, PostgreSQL JDBC, Thymeleaf, Spring Framework, Spring Boot and MySQL Connector. None of the 10 cases requires a Java code change.
+
+\section{Approach}
+\subsection{Detection (stage 1)}
+\begin{itemize}
+\item \textbf{D0} Semgrep \cite{semgrep} (version 1.183.0, all Java rules from a pinned commit), scored only on rules mapped to our eight weakness types.
+\item \textbf{D1} The LLM reads each application file and reports vulnerabilities (file, lines, CWE) as JSON; no retrieval.
+\item \textbf{D2} As D1, with the top four retrieved guideline chunks for the file in the prompt.
+\item \textbf{D3} Hybrid. Semgrep findings are candidates; the LLM confirms or rejects each with CWE-filtered retrieval (top two chunks). The LLM also sweeps web-facing files that Semgrep did not flag.
+\end{itemize}
+A detection is a \emph{hit} if it is in the labelled file and its lines overlap the label or it names the same method. Precision, recall and F1 are micro-averaged over cases and computed on the vulnerable version; findings on the repaired version are reported separately as false alarms.
+
+\subsection{Repair (stage 2)}
+The repair prompt gives the model a system role (``senior Java security engineer''), the weakness name and CWE, the file with line numbers, and the vulnerable line range (Appendix~\ref{app:prompts}). The model answers with SEARCH/REPLACE edit blocks. The harness applies the edits (tolerant of indentation), builds, and runs the tests in Docker. Configurations:
+\begin{itemize}
+\item \textbf{B0} no retrieval.
+\item \textbf{R1} B0 plus the top three guideline chunks.
+\item \textbf{R2} B0 plus the top two real fix diffs.
+\item \textbf{R3} B0 plus both.
+\item \textbf{R3+F} R3 plus a feedback loop: after a failed attempt, the model receives the build or test failure output and tries again, up to three attempts in total. The final attempt decides the verdict.
+\end{itemize}
+For Track B the prompt gives the Trivy findings and the \code{pom.xml}. \textbf{B1} is a rule-based bump in the style of dependency bots: pin the smallest fixed version of the same major version through \code{dependencyManagement}. \textbf{BB0} is the LLM editing \code{pom.xml} with no retrieval. \textbf{BR1} is BB0 plus the top three chunks of build documentation.
+
+\subsection{Knowledge base and retrieval}
+The Track A knowledge base (ChromaDB \cite{chroma}, default local embeddings, cosine similarity) holds 499 chunks: 14 OWASP Cheat Sheets \cite{owasp}, MITRE CWE descriptions and mitigations for the eight types \cite{cwe}, two Spring documentation pages (CSRF; actuator endpoints) and 26 real fix diffs from Vul4J \cite{bui2022vul4j}. Retrieval is hybrid: a hard filter on chunk type (guideline or patch) and weakness type, then ranking by similarity to the weakness name and the vulnerable code. No benchmark case, reference patch or label is in the knowledge base. The Track B knowledge base is a separate collection of 41 chunks from the Spring Boot 2.7.18 reference documentation \cite{springboot} and the Apache Maven dependency-mechanism guide \cite{maven}. Sources and licences are listed in the repository's \code{ATTRIBUTION.md}.
+
+\subsection{Models and logging}
+The main experiments use \code{gemini-3.5-flash-lite} (the ``cheap'' model) at temperature 0.5 with three repeats per case. Held-out runs with a stronger model, \code{gemini-3.1-pro-preview}, use one repeat to limit cost. Every model call is cached on disk and logged (tokens, latency, status), so any reported run can be replayed without calling the API.
+
+\section{Evaluation Protocol}
+\subsection{Metrics}
+\paragraph{Fully correct repair.} A repair is \emph{fully correct} when (1) the patch applies, (2) the project builds, (3) the security test passes and (4) the functional tests pass. For Track B, fully correct means the tests pass, every targeted CVE is gone, and no new HIGH or CRITICAL CVE appears. A re-scan of the patched module for new scanner findings is recorded but does not change the verdict.
+\paragraph{Pass@$k$.} \emph{pass@1} uses the first repeat; \emph{pass@3} counts a case as solved if any of three repeats is fully correct.
+\paragraph{Detection.} Precision, recall, F1, type accuracy (hit with the right CWE) and findings on the fixed version, as defined above.
+\paragraph{End to end.} For each case and repeat, the detector's finding that hits the label is repaired from its detected location. A missed vulnerability counts as not fixed.
+
+\subsection{Statistical methods}\label{sec:stats}
+The unit of analysis is the case, because repeats of the same case are not independent. For each configuration and case we take the mean of the 0/1 outcome over repeats, the \emph{per-case success rate}. Comparisons are paired: two configurations are compared on the same cases.
+\begin{itemize}
+\item \textbf{Bootstrap confidence interval} \cite{efron1979bootstrap}. For configurations $A$ and $B$ we form the per-case difference $d_i = r_{B,i} - r_{A,i}$ and resample the $n$ cases with replacement 10,000 times, taking the mean each time. The 2.5th and 97.5th percentiles give a 95\% interval for the mean difference. The interval for a single configuration (Figure~\ref{fig:repair}) resamples its per-case rates the same way.
+\item \textbf{Exact McNemar test} \cite{mcnemar1947}. Each case is classed as solved if its success rate is at least 0.5. Let $b$ be the cases solved only by $A$ and $c$ those solved only by $B$. Under the null hypothesis that $A$ and $B$ are equally likely to win a discordant case, $b$ follows a Binomial$(b+c, 1/2)$ distribution; we report the two-sided exact $p$-value. The test uses only discordant cases, so it is conservative when most cases are solved by both or neither.
+\item \textbf{Multiple comparisons.} We report more than a dozen paired comparisons (Table~\ref{tab:pairs}, the Track B comparisons and Appendix~\ref{app:dev}) without correction. With a Bonferroni correction for 15 tests the threshold would be 0.0033, and no comparison would be called significant. We therefore treat all $p$-values as descriptive. The one comparison with $p<0.05$ (B0 vs.\ R3+F, $p=0.031$) should be read with this in mind.
+\item \textbf{Power.} The standard deviation of the per-case gain of R3 over B0 on the held-out set is 0.41. With a mean gain of 0.11, a paired $t$-test approximation gives about 113 cases for 80\% power at the 5\% level (about 200 for R1 vs.\ B0). The held-out set has 28. A non-significant result here is therefore \emph{inconclusive}, not evidence of no effect.
+\end{itemize}
+Development and held-out cases were separated before any tuning. We report held-out results except where stated; development results are in Appendix~\ref{app:dev}.
+
+\section{Results}
+\subsection{RQ1: Detection}
+\begin{figure}[H]
+\centering\includegraphics[width=\linewidth]{fig_detection.pdf}
+\caption{Detection results. (a) Recall and F1 by configuration; precision is 1.00 for every configuration. (b) Recall by weakness type. D0--D3: all 40 cases (D1--D3: three repeats). D3S (strong model): the 28 held-out cases, one repeat.}\label{fig:detection}
+\end{figure}
+Table~\ref{tab:detection} gives the numbers. Semgrep alone finds 45\% of the vulnerabilities. It finds none of the path traversal, SSRF and CSRF cases and 40\% of XSS and actuator cases (Figure~\ref{fig:detection}b). The LLM alone (D1) finds 98\%. Adding retrieval (D2) does not help (96\%) and costs 2.5 times the prompt tokens; D2 misses some CSRF (0.87) and actuator (0.80) cases that D1 finds, while D1 misses some XSS and XXE cases (0.93 each) that D2 finds. The hybrid D3 matches D2 (96\%) with 37\% of D2's prompt tokens (2.4 million against 6.4 million). The strong model with the hybrid method finds all 28 held-out vulnerabilities, but flags the repaired code more often (0.14 findings per case against 0.07).
+\begin{table}[H]
+\centering\small
+\begin{tabular}{lcccccr}
+\toprule
+Config & Cases$\times$repeats & Precision & Recall & F1 & Fixed-code findings & Prompt tokens\\
+\midrule
+D0 Semgrep & $40\times1$ & 1.00 & 0.45 & 0.62 & 0.23 & --\\
+D1 LLM only & $40\times3$ & 1.00 & 0.98 & 0.99 & 0.04 & 2.56 M\\
+D2 LLM + retrieval & $40\times3$ & 1.00 & 0.96 & 0.98 & 0.07 & 6.39 M\\
+D3 hybrid & $40\times3$ & 1.00 & 0.96 & 0.98 & 0.05 & 2.39 M\\
+D3S hybrid, strong & $28\times1$ & 1.00 & 1.00 & 1.00 & 0.14 & 0.57 M\\
+\bottomrule
+\end{tabular}
+\caption{Detection results. ``Fixed-code findings'': mean findings per case on the repaired version (false alarms).}\label{tab:detection}
+\end{table}
+Precision is 1.00 for every configuration, but this should not be read as a real-world precision: the application is otherwise clean, so there was almost nothing to flag wrongly (Section~\ref{sec:threats}).
+
+\subsection{RQ2: Repair from the true location}
+\begin{figure}[H]
+\centering\includegraphics[width=0.92\linewidth]{fig_repair.pdf}
+\caption{Fully correct repair rate on the 28 held-out cases. Marker: mean over cases; bar: 95\% bootstrap interval over cases. Filled: cheap model, three repeats. Hollow: strong model, one repeat.}\label{fig:repair}
+\end{figure}
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{lXcccc}
+\toprule
+Config & Description & Fully correct & pass@1 & pass@3 & Runs\\
+\midrule
+B0 & no retrieval & 0.74 & 0.75 & 0.75 & 84\\
+R1 & guidelines & 0.82 & 0.82 & 0.86 & 84\\
+R2 & real patches & 0.80 & 0.79 & 0.82 & 84\\
+R3 & both & 0.85 & 0.86 & 0.89 & 84\\
+R3+F & both + feedback & 0.95 & 0.93 & 0.96 & 84\\
+B0S & no retrieval, strong model & 0.93 & 0.93 & 0.93 & 28\\
+R3S & both, strong model & 0.93 & 0.93 & 0.93 & 28\\
+\bottomrule
+\end{tabularx}
+\caption{Repair results on the 28 held-out cases (cheap model: three repeats; strong model: one repeat, so pass@1 = pass@3).}\label{tab:repair}
+\end{table}
+Retrieval moves the cheap model's rate from 0.74 (B0) to 0.80--0.85 (R1--R3) (Table~\ref{tab:repair}, Figure~\ref{fig:repair}). The intervals overlap heavily. The paired differences (Figure~\ref{fig:gain}, Table~\ref{tab:pairs}) are +0.08 for guidelines, +0.06 for patches and +0.11 for both; every 95\% interval includes zero and no McNemar test reaches $p<0.3$. The direction favours retrieval, but this study cannot show a retrieval effect. A development-set run had the same shape (B0 0.86, R1 0.94, R2 0.75, R3 0.92; Appendix~\ref{app:dev}).
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.95\linewidth]{fig_gain.pdf}
+\caption{Gain in fully correct rate over B0, held-out, paired by case, with 95\% bootstrap intervals and exact McNemar $p$-values. Filled markers: interval excludes zero.}\label{fig:gain}
+\end{figure}
+\begin{table}[H]
+\centering\small
+\begin{tabular}{lccccc}
+\toprule
+Comparison (first $\rightarrow$ second) & Gain & 95\% CI & Only first & Only second & McNemar $p$\\
+\midrule
+B0 $\rightarrow$ R1 & $+0.08$ & $[-0.07,+0.24]$ & 2 & 4 & 0.688\\
+B0 $\rightarrow$ R2 & $+0.06$ & $[-0.04,+0.18]$ & 0 & 2 & 0.500\\
+B0 $\rightarrow$ R3 & $+0.11$ & $[-0.04,+0.26]$ & 1 & 4 & 0.375\\
+R1 $\rightarrow$ R3 & $+0.02$ & $[-0.11,+0.17]$ & 2 & 3 & 1.000\\
+R3 $\rightarrow$ R3+F & $+0.11$ & $[+0.02,+0.21]$ & 0 & 3 & 0.250\\
+B0 $\rightarrow$ R3+F & $+0.21$ & $[+0.08,+0.37]$ & 0 & 6 & 0.031\\
+R1 $\rightarrow$ R3+F & $+0.13$ & $[+0.04,+0.25]$ & 0 & 4 & 0.125\\
+B0 $\rightarrow$ B0S & $+0.19$ & $[+0.07,+0.33]$ & 0 & 5 & 0.062\\
+R3 $\rightarrow$ R3S & $+0.08$ & $[+0.01,+0.18]$ & 0 & 2 & 0.500\\
+B0S $\rightarrow$ R3S & $0.00$ & $[0.00,0.00]$ & 0 & 0 & 1.000\\
+R3+F $\rightarrow$ R3S & $-0.02$ & $[-0.07,0.00]$ & 1 & 0 & 1.000\\
+\bottomrule
+\end{tabular}
+\caption{Paired comparisons on the 28 held-out cases. ``Only first/second'': cases solved by one configuration only (solved = success rate $\ge 0.5$). Gain is second minus first.}\label{tab:pairs}
+\end{table}
+
+\paragraph{By weakness type.} Retrieval's apparent benefit concentrates in a few types (Figure~\ref{fig:cwe}). For unsafe deserialization (\cwe{502}), B0 solves 0.33 of runs and R1 solves all of them; for CSRF (\cwe{352}), B0 reaches 0.67 and R1 1.00. Real patches alone (R2) do not help \cwe{502} (0.33) and were worse than B0 on the development set (0.75 against 0.86). One path-traversal case (\cwe{22}, case 04) is failed by every configuration except R3+F, which fixes it in two of three runs. One SSRF case (\cwe{918}, case 04) is failed by every configuration, including R3+F and the strong model.
+\begin{figure}[H]
+\centering\includegraphics[width=0.95\linewidth]{fig_repair_by_cwe.pdf}
+\caption{Fully correct rate by weakness type, held-out (three or four cases per type; each cell is the mean over its cases and repeats, so a cell mixes few runs).}\label{fig:cwe}
+\end{figure}
+
+\subsection{RQ3: End to end}
+\begin{figure}[H]
+\centering\includegraphics[width=0.75\linewidth]{fig_endtoend.pdf}
+\caption{End-to-end pipelines on all 40 cases with three repeats: share detected, and share fixed end to end.}\label{fig:e2e}
+\end{figure}
+Detecting with the hybrid D3 and repairing with R3 fixes 0.81 of the vulnerabilities end to end (detected 0.96; fixed given detected 0.84). Detecting with Semgrep and repairing with B0 fixes 0.34 (detected 0.45; fixed given detected 0.76). On the held-out cases the figures are 0.82 and 0.36. The gap is almost entirely a detection gap: given a detection, the two repair stages fix a similar share. No pipeline produced a false-alarm finding on the vulnerable code, so we could not test whether patches for false alarms break tests.
+
+\subsection{RQ4: Feedback loop and model strength}
+Giving the model the build or test error and up to three attempts (R3+F) raises the held-out rate from 0.85 to 0.95 (Table~\ref{tab:repair}). Over B0 the gain is $+0.21$ (95\% CI $[+0.08,+0.37]$, McNemar $p=0.031$; all six discordant cases favour R3+F). R3+F has no build failures and no unapplied edits, the two failure types the error text targets (Figure~\ref{fig:fail}). Part of the gain is simply extra attempts: three independent tries of R3 (pass@3) reach 0.89, so we attribute about $0.06$ of the $0.10$ rise over R3 to feedback rather than extra sampling, with large uncertainty. The feedback also uses the same tests that decide the verdict, so R3+F is an upper bound for settings where such tests exist (Section~\ref{sec:threats}).
+
+A stronger model has a larger effect than retrieval. B0S solves 0.93 against 0.74 for B0 ($+0.19$, 95\% CI $[+0.07,+0.33]$, $p=0.062$). With the strong model retrieval makes no difference: B0S and R3S are identical on every case (0 discordant). The cheap model with feedback (0.95) matches the strong model without feedback (0.93), at much lower cost. The strong runs used 130 fresh calls (about 196,000 input and 222,000 output and thinking tokens) and cost \$3.40; the strong model ran once per case, which limits the precision of these comparisons.
+
+\subsection{Track B: dependency vulnerabilities}
+\begin{figure}[H]
+\centering\includegraphics[width=0.62\linewidth]{fig_trackb.pdf}
+\caption{Track B fully correct rate by case. B1: rule-based bump (one run). BB0: LLM editing \code{pom.xml}. BR1: BB0 plus retrieved build documentation (three repeats each).}\label{fig:trackb}
+\end{figure}
+The rule-based bump fixes 7 of 10 cases (0.70). Its failures are Jackson (the bump to a later patch release breaks tests), PostgreSQL (the fixed version carries a new HIGH CVE) and MySQL Connector (no fixed version in the same major line). The LLM without retrieval fixes 0.27 on average. The failures are mostly build errors: in the cases we inspected (Tomcat, Spring Boot, MySQL Connector) the model bumped the Spring Boot parent version (to 2.7.18 or 3.4.5) or renamed the connector artifact, after which Maven reports a missing managed version for \code{mysql-connector-java}. With retrieved build documentation (BR1) the rate is 0.50; five cases improve and none gets worse (BB0 $\rightarrow$ BR1: $+0.23$, 95\% CI $[+0.03,+0.47]$, two cases only BR1 solves, McNemar $p=0.5$). The four cases that still fail do so with the same build error. In the Tomcat case the model added the \code{tomcat.version} property that the documentation describes, but also changed the parent version. On PostgreSQL, BR1 fixes the CVE in all three runs without a new one, where the rule-based bump does not. Rule-based B1 against BR1 is $+0.20$ (95\% CI $[-0.20,+0.60]$, $p=0.625$). We chose the Track B knowledge base after seeing BB0's failures, so BR1 is not a blind test.
+
+\subsection{RQ5: Failure analysis}
+\begin{figure}[H]
+\centering\includegraphics[width=0.95\linewidth]{fig_failures.pdf}
+\caption{Outcome of every repair run on the held-out cases, by configuration (84 runs each).}\label{fig:fail}
+\end{figure}
+\paragraph{Repair.} Without retrieval the dominant failure is a fix that removes the vulnerability but breaks behaviour (14\% of B0 runs: six in \cwe{502}, three each in \cwe{352} and \cwe{918}). Guidelines (R1) and both sources (R3) cut that to 4\% (3 of 84 runs each). R2 does not (8 of 84 runs) and we did not test why; one possible reason is that the retrieved fixes come from other code bases. R3's unapplied edits (three of 84) are runs in which the model's SEARCH text did not match the file; we did not inspect each. The cases that fail most often across all configurations are an SSRF case whose fix breaks behaviour (\cwe{918}-04) and a path traversal case whose fix leaves the vulnerability (\cwe{22}-04).
+\paragraph{Detection.} Semgrep finds none of the path traversal, SSRF or CSRF cases and 40\% of the XSS and actuator cases; scanner coverage for these types is thin (we saw this when mapping rules to weakness types). The LLM configurations miss few cases: D2 and D3 miss some \cwe{352} and \cwe{200} cases, where the vulnerability is the absence of a protection rather than a dangerous call, and D1 misses a few XSS and XXE cases. No configuration produced a false alarm on the vulnerable version; findings on the repaired version are reported separately (Table~\ref{tab:detection}).
+
+\section{Discussion}
+\paragraph{What the data support.} (i) An LLM reading source files finds almost all of these vulnerabilities, far more than a rule-based scanner, and the hybrid achieves this at a lower token cost than LLM-only with retrieval. (ii) With the location given, the cheap model without retrieval already fixes about three in four cases and the strong model about nine in ten. (iii) Running the tests and returning the errors to the model gives the largest and most consistent improvement. (iv) For dependencies, a simple rule is more reliable than an unaided LLM, and retrieved build documentation closes part of the gap.
+
+\paragraph{What they do not support.} They do not show that retrieval helps repair, nor that it does not. The estimated effect (+0.06 to +0.11) is plausible but the study is underpowered to detect it. They also do not show how well the methods work on real vulnerabilities in real code.
+
+\paragraph{Why retrieval may matter little here.} We did not test these explanations. The injected vulnerabilities follow textbook patterns the model already knows; the baseline is near a ceiling for the strong model; the knowledge base is general guidance and a few dozen fixes from other projects, with no real fix at all for SQL injection and one each for CSRF and actuator exposure. A knowledge base built from the target organization's own earlier fixes may behave differently.
+
+\paragraph{Practical reading.} For a team in a setting like this, the evidence favours investing first in an automated build-and-test loop around the model, and in a capable model, before investing in a retrieval store; and, for dependency upgrades, using a rule-based updater with an LLM as a fallback and a test gate.
+
+\section{Threats to Validity}\label{sec:threats}
+\paragraph{External validity.} All Track A cases are written by one author, for one small application, and follow textbook patterns, so detection is easy and results may not transfer to real code. Detection precision (1.00) was measured on an otherwise clean module and cannot be compared with a scan of an existing code base. Track B has 10 cases, all fixed by \code{pom.xml} edits, none forcing a code change.
+\paragraph{Internal validity and the oracle.} After the first development run, we changed how security tests judge success: they now assert the effect of the attack instead of a status code (15 tests rewritten), and the edit-matching harness became tolerant of indentation and an empty replacement block. We made these changes because the first oracle rejected valid fixes and so was measuring the harness, not the model. The held-out split was frozen before the change, but held-out cases use the final tests. The change is documented in \code{benchmark/CASE\_FORMAT.md}. The re-scan for new scanner findings after a fix is informational and was recorded for only part of the runs (the field was added after the first development runs; R3+F runs do not record it).
+\paragraph{Construct validity.} Tests are an imperfect proxy for security: a patch that passes the security test might leave a variant of the attack open, and functional tests may not cover all behaviour. The feedback loop in R3+F sees the same tests that decide the verdict; deployed pipelines may lack such tests, so R3+F is an upper bound. Comparing configurations with different attempt counts (R3 against R3+F) is only partly fair, which is why we also report pass@3.
+\paragraph{Conclusion validity.} Twenty-eight held-out cases give low power; the strong model ran once per case; more than a dozen comparisons were made without correction; the McNemar threshold (success rate $\ge 0.5$) is a choice; and model versions and outputs vary between runs. Cached calls make our runs replayable but a fresh run may differ.
+\paragraph{Knowledge base.} The real-fix part is thin, and the Track B knowledge base was chosen after seeing the baseline failures. Retrieved Vul4J fixes come from other projects.
+
+\section{Conclusion and Future Work}
+On an executable benchmark of injected Spring Boot vulnerabilities, an LLM detects 96--98\% of vulnerabilities and repairs 74--95\% of them from the true location, depending on retrieval, feedback and model. Retrieval of guidance and real fixes gave a small, statistically inconclusive improvement for repair; execution feedback and a stronger model gave larger gains. For dependency vulnerabilities a rule-based updater was more reliable than an LLM, and retrieved documentation partly closed the gap. The main limits are the small, artificial benchmark and the low statistical power.
+
+Future work, in order of value: (1) a larger and independently written benchmark, ideally including real historical fixes in Spring applications, with at least 100 cases for the retrieval comparison; (2) a second base application and the SpotBugs/Find Security Bugs re-scan on every run; (3) Track B cases that require Java code changes (for example the Spring Boot 2 to 3 migration); (4) a knowledge base of an organization's own prior fixes; (5) an open-weights local model; and (6) a human study of patch review effort.
+
+\section*{Statement on AI Assistance}
+The author directed the work and chose the research questions, scope and design. The code, benchmark cases and the first drafts of the analysis were produced with an AI coding assistant (Claude Code) under the author's direction, and the experiments themselves use Google Gemini models as the systems under study. The author reviewed the results and this report. This statement should be checked against the course policy before submission.
+
+\section*{Availability}
+Code, benchmark, configurations and stored results: \url{https://github.com/nrjsingh1/spring-remediate} (private until grades are final). The report's numbers are generated by \code{scripts/make\_report\_tables.py} and its figures by \code{report/make\_figures.py} from stored run results. The model response cache is kept locally; with it, every reported run replays without API calls.
+
+\begin{thebibliography}{99}\small
+\bibitem{pearce2023zeroshot} H.~Pearce, B.~Tan, B.~Ahmad, R.~Karri, B.~Dolan-Gavitt. Examining zero-shot vulnerability repair with large language models. \emph{IEEE Symposium on Security and Privacy (SP)}, 2023. doi:10.1109/SP46215.2023.10179420.
+\bibitem{wu2023neural} Y.~Wu et al. How effective are neural networks for fixing security vulnerabilities. \emph{Proc.\ ISSTA}, 2023. doi:10.1145/3597926.3598135. arXiv:2305.18607.
+\bibitem{fu2022vulrepair} M.~Fu, C.~Tantithamthavorn, T.~Le, V.~Nguyen, D.~Phung. VulRepair: a T5-based automated software vulnerability repair. \emph{Proc.\ ESEC/FSE}, 2022, pp.\ 935--947. doi:10.1145/3540250.3549098.
+\bibitem{antal2025context} G.~Antal, B.~Bogenf\"urst, R.~Ferenc, P.~Hegedűs. Identifying helpful context for LLM-based vulnerability repair: a preliminary study. arXiv:2506.11561, 2025.
+\bibitem{bui2022vul4j} Q.-C.~Bui, R.~Scandariato, N.~D\'iaz~Ferreyra. Vul4J: a dataset of reproducible Java vulnerabilities geared towards the study of program repair techniques. \emph{Proc.\ MSR (Data Showcase)}, 2022. \url{https://github.com/tuhh-softsec/vul4j}.
+\bibitem{bui2024apr4vul} Q.-C.~Bui, R.~Paramitha, D.-L.~Vu, F.~Massacci, R.~Scandariato. APR4Vul: an empirical study of automatic program repair techniques on real-world Java vulnerabilities. \emph{Empirical Software Engineering}, 29(1):18, 2024.
+\bibitem{wang2023rapgen} W.~Wang, Y.~Wang, S.~Joty, S.~C.~H. Hoi. RAP-Gen: retrieval-augmented patch generation with CodeT5 for automatic program repair. \emph{Proc.\ ESEC/FSE}, 2023. arXiv:2309.06057.
+\bibitem{chen2024selfdebug} X.~Chen, M.~Lin, N.~Sch\"arli, D.~Zhou. Teaching large language models to self-debug. \emph{Proc.\ ICLR}, 2024. arXiv:2304.05128.
+\bibitem{lewis2020rag} P.~Lewis et al. Retrieval-augmented generation for knowledge-intensive NLP tasks. \emph{Advances in Neural Information Processing Systems 33 (NeurIPS)}, 2020. arXiv:2005.11401.
+\bibitem{monperrus2018bibliography} M.~Monperrus. Automatic software repair: a bibliography. \emph{ACM Computing Surveys}, 51(1):17, 2018. doi:10.1145/3105906.
+\bibitem{efron1979bootstrap} B.~Efron. Bootstrap methods: another look at the jackknife. \emph{The Annals of Statistics}, 7(1):1--26, 1979. doi:10.1214/aos/1176344552.
+\bibitem{mcnemar1947} Q.~McNemar. Note on the sampling error of the difference between correlated proportions or percentages. \emph{Psychometrika}, 12(2):153--157, 1947. doi:10.1007/BF02295996.
+\bibitem{petclinicms} Spring PetClinic Microservices (application). \url{https://github.com/spring-petclinic/spring-petclinic-microservices}.
+\bibitem{owasp} OWASP Cheat Sheet Series. \url{https://github.com/OWASP/CheatSheetSeries} (CC BY-SA 4.0).
+\bibitem{cwe} MITRE. Common Weakness Enumeration, v5.0. \url{https://cwe.mitre.org}.
+\bibitem{springboot} Spring Boot reference documentation, version 2.7.18. \url{https://github.com/spring-projects/spring-boot} (Apache-2.0).
+\bibitem{maven} Apache Maven. Introduction to the dependency mechanism. \url{https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html}.
+\bibitem{semgrep} Semgrep (static analysis) and the semgrep-rules repository. \url{https://semgrep.dev}.
+\bibitem{trivy} Trivy vulnerability scanner. \url{https://github.com/aquasecurity/trivy}.
+\bibitem{chroma} Chroma (open-source embedding database). \url{https://www.trychroma.com}.
+\end{thebibliography}
+
+\appendix
+\section{Development-set results}\label{app:dev}
+\begin{table}[H]
+\centering\small
+\begin{tabular}{lcccc}
+\toprule
+Config & Fully correct & pass@1 & pass@3 & Runs\\
+\midrule
+B0 & 0.86 & 0.92 & 0.92 & 36\\
+R1 & 0.94 & 0.92 & 1.00 & 36\\
+R2 & 0.75 & 0.75 & 0.75 & 36\\
+R3 & 0.92 & 0.83 & 1.00 & 36\\
+\bottomrule
+\end{tabular}
+\caption{Repair results on the 12 development cases (three repeats). R3+F and the strong-model runs were run on held-out cases only.}
+\end{table}
+Paired comparisons on the development set (12 cases): B0 vs.\ R1 gain $+0.08$, CI $[-0.08,+0.31]$, $p=0.5$; B0 vs.\ R2 $-0.11$, CI $[-0.28,0.00]$, $p=1.0$; B0 vs.\ R3 $+0.06$, CI $[-0.17,+0.31]$, $p=1.0$; R1 vs.\ R3 $-0.03$, CI $[-0.11,+0.06]$, $p=1.0$. None is significant. Development detection (12 cases): D0 recall 0.50, D1 1.00, D2 0.94, D3 0.94. Development end to end: D3 then R3 detected 0.94, fixed 0.78; D0 then B0 detected 0.50, fixed 0.31.
+
+\section{Detection details by split}
+\begin{table}[H]
+\centering\small
+\begin{tabular}{lcccccc}
+\toprule
+& \multicolumn{3}{c}{Development (12)} & \multicolumn{3}{c}{Held-out (28)}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Config & Recall & F1 & Fixed-code & Recall & F1 & Fixed-code\\
+\midrule
+D0 & 0.50 & 0.67 & 0.42 & 0.43 & 0.60 & 0.14\\
+D1 & 1.00 & 1.00 & 0.03 & 0.98 & 0.99 & 0.05\\
+D2 & 0.94 & 0.97 & 0.00 & 0.96 & 0.98 & 0.11\\
+D3 & 0.94 & 0.97 & 0.00 & 0.96 & 0.98 & 0.07\\
+D3S & -- & -- & -- & 1.00 & 1.00 & 0.14\\
+\bottomrule
+\end{tabular}
+\caption{Detection by split. ``Fixed-code'': mean findings per case on the repaired version. Precision is 1.00 throughout.}
+\end{table}
+
+\section{End-to-end results by split}
+\begin{table}[H]
+\centering\small
+\begin{tabular}{llccc}
+\toprule
+Pipeline & Set & Detected & Fixed end to end & Fixed given detected\\
+\midrule
+D3 $\rightarrow$ R3 & all (120 runs) & 0.96 & 0.81 & 0.84\\
+ & development & 0.94 & 0.78 & 0.82\\
+ & held-out & 0.96 & 0.82 & 0.85\\
+D0 $\rightarrow$ B0 & all (120 runs) & 0.45 & 0.34 & 0.76\\
+ & development & 0.50 & 0.31 & 0.61\\
+ & held-out & 0.43 & 0.36 & 0.83\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Repair outcome counts}
+\begin{table}[H]
+\centering\small
+\begin{tabular}{lccccc}
+\toprule
+Outcome (held-out runs) & B0 & R1 & R2 & R3 & R3+F\\
+\midrule
+Fully correct & 62 & 69 & 67 & 71 & 80\\
+Vulnerability remains & 6 & 6 & 3 & 3 & 1\\
+Removed, but behaviour broken & 12 & 3 & 8 & 3 & 3\\
+Does not compile & 3 & 6 & 6 & 4 & 0\\
+Edit could not be applied & 1 & 0 & 0 & 3 & 0\\
+\bottomrule
+\end{tabular}
+\caption{Outcome of each of the 84 held-out runs per configuration (one category per run).}
+\end{table}
+
+\section{Prompt templates}\label{app:prompts}
+\paragraph{System prompt (repair, Track A).} \emph{``You are a senior Java security engineer fixing a vulnerability in a Spring Boot 4 (Java 17) microservice. Be precise and minimal.''}
+\paragraph{User prompt (B0).} \emph{``Vulnerability: <weakness> (<CWE>). File: <path>. Vulnerable lines: <start> to <end> (method/area: <method>). File content (the line numbers and the | separator on the left are not part of the file): <numbered file>. Fix the vulnerability.''} followed by the edit-block format: one or more blocks of the form \code{<<<<<<< SEARCH} (exact lines to replace), \code{=======}, replacement lines, \code{>>>>>>> REPLACE}, and nothing else. R1--R3 add the retrieved chunks before the instruction; R3+F adds the failure output of the previous attempt.
+\paragraph{User prompt (Track B).} \emph{``A dependency scanner (Trivy) reports vulnerable libraries in this Spring Boot 2.7 application (Maven, built with JDK 17): <findings>. File: pom.xml <numbered file>. Fix the vulnerable dependencies so that these CVEs are no longer reported, without breaking the build or the tests. Prefer the smallest safe change.''} BR1 inserts the retrieved documentation before the instruction.
+
+\end{document}
