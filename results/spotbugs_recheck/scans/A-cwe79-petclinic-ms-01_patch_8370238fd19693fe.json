@@ -1,0 +1,43 @@
+{
+ "case": "A-cwe79-petclinic-ms-01",
+ "kind": "patch",
+ "findings": [
+  {
+   "type": "ENTITY_LEAK",
+   "cls": "org.springframework.samples.petclinic.customers.web.OwnerResource",
+   "line": 60,
+   "cwe": 212,
+   "in_scope": false
+  },
+  {
+   "type": "ENTITY_LEAK",
+   "cls": "org.springframework.samples.petclinic.customers.web.OwnerResource",
+   "line": 77,
+   "cwe": 212,
+   "in_scope": false
+  },
+  {
+   "type": "ENTITY_LEAK",
+   "cls": "org.springframework.samples.petclinic.customers.web.OwnerResource",
+   "line": 69,
+   "cwe": 212,
+   "in_scope": false
+  },
+  {
+   "type": "ENTITY_LEAK",
+   "cls": "org.springframework.samples.petclinic.customers.web.PetResource",
+   "line": 52,
+   "cwe": 212,
+   "in_scope": false
+  },
+  {
+   "type": "ENTITY_LEAK",
+   "cls": "org.springframework.samples.petclinic.customers.web.PetResource",
+   "line": 61,
+   "cwe": 212,
+   "in_scope": false
+  }
+ ],
+ "error": null,
+ "seconds": 7.1
+}

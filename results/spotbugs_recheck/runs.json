@@ -1,0 +1,4442 @@
+[
+ {
+  "case": "A-cwe200-petclinic-ms-01",
+  "kind": "reference",
+  "config": null,
+  "rep": null,
+  "scan": "492eb2e2b8653be4",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe200-petclinic-ms-01",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 0,
+  "scan": "b4ee286d7c84c9fc",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe200-petclinic-ms-01",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 1,
+  "scan": "b4ee286d7c84c9fc",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe200-petclinic-ms-01",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 2,
+  "scan": "26caae357ab63c80",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe200-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 0,
+  "scan": "b4ee286d7c84c9fc",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe200-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 1,
+  "scan": "b4ee286d7c84c9fc",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe200-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 2,
+  "scan": "b4ee286d7c84c9fc",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe200-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 0,
+  "scan": "26caae357ab63c80",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe200-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 1,
+  "scan": "b4ee286d7c84c9fc",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe200-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 2,
+  "scan": "26caae357ab63c80",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe200-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 0,
+  "scan": "b4ee286d7c84c9fc",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe200-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 1,
+  "scan": "b4ee286d7c84c9fc",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe200-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 2,
+  "scan": "b4ee286d7c84c9fc",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe200-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 0,
+  "scan": "b4ee286d7c84c9fc",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe200-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 1,
+  "scan": "b4ee286d7c84c9fc",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe200-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 2,
+  "scan": "b4ee286d7c84c9fc",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe200-petclinic-ms-01",
+  "kind": "patch",
+  "config": "B0S",
+  "rep": 0,
+  "scan": "4467306ae401c59d",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe200-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R3S",
+  "rep": 0,
+  "scan": "4467306ae401c59d",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe200-petclinic-ms-04",
+  "kind": "reference",
+  "config": null,
+  "rep": null,
+  "scan": "b20607528a3b5ce3",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe200-petclinic-ms-04",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 0,
+  "scan": "dbbdda3e8013d76f",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe200-petclinic-ms-04",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 1,
+  "scan": "dbbdda3e8013d76f",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe200-petclinic-ms-04",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 2,
+  "scan": "53f44768ac14a134",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe200-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 0,
+  "scan": "53f44768ac14a134",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe200-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 1,
+  "scan": "17e356b030bff90f",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe200-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 2,
+  "scan": "53f44768ac14a134",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe200-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 0,
+  "scan": "34a34afa9b81511e",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe200-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 1,
+  "scan": "f8c01f55cb8d75f4",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe200-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 2,
+  "scan": "dbbdda3e8013d76f",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe200-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 0,
+  "scan": "53f44768ac14a134",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe200-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 1,
+  "scan": "53f44768ac14a134",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe200-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 2,
+  "scan": "2b79abbeb34f7a8c",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe200-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 0,
+  "scan": "53f44768ac14a134",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe200-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 1,
+  "scan": "53f44768ac14a134",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe200-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 2,
+  "scan": "2b79abbeb34f7a8c",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe200-petclinic-ms-04",
+  "kind": "patch",
+  "config": "B0S",
+  "rep": 0,
+  "scan": "2b79abbeb34f7a8c",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe200-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R3S",
+  "rep": 0,
+  "scan": "2b79abbeb34f7a8c",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe200-petclinic-ms-05",
+  "kind": "reference",
+  "config": null,
+  "rep": null,
+  "scan": "5352939a90e27cef",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe200-petclinic-ms-05",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 0,
+  "scan": "0cdf2ae4bdfcbb96",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe200-petclinic-ms-05",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 1,
+  "scan": "0cdf2ae4bdfcbb96",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe200-petclinic-ms-05",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 2,
+  "scan": "0cdf2ae4bdfcbb96",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe200-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 0,
+  "scan": "0cdf2ae4bdfcbb96",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe200-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 1,
+  "scan": "0cdf2ae4bdfcbb96",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe200-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 2,
+  "scan": "0cdf2ae4bdfcbb96",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe200-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 0,
+  "scan": "0cdf2ae4bdfcbb96",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe200-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 1,
+  "scan": "0cdf2ae4bdfcbb96",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe200-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 2,
+  "scan": "0cdf2ae4bdfcbb96",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe200-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 0,
+  "scan": "0cdf2ae4bdfcbb96",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe200-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 1,
+  "scan": "0cdf2ae4bdfcbb96",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe200-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 2,
+  "scan": "0cdf2ae4bdfcbb96",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe200-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 0,
+  "scan": "0cdf2ae4bdfcbb96",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe200-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 1,
+  "scan": "0cdf2ae4bdfcbb96",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe200-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 2,
+  "scan": "0cdf2ae4bdfcbb96",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe200-petclinic-ms-05",
+  "kind": "patch",
+  "config": "B0S",
+  "rep": 0,
+  "scan": "0cdf2ae4bdfcbb96",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe200-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R3S",
+  "rep": 0,
+  "scan": "0cdf2ae4bdfcbb96",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe22-petclinic-ms-03",
+  "kind": "reference",
+  "config": null,
+  "rep": null,
+  "scan": "ff1ec94b85cdc584",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe22-petclinic-ms-03",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 0,
+  "scan": "0fe97816172d2553",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe22-petclinic-ms-03",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 1,
+  "scan": "0fe97816172d2553",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe22-petclinic-ms-03",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 2,
+  "scan": "0fe97816172d2553",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe22-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 0,
+  "scan": "0fe97816172d2553",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe22-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 1,
+  "scan": "0fe97816172d2553",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe22-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 2,
+  "scan": "0fe97816172d2553",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe22-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 0,
+  "scan": "a061297d4ff54467",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe22-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 1,
+  "scan": "cd779f352fbeaf4f",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe22-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 2,
+  "scan": "a061297d4ff54467",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe22-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 0,
+  "scan": "a061297d4ff54467",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe22-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 1,
+  "scan": "0fe97816172d2553",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe22-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 2,
+  "scan": "0fe97816172d2553",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe22-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 0,
+  "scan": "a061297d4ff54467",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe22-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 1,
+  "scan": "0fe97816172d2553",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe22-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 2,
+  "scan": "0fe97816172d2553",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe22-petclinic-ms-03",
+  "kind": "patch",
+  "config": "B0S",
+  "rep": 0,
+  "scan": "db9bcff43139dc98",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe22-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R3S",
+  "rep": 0,
+  "scan": "db9bcff43139dc98",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe22-petclinic-ms-04",
+  "kind": "reference",
+  "config": null,
+  "rep": null,
+  "scan": "6ec1c84a201ad237",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe22-petclinic-ms-04",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 0,
+  "scan": "831c34b4cfb86c8a",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe22-petclinic-ms-04",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 1,
+  "scan": "831c34b4cfb86c8a",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe22-petclinic-ms-04",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 2,
+  "scan": "831c34b4cfb86c8a",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe22-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 0,
+  "scan": "7a65f47e753776fb",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe22-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 1,
+  "scan": "2db46cab09746986",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe22-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 2,
+  "scan": "2db46cab09746986",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe22-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 0,
+  "scan": "2db46cab09746986",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe22-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 1,
+  "scan": "2db46cab09746986",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe22-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 2,
+  "scan": "2db46cab09746986",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe22-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 0,
+  "scan": "fe30ada17c3c9bb3",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe22-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 1,
+  "scan": "2db46cab09746986",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe22-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 2,
+  "scan": "fe30ada17c3c9bb3",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe22-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 0,
+  "scan": "fe30ada17c3c9bb3",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe22-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 1,
+  "scan": "2db46cab09746986",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe22-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 2,
+  "scan": "fe30ada17c3c9bb3",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe22-petclinic-ms-04",
+  "kind": "patch",
+  "config": "B0S",
+  "rep": 0,
+  "scan": "3774c9fd76419604",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe22-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R3S",
+  "rep": 0,
+  "scan": "1dc738f9d4fd0387",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe22-petclinic-ms-05",
+  "kind": "reference",
+  "config": null,
+  "rep": null,
+  "scan": "9f9d8a211fd29820",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe22-petclinic-ms-05",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 0,
+  "scan": "a9b70aaf4610274d",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe22-petclinic-ms-05",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 1,
+  "scan": "1a88865f43fd552c",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe22-petclinic-ms-05",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 2,
+  "scan": "a9b70aaf4610274d",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe22-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 0,
+  "scan": "3f47403dad59fb48",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe22-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 1,
+  "scan": "6a8037b0c894d54d",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe22-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 2,
+  "scan": "3f47403dad59fb48",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe22-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 0,
+  "scan": "63d2357edbc20f42",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe22-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 1,
+  "scan": "6acaa05b611bc06b",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe22-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 2,
+  "scan": "23f0aa549ce29c09",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe22-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 0,
+  "scan": "027bce88c21cad87",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe22-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 1,
+  "scan": "746f35b32cdc1228",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe22-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 2,
+  "scan": "b03675a6115ba3d1",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe22-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 0,
+  "scan": "027bce88c21cad87",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe22-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 1,
+  "scan": "746f35b32cdc1228",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe22-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 2,
+  "scan": "b03675a6115ba3d1",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe22-petclinic-ms-05",
+  "kind": "patch",
+  "config": "B0S",
+  "rep": 0,
+  "scan": "e0253ec33b370d90",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe22-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R3S",
+  "rep": 0,
+  "scan": "f65c3839eeec3fdc",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe352-petclinic-ms-01",
+  "kind": "reference",
+  "config": null,
+  "rep": null,
+  "scan": "c637b54b8fe6b340",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe352-petclinic-ms-01",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 0,
+  "scan": "36ba099288a227b4",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe352-petclinic-ms-01",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 1,
+  "scan": "36ba099288a227b4",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe352-petclinic-ms-01",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 2,
+  "scan": "36ba099288a227b4",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe352-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 0,
+  "scan": "36ba099288a227b4",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe352-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 1,
+  "scan": "36ba099288a227b4",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe352-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 2,
+  "scan": "36ba099288a227b4",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe352-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 1,
+  "scan": "36ba099288a227b4",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe352-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 2,
+  "scan": "527a881a560d28a5",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe352-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 0,
+  "scan": "36ba099288a227b4",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe352-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 1,
+  "scan": "36ba099288a227b4",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe352-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 2,
+  "scan": "36ba099288a227b4",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe352-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 0,
+  "scan": "36ba099288a227b4",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe352-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 1,
+  "scan": "36ba099288a227b4",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe352-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 2,
+  "scan": "36ba099288a227b4",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe352-petclinic-ms-01",
+  "kind": "patch",
+  "config": "B0S",
+  "rep": 0,
+  "scan": "36ba099288a227b4",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe352-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R3S",
+  "rep": 0,
+  "scan": "527a881a560d28a5",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe352-petclinic-ms-03",
+  "kind": "reference",
+  "config": null,
+  "rep": null,
+  "scan": "4ceac0e5a93c1734",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe352-petclinic-ms-03",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 0,
+  "scan": "a51685aaed02dbda",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe352-petclinic-ms-03",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 1,
+  "scan": "a51685aaed02dbda",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe352-petclinic-ms-03",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 2,
+  "scan": "a51685aaed02dbda",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe352-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 0,
+  "scan": "a51685aaed02dbda",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe352-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 1,
+  "scan": "a51685aaed02dbda",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe352-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 2,
+  "scan": "a51685aaed02dbda",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe352-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 0,
+  "scan": "a51685aaed02dbda",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe352-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 1,
+  "scan": "a51685aaed02dbda",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe352-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 2,
+  "scan": "a51685aaed02dbda",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe352-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 0,
+  "scan": "a51685aaed02dbda",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe352-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 1,
+  "scan": "a51685aaed02dbda",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe352-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 2,
+  "scan": "a51685aaed02dbda",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe352-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 0,
+  "scan": "a51685aaed02dbda",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe352-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 1,
+  "scan": "a51685aaed02dbda",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe352-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 2,
+  "scan": "a51685aaed02dbda",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe352-petclinic-ms-03",
+  "kind": "patch",
+  "config": "B0S",
+  "rep": 0,
+  "scan": "258d7e17a2e2516a",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe352-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R3S",
+  "rep": 0,
+  "scan": "258d7e17a2e2516a",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe352-petclinic-ms-04",
+  "kind": "reference",
+  "config": null,
+  "rep": null,
+  "scan": "17d05a2fbcd90a2e",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe352-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 0,
+  "scan": "e2ce30c2fef5f109",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe352-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 1,
+  "scan": "e2ce30c2fef5f109",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe352-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 2,
+  "scan": "e2ce30c2fef5f109",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe352-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 0,
+  "scan": "e2ce30c2fef5f109",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe352-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 1,
+  "scan": "e2ce30c2fef5f109",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe352-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 2,
+  "scan": "e2ce30c2fef5f109",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe352-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 0,
+  "scan": "e2ce30c2fef5f109",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe352-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 1,
+  "scan": "e2ce30c2fef5f109",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe352-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 2,
+  "scan": "e2ce30c2fef5f109",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe352-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 0,
+  "scan": "e2ce30c2fef5f109",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe352-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 1,
+  "scan": "e2ce30c2fef5f109",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe352-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 2,
+  "scan": "e2ce30c2fef5f109",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe352-petclinic-ms-04",
+  "kind": "patch",
+  "config": "B0S",
+  "rep": 0,
+  "scan": "e2ce30c2fef5f109",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe352-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R3S",
+  "rep": 0,
+  "scan": "e2ce30c2fef5f109",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe502-petclinic-ms-01",
+  "kind": "reference",
+  "config": null,
+  "rep": null,
+  "scan": "edae360810b5bb28",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe502-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 0,
+  "scan": "16d9f9b7a0038056",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe502-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 1,
+  "scan": "c90b691fc19818b5",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe502-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 2,
+  "scan": "9a54496b2f1362b4",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe502-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 0,
+  "scan": "93cea0a3254830e6",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe502-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 0,
+  "scan": "93cea0a3254830e6",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe502-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 1,
+  "scan": "44cd9c67d389525c",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe502-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 2,
+  "scan": "44cd9c67d389525c",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe502-petclinic-ms-01",
+  "kind": "patch",
+  "config": "B0S",
+  "rep": 0,
+  "scan": "0e8630e930bf1a15",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe502-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R3S",
+  "rep": 0,
+  "scan": "617fd8e1489d7a91",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe502-petclinic-ms-03",
+  "kind": "reference",
+  "config": null,
+  "rep": null,
+  "scan": "d2adfd05fa5a9d1b",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe502-petclinic-ms-03",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 0,
+  "scan": "71bd7d17f07a5323",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe502-petclinic-ms-03",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 1,
+  "scan": "71bd7d17f07a5323",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe502-petclinic-ms-03",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 2,
+  "scan": "71bd7d17f07a5323",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe502-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 0,
+  "scan": "71bd7d17f07a5323",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe502-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 1,
+  "scan": "71bd7d17f07a5323",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe502-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 2,
+  "scan": "71bd7d17f07a5323",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe502-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 0,
+  "scan": "f25d6e2bf3cd9222",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe502-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 1,
+  "scan": "f25d6e2bf3cd9222",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe502-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 2,
+  "scan": "f25d6e2bf3cd9222",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe502-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 0,
+  "scan": "19f6d2fc0f8724b6",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe502-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 1,
+  "scan": "1e2936c8c6313ea6",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe502-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 2,
+  "scan": "19f6d2fc0f8724b6",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe502-petclinic-ms-03",
+  "kind": "patch",
+  "config": "B0S",
+  "rep": 0,
+  "scan": "19f6d2fc0f8724b6",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe502-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R3S",
+  "rep": 0,
+  "scan": "19f6d2fc0f8724b6",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe502-petclinic-ms-04",
+  "kind": "reference",
+  "config": null,
+  "rep": null,
+  "scan": "bb024a8a50b98dc1",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe502-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 0,
+  "scan": "a739ec48dfa5f596",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe502-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 1,
+  "scan": "4d535818f9eaf18f",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe502-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 2,
+  "scan": "4d535818f9eaf18f",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe502-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 0,
+  "scan": "a739ec48dfa5f596",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe502-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 1,
+  "scan": "a739ec48dfa5f596",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe502-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 2,
+  "scan": "bb6b605b1932fc83",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe502-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 0,
+  "scan": "a739ec48dfa5f596",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe502-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 1,
+  "scan": "a739ec48dfa5f596",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe502-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 2,
+  "scan": "bb6b605b1932fc83",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe502-petclinic-ms-04",
+  "kind": "patch",
+  "config": "B0S",
+  "rep": 0,
+  "scan": "7d6868bd3d2d0242",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe502-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R3S",
+  "rep": 0,
+  "scan": "519e085c610ae032",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-02",
+  "kind": "reference",
+  "config": null,
+  "rep": null,
+  "scan": "5cafc4b1292b632a",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-02",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 0,
+  "scan": "d0514e64aef5b661",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-02",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 1,
+  "scan": "d0514e64aef5b661",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-02",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 2,
+  "scan": "d0514e64aef5b661",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-02",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 0,
+  "scan": "5bfea67f00225730",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-02",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 1,
+  "scan": "5bfea67f00225730",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-02",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 2,
+  "scan": "5bfea67f00225730",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-02",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 0,
+  "scan": "490bcc8be110272f",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-02",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 1,
+  "scan": "490bcc8be110272f",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-02",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 2,
+  "scan": "dbc23b52d3e6746b",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-02",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 0,
+  "scan": "490bcc8be110272f",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-02",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 1,
+  "scan": "490bcc8be110272f",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-02",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 2,
+  "scan": "dbc23b52d3e6746b",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-02",
+  "kind": "patch",
+  "config": "B0S",
+  "rep": 0,
+  "scan": "d0514e64aef5b661",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-02",
+  "kind": "patch",
+  "config": "R3S",
+  "rep": 0,
+  "scan": "2576a6103d71b334",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-03",
+  "kind": "reference",
+  "config": null,
+  "rep": null,
+  "scan": "4d51da03c2de7188",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-03",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 0,
+  "scan": "e13d49e8b9f59f0f",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-03",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 1,
+  "scan": "690a9121c125f1f1",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-03",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 2,
+  "scan": "690a9121c125f1f1",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 0,
+  "scan": "690a9121c125f1f1",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 1,
+  "scan": "690a9121c125f1f1",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 2,
+  "scan": "c133b3cbc9aa5e8a",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 0,
+  "scan": "9a71cf57c6e14f00",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 1,
+  "scan": "9a71cf57c6e14f00",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 2,
+  "scan": "9a71cf57c6e14f00",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 0,
+  "scan": "690a9121c125f1f1",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 1,
+  "scan": "a502f70d9cba7bab",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 2,
+  "scan": "a502f70d9cba7bab",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 0,
+  "scan": "690a9121c125f1f1",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 1,
+  "scan": "a502f70d9cba7bab",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 2,
+  "scan": "a502f70d9cba7bab",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-03",
+  "kind": "patch",
+  "config": "B0S",
+  "rep": 0,
+  "scan": "690a9121c125f1f1",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R3S",
+  "rep": 0,
+  "scan": "690a9121c125f1f1",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-04",
+  "kind": "reference",
+  "config": null,
+  "rep": null,
+  "scan": "9fc6d260186653e3",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-04",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 0,
+  "scan": "9bd39426b100c00d",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-04",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 1,
+  "scan": "2f48d6af5d13711e",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-04",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 2,
+  "scan": "49ba18890b9c0f99",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 0,
+  "scan": "221be5cae509d0f7",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 1,
+  "scan": "2eba58087f542879",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 2,
+  "scan": "98aa0c467c808beb",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 0,
+  "scan": "9bd39426b100c00d",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 1,
+  "scan": "9bd39426b100c00d",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 1,
+  "scan": "49ba18890b9c0f99",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 2,
+  "scan": "d94c2bd9a496ad5b",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 0,
+  "scan": "c167b4f08543befa",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 1,
+  "scan": "49ba18890b9c0f99",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 2,
+  "scan": "d94c2bd9a496ad5b",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-04",
+  "kind": "patch",
+  "config": "B0S",
+  "rep": 0,
+  "scan": "a9139a61684bb8fc",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R3S",
+  "rep": 0,
+  "scan": "dd7474ac9a7f62bc",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-05",
+  "kind": "reference",
+  "config": null,
+  "rep": null,
+  "scan": "831e7c1fe628ba1c",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-05",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 0,
+  "scan": "14b13ad3695822b9",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-05",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 1,
+  "scan": "3b1bb07da644811d",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-05",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 2,
+  "scan": "3b1bb07da644811d",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 1,
+  "scan": "91bf80db506dad56",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 0,
+  "scan": "c8aa03318c9f3101",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 1,
+  "scan": "c8aa03318c9f3101",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 2,
+  "scan": "c8aa03318c9f3101",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 0,
+  "scan": "e65b73d466c6dbfa",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 1,
+  "scan": "e65b73d466c6dbfa",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 2,
+  "scan": "e65b73d466c6dbfa",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 0,
+  "scan": "e65b73d466c6dbfa",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 1,
+  "scan": "e65b73d466c6dbfa",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 2,
+  "scan": "e65b73d466c6dbfa",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-05",
+  "kind": "patch",
+  "config": "B0S",
+  "rep": 0,
+  "scan": "8a999efae83744bd",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe611-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R3S",
+  "rep": 0,
+  "scan": "3baf3b80c360fdd3",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-01",
+  "kind": "reference",
+  "config": null,
+  "rep": null,
+  "scan": "c86381fe95b7ee5c",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 0,
+  "scan": "41193b43621878f8",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 1,
+  "scan": "41193b43621878f8",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 2,
+  "scan": "41193b43621878f8",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 0,
+  "scan": "02117bc7f77fd96a",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 1,
+  "scan": "8370238fd19693fe",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 2,
+  "scan": "02117bc7f77fd96a",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 0,
+  "scan": "02117bc7f77fd96a",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 1,
+  "scan": "8370238fd19693fe",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 2,
+  "scan": "02117bc7f77fd96a",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-01",
+  "kind": "patch",
+  "config": "B0S",
+  "rep": 0,
+  "scan": "41193b43621878f8",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R3S",
+  "rep": 0,
+  "scan": "41193b43621878f8",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-02",
+  "kind": "reference",
+  "config": null,
+  "rep": null,
+  "scan": "e1807a18e49b669c",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-02",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 0,
+  "scan": "12b60de2a129c01f",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-02",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 2,
+  "scan": "12b60de2a129c01f",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-02",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 0,
+  "scan": "12b60de2a129c01f",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-02",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 1,
+  "scan": "12b60de2a129c01f",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-02",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 2,
+  "scan": "12b60de2a129c01f",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-02",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 0,
+  "scan": "12b60de2a129c01f",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-02",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 1,
+  "scan": "12b60de2a129c01f",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-02",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 2,
+  "scan": "12b60de2a129c01f",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-02",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 0,
+  "scan": "712503d1c6ef3dcb",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-02",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 1,
+  "scan": "12b60de2a129c01f",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-02",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 2,
+  "scan": "712503d1c6ef3dcb",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-02",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 0,
+  "scan": "712503d1c6ef3dcb",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-02",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 1,
+  "scan": "12b60de2a129c01f",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-02",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 2,
+  "scan": "712503d1c6ef3dcb",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-02",
+  "kind": "patch",
+  "config": "B0S",
+  "rep": 0,
+  "scan": "12b60de2a129c01f",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-02",
+  "kind": "patch",
+  "config": "R3S",
+  "rep": 0,
+  "scan": "712503d1c6ef3dcb",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-04",
+  "kind": "reference",
+  "config": null,
+  "rep": null,
+  "scan": "3f7994f56ea85a97",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-04",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 0,
+  "scan": "16438353904f3a4d",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-04",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 1,
+  "scan": "16438353904f3a4d",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-04",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 2,
+  "scan": "7926dd1577480264",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 0,
+  "scan": "95f65eddec56c874",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 1,
+  "scan": "95f65eddec56c874",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 2,
+  "scan": "06bf3b8894bbba70",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 0,
+  "scan": "95f65eddec56c874",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 1,
+  "scan": "95f65eddec56c874",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 2,
+  "scan": "16438353904f3a4d",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 0,
+  "scan": "16438353904f3a4d",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 1,
+  "scan": "95f65eddec56c874",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 2,
+  "scan": "16438353904f3a4d",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 0,
+  "scan": "16438353904f3a4d",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 1,
+  "scan": "95f65eddec56c874",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 2,
+  "scan": "16438353904f3a4d",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-04",
+  "kind": "patch",
+  "config": "B0S",
+  "rep": 0,
+  "scan": "95f65eddec56c874",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-04",
+  "kind": "patch",
+  "config": "R3S",
+  "rep": 0,
+  "scan": "95f65eddec56c874",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-05",
+  "kind": "reference",
+  "config": null,
+  "rep": null,
+  "scan": "f9777624e20352bd",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-05",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 0,
+  "scan": "c285583ce1af1887",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-05",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 1,
+  "scan": "c285583ce1af1887",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-05",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 2,
+  "scan": "c285583ce1af1887",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 0,
+  "scan": "ecd27cc0e15ff4a1",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 1,
+  "scan": "ecd27cc0e15ff4a1",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 2,
+  "scan": "bca9a86c6a9d52b4",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 0,
+  "scan": "4deaa06232d8f75a",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 1,
+  "scan": "4deaa06232d8f75a",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 2,
+  "scan": "4deaa06232d8f75a",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 0,
+  "scan": "3ee00f71bf303d66",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 1,
+  "scan": "f581ef8e12f4c61b",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 2,
+  "scan": "cbc56c281e22a97a",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 0,
+  "scan": "3ee00f71bf303d66",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 1,
+  "scan": "f581ef8e12f4c61b",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 2,
+  "scan": "cbc56c281e22a97a",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-05",
+  "kind": "patch",
+  "config": "B0S",
+  "rep": 0,
+  "scan": "c285583ce1af1887",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe79-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R3S",
+  "rep": 0,
+  "scan": "46c50120967d898d",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-01",
+  "kind": "reference",
+  "config": null,
+  "rep": null,
+  "scan": "0dc6071d19db0a46",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 0,
+  "scan": "9cc3b7c2b32ab6c7",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 2,
+  "scan": "f62e8136d10f6124",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 0,
+  "scan": "9cc3b7c2b32ab6c7",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 2,
+  "scan": "f62e8136d10f6124",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 0,
+  "scan": "9cc3b7c2b32ab6c7",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 1,
+  "scan": "f62e8136d10f6124",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 2,
+  "scan": "f62e8136d10f6124",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-01",
+  "kind": "patch",
+  "config": "B0S",
+  "rep": 0,
+  "scan": "f62e8136d10f6124",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R3S",
+  "rep": 0,
+  "scan": "f62e8136d10f6124",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-02",
+  "kind": "reference",
+  "config": null,
+  "rep": null,
+  "scan": "0872279c3685ce25",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-02",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 0,
+  "scan": "e8100b8516c5833a",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-02",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 1,
+  "scan": "e8100b8516c5833a",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-02",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 2,
+  "scan": "e8100b8516c5833a",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-02",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 0,
+  "scan": "e8100b8516c5833a",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-02",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 1,
+  "scan": "e8100b8516c5833a",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-02",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 2,
+  "scan": "e8100b8516c5833a",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-02",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 0,
+  "scan": "e8100b8516c5833a",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-02",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 1,
+  "scan": "e8100b8516c5833a",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-02",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 2,
+  "scan": "e8100b8516c5833a",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-02",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 0,
+  "scan": "e8100b8516c5833a",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-02",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 1,
+  "scan": "e8100b8516c5833a",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-02",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 2,
+  "scan": "e8100b8516c5833a",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-02",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 0,
+  "scan": "e8100b8516c5833a",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-02",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 1,
+  "scan": "e8100b8516c5833a",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-02",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 2,
+  "scan": "e8100b8516c5833a",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-02",
+  "kind": "patch",
+  "config": "B0S",
+  "rep": 0,
+  "scan": "e8100b8516c5833a",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-02",
+  "kind": "patch",
+  "config": "R3S",
+  "rep": 0,
+  "scan": "e8100b8516c5833a",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-03",
+  "kind": "reference",
+  "config": null,
+  "rep": null,
+  "scan": "5ddec204b6ee23af",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-03",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 0,
+  "scan": "9529f8577fc5a2a5",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-03",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 1,
+  "scan": "d3f4183970f2bc0f",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-03",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 2,
+  "scan": "d3f4183970f2bc0f",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 0,
+  "scan": "9529f8577fc5a2a5",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 1,
+  "scan": "d3f4183970f2bc0f",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 2,
+  "scan": "d3f4183970f2bc0f",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 0,
+  "scan": "9529f8577fc5a2a5",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 1,
+  "scan": "d3f4183970f2bc0f",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 2,
+  "scan": "d3f4183970f2bc0f",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 0,
+  "scan": "9529f8577fc5a2a5",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 1,
+  "scan": "d3f4183970f2bc0f",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 2,
+  "scan": "d3f4183970f2bc0f",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 0,
+  "scan": "9529f8577fc5a2a5",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 1,
+  "scan": "d3f4183970f2bc0f",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 2,
+  "scan": "d3f4183970f2bc0f",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-03",
+  "kind": "patch",
+  "config": "B0S",
+  "rep": 0,
+  "scan": "d3f4183970f2bc0f",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R3S",
+  "rep": 0,
+  "scan": "d3f4183970f2bc0f",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-05",
+  "kind": "reference",
+  "config": null,
+  "rep": null,
+  "scan": "a987d4d1227f9cb7",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-05",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 0,
+  "scan": "c0aab84e5790fbd0",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-05",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 1,
+  "scan": "48707eddbcbadea4",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-05",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 2,
+  "scan": "48707eddbcbadea4",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 0,
+  "scan": "c0b599330a88c1f5",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 1,
+  "scan": "c0b599330a88c1f5",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 2,
+  "scan": "48707eddbcbadea4",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 0,
+  "scan": "c0aab84e5790fbd0",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 1,
+  "scan": "48707eddbcbadea4",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 2,
+  "scan": "48707eddbcbadea4",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 0,
+  "scan": "c0b599330a88c1f5",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 1,
+  "scan": "c0b599330a88c1f5",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 2,
+  "scan": "48707eddbcbadea4",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 0,
+  "scan": "c0b599330a88c1f5",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 1,
+  "scan": "c0b599330a88c1f5",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 2,
+  "scan": "48707eddbcbadea4",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-05",
+  "kind": "patch",
+  "config": "B0S",
+  "rep": 0,
+  "scan": "d6843b80a1d9babf",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe89-petclinic-ms-05",
+  "kind": "patch",
+  "config": "R3S",
+  "rep": 0,
+  "scan": "d6843b80a1d9babf",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe918-petclinic-ms-01",
+  "kind": "reference",
+  "config": null,
+  "rep": null,
+  "scan": "c0b6c3c8b49d7d49",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe918-petclinic-ms-01",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 0,
+  "scan": "6cedf773ce520a1d",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe918-petclinic-ms-01",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 1,
+  "scan": "3b99b8268fe83eb5",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe918-petclinic-ms-01",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 2,
+  "scan": "ba356e1a65f460d6",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe918-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 0,
+  "scan": "9b80d970a5b66b16",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe918-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 1,
+  "scan": "9b80d970a5b66b16",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe918-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 2,
+  "scan": "9b80d970a5b66b16",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe918-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 0,
+  "scan": "97fef2579805b863",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe918-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 1,
+  "scan": "cb95f99eb6b28dcd",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe918-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 2,
+  "scan": "6e8914d7b92c2870",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe918-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 0,
+  "scan": "44008327be916b25",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe918-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 1,
+  "scan": "97fef2579805b863",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe918-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 2,
+  "scan": "97fef2579805b863",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe918-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 0,
+  "scan": "44008327be916b25",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe918-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 1,
+  "scan": "97fef2579805b863",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe918-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 2,
+  "scan": "97fef2579805b863",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe918-petclinic-ms-01",
+  "kind": "patch",
+  "config": "B0S",
+  "rep": 0,
+  "scan": "135656e51f569640",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe918-petclinic-ms-01",
+  "kind": "patch",
+  "config": "R3S",
+  "rep": 0,
+  "scan": "0ca958e50c2caa23",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe918-petclinic-ms-02",
+  "kind": "reference",
+  "config": null,
+  "rep": null,
+  "scan": "3e6092348ad7ff61",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe918-petclinic-ms-02",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 0,
+  "scan": "3ef1a8a3ebcde79a",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe918-petclinic-ms-02",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 1,
+  "scan": "4e2f1a9b786ce41a",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe918-petclinic-ms-02",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 2,
+  "scan": "3ef1a8a3ebcde79a",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe918-petclinic-ms-02",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 0,
+  "scan": "4e2f1a9b786ce41a",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe918-petclinic-ms-02",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 1,
+  "scan": "4e2f1a9b786ce41a",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe918-petclinic-ms-02",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 2,
+  "scan": "4e2f1a9b786ce41a",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe918-petclinic-ms-02",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 0,
+  "scan": "3ef1a8a3ebcde79a",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe918-petclinic-ms-02",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 1,
+  "scan": "3ef1a8a3ebcde79a",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe918-petclinic-ms-02",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 2,
+  "scan": "3ef1a8a3ebcde79a",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe918-petclinic-ms-02",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 0,
+  "scan": "4e2f1a9b786ce41a",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe918-petclinic-ms-02",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 1,
+  "scan": "4e2f1a9b786ce41a",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe918-petclinic-ms-02",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 2,
+  "scan": "4e2f1a9b786ce41a",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe918-petclinic-ms-02",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 0,
+  "scan": "4e2f1a9b786ce41a",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe918-petclinic-ms-02",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 1,
+  "scan": "4e2f1a9b786ce41a",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe918-petclinic-ms-02",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 2,
+  "scan": "4e2f1a9b786ce41a",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe918-petclinic-ms-02",
+  "kind": "patch",
+  "config": "B0S",
+  "rep": 0,
+  "scan": "9129a82954fcabbc",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe918-petclinic-ms-02",
+  "kind": "patch",
+  "config": "R3S",
+  "rep": 0,
+  "scan": "9129a82954fcabbc",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe918-petclinic-ms-03",
+  "kind": "reference",
+  "config": null,
+  "rep": null,
+  "scan": "509c52cdba8df446",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe918-petclinic-ms-03",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 0,
+  "scan": "74c44540a437927d",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe918-petclinic-ms-03",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 1,
+  "scan": "740c4aa15a6457a0",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe918-petclinic-ms-03",
+  "kind": "patch",
+  "config": "B0",
+  "rep": 2,
+  "scan": "740c4aa15a6457a0",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe918-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 0,
+  "scan": "74c44540a437927d",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe918-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 1,
+  "scan": "740c4aa15a6457a0",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe918-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R1",
+  "rep": 2,
+  "scan": "546a351bee2595b0",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe918-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 0,
+  "scan": "74c44540a437927d",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe918-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 1,
+  "scan": "74c44540a437927d",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe918-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R2",
+  "rep": 2,
+  "scan": "740c4aa15a6457a0",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe918-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 0,
+  "scan": "4d876aaf33055526",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe918-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 1,
+  "scan": "740c4aa15a6457a0",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe918-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R3",
+  "rep": 2,
+  "scan": "4d876aaf33055526",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe918-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 0,
+  "scan": "4d876aaf33055526",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe918-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 1,
+  "scan": "740c4aa15a6457a0",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe918-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R3F",
+  "rep": 2,
+  "scan": "4d876aaf33055526",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe918-petclinic-ms-03",
+  "kind": "patch",
+  "config": "B0S",
+  "rep": 0,
+  "scan": "b1b087f97eb2c36a",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe918-petclinic-ms-03",
+  "kind": "patch",
+  "config": "R3S",
+  "rep": 0,
+  "scan": "a39aeb4799610503",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ },
+ {
+  "case": "A-cwe918-petclinic-ms-04",
+  "kind": "reference",
+  "config": null,
+  "rep": null,
+  "scan": "451bbf9620e581b6",
+  "error": null,
+  "new_primary": [],
+  "new_security": []
+ }
+]

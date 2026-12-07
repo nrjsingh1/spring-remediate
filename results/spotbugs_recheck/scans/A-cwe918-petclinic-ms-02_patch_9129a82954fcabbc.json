@@ -1,0 +1,22 @@
+{
+ "case": "A-cwe918-petclinic-ms-02",
+ "kind": "patch",
+ "findings": [
+  {
+   "type": "URLCONNECTION_SSRF_FD",
+   "cls": "org.springframework.samples.petclinic.vets.web.LinkPreviewResource",
+   "line": 20,
+   "cwe": 918,
+   "in_scope": true
+  },
+  {
+   "type": "ENTITY_LEAK",
+   "cls": "org.springframework.samples.petclinic.vets.web.VetResource",
+   "line": 47,
+   "cwe": 212,
+   "in_scope": false
+  }
+ ],
+ "error": null,
+ "seconds": 6.6
+}

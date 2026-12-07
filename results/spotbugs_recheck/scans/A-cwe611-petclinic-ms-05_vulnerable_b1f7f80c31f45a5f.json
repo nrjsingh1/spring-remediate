@@ -1,0 +1,22 @@
+{
+ "case": "A-cwe611-petclinic-ms-05",
+ "kind": "vulnerable",
+ "findings": [
+  {
+   "type": "ENTITY_LEAK",
+   "cls": "org.springframework.samples.petclinic.vets.web.VetResource",
+   "line": 47,
+   "cwe": 212,
+   "in_scope": false
+  },
+  {
+   "type": "XXE_DOCUMENT",
+   "cls": "org.springframework.samples.petclinic.vets.web.XmlFormResource",
+   "line": 20,
+   "cwe": 611,
+   "in_scope": true
+  }
+ ],
+ "error": null,
+ "seconds": 6.5
+}

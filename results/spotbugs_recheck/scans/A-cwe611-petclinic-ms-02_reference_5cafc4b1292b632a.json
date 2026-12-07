@@ -1,0 +1,22 @@
+{
+ "case": "A-cwe611-petclinic-ms-02",
+ "kind": "reference",
+ "findings": [
+  {
+   "type": "XXE_SAXPARSER",
+   "cls": "org.springframework.samples.petclinic.vets.web.VetImportResource",
+   "line": 24,
+   "cwe": 611,
+   "in_scope": true
+  },
+  {
+   "type": "ENTITY_LEAK",
+   "cls": "org.springframework.samples.petclinic.vets.web.VetResource",
+   "line": 47,
+   "cwe": 212,
+   "in_scope": false
+  }
+ ],
+ "error": null,
+ "seconds": 6.9
+}

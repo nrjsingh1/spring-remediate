@@ -1,0 +1,43 @@
+{
+ "case": "A-cwe89-petclinic-ms-03",
+ "kind": "reference",
+ "findings": [
+  {
+   "type": "CRLF_INJECTION_LOGS",
+   "cls": "org.springframework.samples.petclinic.visits.web.VisitResource",
+   "line": 63,
+   "cwe": 117,
+   "in_scope": false
+  },
+  {
+   "type": "ENTITY_LEAK",
+   "cls": "org.springframework.samples.petclinic.visits.web.VisitResource",
+   "line": 62,
+   "cwe": 212,
+   "in_scope": false
+  },
+  {
+   "type": "ENTITY_LEAK",
+   "cls": "org.springframework.samples.petclinic.visits.web.VisitResource",
+   "line": 69,
+   "cwe": 212,
+   "in_scope": false
+  },
+  {
+   "type": "ENTITY_MASS_ASSIGNMENT",
+   "cls": "org.springframework.samples.petclinic.visits.web.VisitResource",
+   "line": 62,
+   "cwe": 915,
+   "in_scope": false
+  },
+  {
+   "type": "ENTITY_LEAK",
+   "cls": "org.springframework.samples.petclinic.visits.web.VisitSearchResource",
+   "line": 20,
+   "cwe": 212,
+   "in_scope": false
+  }
+ ],
+ "error": null,
+ "seconds": 8.8
+}
