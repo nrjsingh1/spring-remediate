@@ -24,7 +24,7 @@
 \emergencystretch=2em
 
 \title{Evaluating Retrieval-Augmented Generation for Automated\\Vulnerability Remediation in Spring Boot Microservices\\[4pt]\large An Experimental Study with an Executable Benchmark}
-\author{Neeraj Kumar Singh\\Department of Computer Science, Montclair State University\\Research Methods in Computing, Fall 2026}
+\author{Neeraj Kumar Singh\\Department of Computer Science, Montclair State University\\CSIT 696 Research Methods in Computing, Fall 2026}
 \date{}
 
 \begin{document}
@@ -33,7 +33,7 @@
 {\Large\bfseries Evaluating Retrieval-Augmented Generation for Automated\\Vulnerability Remediation in Spring Boot Microservices\par}
 \vspace{4pt}{\large An Experimental Study with an Executable Benchmark\par}
 \vspace{8pt}{\normalsize Neeraj Kumar Singh\par}
-{\small Department of Computer Science, Montclair State University\\Research Methods in Computing, Fall 2026\par}
+{\small Department of Computer Science, Montclair State University\\CSIT 696 Research Methods in Computing, Fall 2026\par}
 \vspace{8pt}
 \parbox{0.9\textwidth}{\small\textbf{Abstract.} Fixing known vulnerabilities by hand is slow and can break working code. I ask whether a large language model (LLM), with and without retrieval of secure-coding guidance and real fixes, can detect and repair vulnerabilities in a Spring Boot microservice application. I built an executable benchmark of 40 injected code-level vulnerabilities of eight weakness types in \emph{spring-petclinic-microservices}, each with a security test and functional tests, plus 10 vulnerable-dependency cases. A repair is fully correct only if it applies, builds, passes the security test and keeps the selected functional tests passing. The LLM detects 96--98\% of the vulnerabilities against 45\% for Semgrep; it finds 22 that Semgrep misses and Semgrep finds none that it misses (exact McNemar $p<10^{-6}$). End to end, the LLM pipeline fixes 0.83 of the vulnerabilities against 0.34 for the scanner pipeline ($p<10^{-5}$). Retrieval showed no significant benefit for repair: with the vulnerable location given, the rate is 0.77 without retrieval and 0.83--0.88 with it, and gains above about 0.26 are unlikely. A pre-registered run with a weaker local 7B model removed the ceiling (0.33 without retrieval) but again showed no retrieval benefit ($-0.10$, 95\% CI $[-0.23,+0.02]$). A feedback loop and a stronger model both reach 0.96, but retrying without feedback comes within one case of the feedback loop. For dependency upgrades, a rule-based version bump (0.70) beats an LLM editing \code{pom.xml} (0.27, or 0.50 with retrieved documentation). The main limits are one author, one small application, injected vulnerabilities and 28 held-out cases.}
 \end{center}
