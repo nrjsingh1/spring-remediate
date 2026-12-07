@@ -448,9 +448,6 @@ On an executable benchmark of injected Spring Boot vulnerabilities, hosted LLMs 
 
 Future work, in order of value: (1) a larger, independently written benchmark with real historical fixes and at least 100 cases for the retrieval comparison; (2) a prospective comparison of feedback with independent retries under a fixed token budget; (3) a second Track A application and a SpotBugs/Find Security Bugs re-scan on every run; (4) Track B cases with independently chosen targets, exploit-style tests and required code changes; (5) SSRF tests that count requests; (6) a knowledge base of an organization's own fixes; (7) larger and other open-weights models, and local models with feedback; and (8) a study of patch-review effort.
 
-\section*{Statement on AI Assistance}
-I chose the research questions, scope and design. The code, the benchmark cases and the first drafts of the analysis and of this report were produced with an AI coding assistant (Claude Code) under my direction.
-
 \section*{Availability}
 Code, benchmark, configurations and results: \url{https://github.com/nrjsingh1/spring-remediate}. \code{scripts/rebuild\_corrected\_report.sh} regenerates every table and figure from the corrected scoring; the original results are kept in \code{results/}. The prompt templates are in \code{pipeline/}. Only the repair runs stored their exact prompts, an oversight in the harness. For detection, end-to-end and feedback runs the templates and cached responses remain, but feedback prompts that contained error output cannot be rebuilt exactly. Saved replies can be rescored without API calls.
 
