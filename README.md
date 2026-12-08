@@ -30,3 +30,6 @@ Requires Docker, uv and Semgrep. Python 3.12 is pinned in `.python-version`.
     cp .env.example .env   # add your keys
 
 Vulnerable apps run only inside local containers.
+
+## License
+The code in this repository is released under the MIT License (see `LICENSE`). Third-party material keeps its own licence: knowledge-base sources, the base applications and the real fix diffs are listed with their licences in `ATTRIBUTION.md`. Semgrep rules are not included.
