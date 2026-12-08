@@ -14,7 +14,7 @@ def add(name, root, pattern, model, retrieval, cap, note):
     n, c, r, h = vcount(root, pattern); rows.append((name, c, r, n, h, model, retrieval, cap, note, root))
 add("D0 Semgrep", "results/d0", "A-*.json", "none", "none", "1 scan", "40 files, one scan per case; case = file name")
 rows[-1] = ("D0 Semgrep", len(glob.glob(str(ROOT / "results/d0/A-*.json"))), 1, len(glob.glob(str(ROOT / "results/d0/A-*.json"))), len(held), "none", "none", "1 scan", "one scan per case", "results/d0")
-for c, m, ret, note in (("D1", "cheap", "none", "LLM per file"), ("D2", "cheap", "guidelines (no CWE filter)", "LLM per file"), ("D3", "cheap", "guidelines (CWE filter, confirmation only)", "Semgrep candidates + sweep"), ("D3S", "strong", "as D3", "held-out only")):
+for c, m, ret, note in (("D1", "cheap", "none", "LLM per file"), ("D2", "cheap", "guidelines (no CWE filter)", "LLM per file"), ("D3", "cheap", "guidelines (CWE filter in confirmation; none in sweep)", "Semgrep candidates + sweep"), ("D3S", "strong", "as D3", "held-out only")):
     add(c, f"results/{c}", "*/rep*/findings.json", m, ret, "1 pass per file", note)
 for c, m, ret, cap, note in (("B0", "cheap", "none", "1", "true location given"), ("R1", "cheap", "guidelines", "1", "up to 3 guideline chunks"), ("R2", "cheap", "real patches", "1", "up to 2 diffs"), ("R3", "cheap", "both", "1", "up to 3 + 2 chunks"),
                               ("R3F", "cheap", "both", "up to 3 (feedback)", "held-out only; one run = one episode"), ("B0S", "strong", "none", "1", "held-out only"), ("R3S", "strong", "both", "1", "held-out only")):

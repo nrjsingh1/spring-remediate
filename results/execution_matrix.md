@@ -5,7 +5,7 @@
 | D0 Semgrep | 40 | 1 | 40 | 28 | none | none | 1 scan | one scan per case | results/d0 |
 | D1 | 40 | 3 | 120 | 84 | cheap | none | 1 pass per file | LLM per file | results/D1 |
 | D2 | 40 | 3 | 120 | 84 | cheap | guidelines (no CWE filter) | 1 pass per file | LLM per file | results/D2 |
-| D3 | 40 | 3 | 120 | 84 | cheap | guidelines (CWE filter, confirmation only) | 1 pass per file | Semgrep candidates + sweep | results/D3 |
+| D3 | 40 | 3 | 120 | 84 | cheap | guidelines (CWE filter in confirmation; none in sweep) | 1 pass per file | Semgrep candidates + sweep | results/D3 |
 | D3S | 28 | 1 | 28 | 28 | strong | as D3 | 1 pass per file | held-out only | results/D3S |
 | B0 | 40 | 3 | 120 | 84 | cheap | none | 1 | true location given | results/B0 |
 | R1 | 40 | 3 | 120 | 84 | cheap | guidelines | 1 | up to 3 guideline chunks | results/R1 |
